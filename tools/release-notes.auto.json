@@ -102,76 +102,6 @@
     }
   },
   "news": {
-    "53c773e1cb554891": {
-      "channel": "release ai 7.0 beta 1",
-      "source_tags": [
-        "v278"
-      ],
-      "generated": "2026-11-09",
-      "bullets": [
-        "A native Mac app for Apple silicon and Intel",
-        "Horizon, a redesigned home and chat",
-        "Answers that cite your own notes and chats"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
-    "ccb6c6e64e534f86": {
-      "channel": "release ai 7.0 beta 2",
-      "source_tags": [
-        "v279"
-      ],
-      "generated": "2026-11-10",
-      "bullets": [
-        "Redesigned effort slider with animated Ultra",
-        "Faster Mac launch with engine auto-restart",
-        "Settings redesigned to match the new look"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
-    "5742ac5173305d30": {
-      "channel": "release ai 7.0 beta 3",
-      "source_tags": [
-        "v280"
-      ],
-      "generated": "2026-11-11",
-      "bullets": [
-        "Redesigned home with a darker, starry sky",
-        "Chat, Code and Funnels in one switch",
-        "Answers no longer end in a send error"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
-    "552b6efbf7a2da04": {
-      "channel": "release ai 7.0 beta 4",
-      "source_tags": [
-        "v281"
-      ],
-      "generated": "2026-11-12",
-      "bullets": [
-        "A new, lighter Mac window",
-        "A redesigned home screen and Settings",
-        "Hands-free dictation with ⌘D or Ctrl+D"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
-    "96d72c7bd51418ad": {
-      "channel": "release ai 7.0 beta 5",
-      "source_tags": [
-        "v282"
-      ],
-      "generated": "2026-11-13",
-      "bullets": [
-        "A new reading typeface for answers",
-        "Stars and aurora behind your chats",
-        "A less cluttered interface"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
     "a0474a581beb2d12": {
       "channel": "go-news ConcordeGo, 30 days to version 0.5.8454, deployed 27 Nov 2026",
       "source_tags": [
@@ -232,6 +162,30 @@
         "NextDNS on your own servers"
       ],
       "fold": false,
+      "model": "claude-opus-5-5"
+    }
+  },
+  "bigmillz/concordevpn2-releases": {
+    "908935e9d70052f4": {
+      "channel": "prerelease 2.0 beta 8",
+      "source_tags": [
+        "v60",
+        "v61",
+        "v62",
+        "v63",
+        "v64",
+        "v65",
+        "v66",
+        "v67"
+      ],
+      "generated": "2026-11-28",
+      "bullets": [
+        "**Rebuilt as a native app** — starts in under a second, uses a fraction of the memory; quit 1.x first",
+        "**Smarter Auto** — picks Performance when it's nearly as fast and answers quicker; Stealth holds on public Wi-Fi",
+        "**Stays on Wi-Fi with a phone plugged in** — a charging iPhone's hotspot is only used if Wi-Fi stops working",
+        "**Lighter and safer** — about 40% less CPU with the window open; engine update with a TLS security fix"
+      ],
+      "fold": true,
       "model": "claude-opus-5-5"
     }
   }
