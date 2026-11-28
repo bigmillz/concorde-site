@@ -317,6 +317,8 @@ def walk_news(sync, cache, stash, today, todo, referenced, complete):
     keep, whole = referenced.setdefault(sync.NEWS_KEY, set()), True
     wanted = []
     for key, repo, _buttons in sync.PRODUCTS:
+        if key in sync.NEWS_RETIRED:
+            continue
         try:
             groups = sync.news_groups(repo)
         except (sync.Incomplete, SystemExit) as exc:

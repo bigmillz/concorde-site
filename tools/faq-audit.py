@@ -49,7 +49,7 @@ SCHEMA = {
     "required": ["stale"],
     "additionalProperties": False,
 }
-NAMES = {"ai": "ConcordeAI", "vpn": "ConcordeVPN"}
+NAMES = {"ai": "ConcordeAI", "vpn": "ConcordeVPN", "vpn2": "ConcordeVPN 2.0"}
 
 
 def load_sync():
@@ -88,6 +88,8 @@ def pending(sync, audited):
     """[(key, repo, rel)] not yet checked, oldest first, from the last 30 days."""
     out = []
     for key, repo, _buttons in sync.PRODUCTS:
+        if key in sync.NEWS_RETIRED:
+            continue
         for _date, _title, rels in sync.news_groups(repo):
             for rel in rels:
                 if "%s@%s" % (repo, rel["tag_name"]) not in audited:

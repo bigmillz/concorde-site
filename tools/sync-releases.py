@@ -78,7 +78,17 @@ PRODUCTS = [
     ("vpn", "bigmillz/concordevpn-releases", [
         ("macOS",   r"\.dmg$"),
     ]),
+    # ConcordeVPN 2.0, the native app, as a Prerelease row in the VPN's card
+    # (Pat, 2026-11-28: "we have 2.0 on there as a pre-release option"). Its
+    # betas live on a mirror of their own, which no 1.x updater reads, so a
+    # 1.x copy never moves to 2.0 by itself; here it is a download someone
+    # chooses. Only its newest prerelease is shown (PRERELEASE_ONLY).
+    ("vpn2", "bigmillz/concordevpn2-releases", [
+        ("macOS",   r"\.dmg$"),
+    ]),
 ]
+# Products with no stable yet: the block is their newest prerelease alone.
+PRERELEASE_ONLY = {"vpn2"}
 
 ARROW = ('<svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" '
          'aria-hidden="true"><path d="M6 1v9M2.4 6.6 6 10.2l3.6-3.6" stroke="currentColor" '
@@ -114,7 +124,7 @@ def is_nightly(rel):
     return rel["tag_name"] == NIGHTLY_TAG or "nightly" in (rel.get("name") or "").lower()
 
 
-def channels(repo):
+def channels(repo, prerelease_only=False):
     """stable, beta (or RC), nightly, and the release lines each stands for:
     beta_line is every prerelease since stable, stable_line is stable plus
     every prerelease that led to it. A beta counts only while it is newer
@@ -126,6 +136,11 @@ def channels(repo):
     # order falls back to the tag STRING and "v99" sorts above "v100".
     rels.sort(key=lambda r: r["published_at"], reverse=True)
     stables = [r for r in rels if not r["prerelease"]]
+    if prerelease_only:
+        beta_line = [r for r in rels if r["prerelease"] and not is_nightly(r)]  # newest first
+        if not beta_line:
+            raise Incomplete("no prerelease")
+        return None, beta_line[0], None, beta_line, []
     if not stables:
         raise Incomplete("no stable release")
     stable = stables[0]
@@ -956,6 +971,10 @@ def channel_html(name, rel, buttons, repo, tag="", notes_rels=None):
     # ConcordeAI 7.0 for Mac is signed with a Developer ID and notarized (checked 2026-11-27
     # with stapler and spctl), so a beta no longer sends people to Open Anyway; Windows still
     # shows SmartScreen once. The Gatekeeper FAQ says which builds are and are not notarized.
+    if repo == "bigmillz/concordevpn2-releases":
+        lines.append('              <p class="chan-note">ConcordeVPN 2.0, the native app, in beta: it installs as '
+                     'ConcordeVPN 2 beside 1.x and uses the same engine and settings. Quit one before '
+                     'opening the other.</p>')
     if repo == "bigmillz/concordeai" and name == "Prerelease":
         lines.append('              <p class="chan-note">On Windows, the first open shows a warning: '
                      'More info &rsaquo; Run anyway.</p>')
@@ -981,8 +1000,8 @@ def channel_specs(key, repo):
     """What the page shows for one product, in order: [(name, release, tag,
     releases its notes stand for)]. The summarizer walks the same list, so
     it summarizes exactly the channels the page carries."""
-    stable, beta, nightly, beta_line, stable_line = channels(repo)
-    specs = [("Stable", stable, "", stable_line)]
+    stable, beta, nightly, beta_line, stable_line = channels(repo, key in PRERELEASE_ONLY)
+    specs = [("Stable", stable, "", stable_line)] if stable else []
     if key in HIDE_PRERELEASE:
         beta = None                      # see HIDE_PRERELEASE above
     if beta:
@@ -1112,7 +1131,7 @@ def stamp_since(page):
         if not re.search(r'data-since="%s ' % key, page):
             continue
         try:
-            stable, beta, nightly, _bl, _sl = channels(repo)
+            stable, beta, nightly, _bl, _sl = channels(repo, key in PRERELEASE_ONLY)
         except (Incomplete, SystemExit) as exc:
             print("  %-4s labels: releases unreadable (%s) — leaving them as they are" % (key, exc))
             continue
@@ -1144,7 +1163,7 @@ NEWS_PROMPT = Path(__file__).with_name("news-prompt.md")
 NEWS_FEATURES = 3
 # Products no longer developed: their downloads stay on the page, but they are
 # not news (ConcordeAI, retired 2026-11-27 for Zoar Video).
-NEWS_RETIRED = {"ai"}
+NEWS_RETIRED = {"ai", "vpn2"}   # vpn2: its betas are offered in the card, not announced
 ANCHOR = {"ai": ("#concordeai", "ConcordeAI"), "vpn": ("#concordevpn", "ConcordeVPN"), "go": ("#concordego", "ConcordeGo")}
 # A ConcordeGo update whose every line is about Lite ("Lite, three good
 # flights…") links to Lite's own card instead, named in full, the "Lite" lead
