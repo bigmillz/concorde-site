@@ -53,21 +53,6 @@
     }
   },
   "bigmillz/concordevpn-releases": {
-    "ac8314882c8223a1": {
-      "channel": "nightly 1.5.7 nightly 25c0f05",
-      "source_tags": [
-        "nightly"
-      ],
-      "generated": "2026-10-30",
-      "bullets": [
-        "**Auto speed tests** — now measure the Direct line too, so \"the VPN costs N%\" compares against a fresh run, not a stale stand-in",
-        "**Direct results** — a failed Direct run is replaced by the last one measured on this Mac instead of shown beside it",
-        "**Hysteria** — port hopping and Hysteria x8 now work together, with both lines available everywhere",
-        "**Spray relay** — drops malformed traffic and caps sessions instead of crashing"
-      ],
-      "fold": true,
-      "model": "claude-opus-5-5"
-    },
     "7aeb2f72d3072ac5": {
       "channel": "stable 1.5.7",
       "source_tags": [
@@ -81,6 +66,38 @@
         "**Auto** — races new Hysteria lines, including UDP 3478 for call-only networks, and prefers steady lines over peaky ones"
       ],
       "fold": true,
+      "model": "claude-opus-5-5"
+    },
+    "49f9595d9b6390df": {
+      "channel": "prerelease 2.0 beta 9",
+      "source_tags": [
+        "v69"
+      ],
+      "generated": "2026-11-28",
+      "bullets": [
+        "**ConcordeVPN 2.0** — the new native app installs in place of 1.x and keeps your settings, servers and engine",
+        "**Auto mode** — weighs Stealth against Performance based on the network you're on",
+        "**USB phone fix** — the VPN stays on Wi-Fi when a phone is plugged in",
+        "**Not yet in 2.0** — bonding, the leak test and NextDNS on the servers stay in 1.5.7 until 2.1",
+        "Nightly and Prerelease copies move to 2.0 with their next update; Stable stays on 1.5.7"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "43bde88d6f863b8f": {
+      "channel": "nightly 2.0 nightly e85fe6a",
+      "source_tags": [
+        "nightly"
+      ],
+      "generated": "2026-11-28",
+      "bullets": [
+        "**ConcordeVPN 2.0** — the native app installs in place of 1.x and keeps your settings, servers and engine",
+        "Nightly and Prerelease copies move to 2.0 with their next update; Stable stays on 1.5.7",
+        "**Auto mode** — weighs Stealth against Performance based on the network you are on",
+        "The VPN stays on Wi-Fi when a phone is plugged in",
+        "**Not yet in 2.0** — bonding, the leak test and NextDNS on the servers remain in 1.5.7 and are planned for 2.1"
+      ],
+      "fold": false,
       "model": "claude-opus-5-5"
     }
   },
@@ -160,6 +177,20 @@
         "Per-app choice of VPN or direct connection",
         "Reach home network devices from anywhere",
         "NextDNS on your own servers"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "5e7159e08d7e9049": {
+      "channel": "release vpn 2.0 beta 9",
+      "source_tags": [
+        "v69"
+      ],
+      "generated": "2026-11-28",
+      "bullets": [
+        "2.0 replaces 1.x, keeping your settings",
+        "Auto picks Stealth or Performance by network",
+        "VPN stays on Wi-Fi with a phone plugged in"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
