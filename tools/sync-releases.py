@@ -78,17 +78,11 @@ PRODUCTS = [
     ("vpn", "bigmillz/concordevpn-releases", [
         ("macOS",   r"\.dmg$"),
     ]),
-    # ConcordeVPN 2.0, the native app, as the Prerelease tab of the VPN's card
-    # (Pat, 2026-11-28: "we have 2.0 on there as a pre-release option"); the
-    # page's tab script puts it between Stable and Nightly. It is presented as
-    # the next ConcordeVPN, not an app to run beside 1.x - no note saying so.
-    # Only its newest prerelease is shown (PRERELEASE_ONLY).
-    ("vpn2", "bigmillz/concordevpn2-releases", [
-        ("macOS",   r"\.dmg$"),
-    ]),
 ]
 # Products with no stable yet: the block is their newest prerelease alone.
-PRERELEASE_ONLY = {"vpn2"}
+# (Empty since 2026-11-28: ConcordeVPN 2.0 is published to the VPN's own
+# mirror as its Prerelease and Nightly, so the VPN card carries it.)
+PRERELEASE_ONLY = set()
 
 ARROW = ('<svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" '
          'aria-hidden="true"><path d="M6 1v9M2.4 6.6 6 10.2l3.6-3.6" stroke="currentColor" '
@@ -1159,7 +1153,7 @@ NEWS_PROMPT = Path(__file__).with_name("news-prompt.md")
 NEWS_FEATURES = 3
 # Products no longer developed: their downloads stay on the page, but they are
 # not news (ConcordeAI, retired 2026-11-27 for Zoar Video).
-NEWS_RETIRED = {"ai", "vpn2"}   # vpn2: its betas are offered in the card, not announced
+NEWS_RETIRED = {"ai"}
 ANCHOR = {"ai": ("#concordeai", "ConcordeAI"), "vpn": ("#concordevpn", "ConcordeVPN"), "go": ("#concordego", "ConcordeGo")}
 # A ConcordeGo update whose every line is about Lite ("Lite, three good
 # flights…") links to Lite's own card instead, named in full, the "Lite" lead
