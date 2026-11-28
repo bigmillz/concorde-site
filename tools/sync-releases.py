@@ -78,11 +78,11 @@ PRODUCTS = [
     ("vpn", "bigmillz/concordevpn-releases", [
         ("macOS",   r"\.dmg$"),
     ]),
-    # ConcordeVPN 2.0, the native app, as a Prerelease row in the VPN's card
-    # (Pat, 2026-11-28: "we have 2.0 on there as a pre-release option"). Its
-    # betas live on a mirror of their own, which no 1.x updater reads, so a
-    # 1.x copy never moves to 2.0 by itself; here it is a download someone
-    # chooses. Only its newest prerelease is shown (PRERELEASE_ONLY).
+    # ConcordeVPN 2.0, the native app, as the Prerelease tab of the VPN's card
+    # (Pat, 2026-11-28: "we have 2.0 on there as a pre-release option"); the
+    # page's tab script puts it between Stable and Nightly. It is presented as
+    # the next ConcordeVPN, not an app to run beside 1.x - no note saying so.
+    # Only its newest prerelease is shown (PRERELEASE_ONLY).
     ("vpn2", "bigmillz/concordevpn2-releases", [
         ("macOS",   r"\.dmg$"),
     ]),
@@ -971,10 +971,6 @@ def channel_html(name, rel, buttons, repo, tag="", notes_rels=None):
     # ConcordeAI 7.0 for Mac is signed with a Developer ID and notarized (checked 2026-11-27
     # with stapler and spctl), so a beta no longer sends people to Open Anyway; Windows still
     # shows SmartScreen once. The Gatekeeper FAQ says which builds are and are not notarized.
-    if repo == "bigmillz/concordevpn2-releases":
-        lines.append('              <p class="chan-note">ConcordeVPN 2.0, the native app, in beta: it installs as '
-                     'ConcordeVPN 2 beside 1.x and uses the same engine and settings. Quit one before '
-                     'opening the other.</p>')
     if repo == "bigmillz/concordeai" and name == "Prerelease":
         lines.append('              <p class="chan-note">On Windows, the first open shows a warning: '
                      'More info &rsaquo; Run anyway.</p>')

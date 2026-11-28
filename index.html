@@ -1142,7 +1142,6 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
                   <svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v9M2.4 6.6 6 10.2l3.6-3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
               </div>
-              <p class="chan-note">ConcordeVPN 2.0, the native app, in beta: it installs as ConcordeVPN 2 beside 1.x and uses the same engine and settings. Quit one before opening the other.</p>
               <details class="sum notes">
                 <summary>Release notes</summary>
                 <div class="sum-body">
@@ -1985,6 +1984,15 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
   for (var i = 0; i < dls.length; i++) (function(dl, i){
     var chans = [].filter.call(dl.children, function(el){ return el.classList.contains('chan'); });
     if (chans.length < 2) return;
+    /* Stable, then Prerelease (or Beta), then Nightly, however the generated
+       blocks happen to sit: the VPN's 2.0 Prerelease is a block of its own,
+       written after 1.x's Stable and Nightly (Pat, 2026-11-28: "the tabs are
+       out of order"). sort() is stable, so anything else keeps its place. */
+    var rank = function(ch){
+      var n = ch.querySelector('.chan-name').textContent.trim().toLowerCase();
+      return n === 'stable' ? 0 : n === 'nightly' ? 2 : 1;
+    };
+    chans.sort(function(a, b){ return rank(a) - rank(b); });
     var h = dl.closest('.card') && dl.closest('.card').querySelector('h3');
     var seg = document.createElement('div');
     seg.className = 'seg';
