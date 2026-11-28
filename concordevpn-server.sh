@@ -58,6 +58,14 @@ CLI_PATH="/usr/local/bin/concordevpn"
 # the old name keeps working on servers that learned it
 CLI_ALIAS="/usr/local/bin/v23"
 SVC_USER="hysteria"
+# The handover (`handover KEY LIST`, once, by the owner with sudo): the app's
+# key may then set the home-LAN allow list and read the status, nothing else.
+SUDOERS_FILE="/etc/sudoers.d/concordevpn"
+HANDOVER_GATE="${LIB_DIR}/handover-gate"
+HANDOVER_REC="${V23_DIR}/handover"     # the login it was handed to
+HANDOVER_MARK="concordevpn-handover"   # the app key's line in authorized_keys
+HANDOVER_KEY=""
+HANDOVER_LIST=""
 
 # ----------------------------------------------------------------- defaults --
 PORT=443
@@ -199,6 +207,13 @@ Change the allowed LAN list on a server that is already set up (no passwords
 or keys change; only the allow rules in the live configs are edited):
   ./concordevpn-server.sh allow-lan 192.168.1.50:8097     (or: none)
 
+Let ConcordeVPN set that list itself from now on, with no password (once, with
+sudo, from the login the app will use; the key is the app's PUBLIC key, the
+list must keep this server's own SSH - it is added when missing):
+  sudo ./concordevpn-server.sh handover "ssh-ed25519 AAAA..." 192.168.1.2:22
+The app's key then runs `concordevpn status` and `concordevpn allow-lan`
+only. To take it back:  sudo ./concordevpn-server.sh handover off
+
 Manage afterwards:  v23 status | client | tune <down> <up> | obfs on|off | allow-lan | rotate
 USAGE
 }
@@ -216,6 +231,10 @@ case "$ACTION" in
   allow-lan)  shift || true
               # the list may follow as a bare word: allow-lan 192.168.1.50:8097
               if [[ -n "${1:-}" && "$1" != -* ]]; then ALLOW_LAN_VALUES+=("$1"); ALLOW_LAN_SET=1; shift; fi ;;
+  handover)   shift || true
+              # handover KEY LIST, or handover off
+              HANDOVER_KEY="${1:-}"; [[ $# -gt 0 ]] && shift
+              if [[ "$HANDOVER_KEY" != off ]]; then HANDOVER_LIST="${1:-}"; [[ $# -gt 0 ]] && shift; fi ;;
   *) ACTION="install" ;;
 esac
 
@@ -308,6 +327,109 @@ check_num "--hop (end)" "$HOP_END" 1 65535
 # refuses, guessing wrong the other way rotates passwords clients are using.
 install_unfinished() { [[ -r "$META_FILE" ]] && grep -qx 'V23_INSTALLED=0' "$META_FILE"; }
 
+# ----------------------------------------------------------------- handover --
+# A home server takes no root logins and its sudo wants a password, so the
+# app could not change the allow list itself: every change was a command for
+# the owner to run by hand, and from the road not even that (Pat,
+# 2026-11-11). `handover KEY LIST`, run once with sudo, gives the app's key
+# a login as the owner's user, held to handover-gate (no shell, no
+# forwarding), and a sudoers rule for exactly two commands of the CLI. The
+# owner's own login and sudo stay as they were.
+handover_key_check() {   # $1 = a public key line; prints "TYPE BASE64", or dies
+  local re='^(ssh-ed25519|ecdsa-sha2-nistp(256|384|521)|ssh-rsa) ([A-Za-z0-9+/]{40,}={0,3})( [^[:cntrl:]]*)?$'
+  [[ "$1" =~ $re ]] \
+    || die "handover: that is not an SSH public key (ssh-ed25519 AAAA..., from the app). A private key is never needed."
+  local k="${BASH_REMATCH[1]} ${BASH_REMATCH[3]}" tmp
+  if command -v ssh-keygen >/dev/null 2>&1; then
+    tmp="$(mktemp)"
+    echo "$k" > "$tmp"
+    ssh-keygen -l -f "$tmp" >/dev/null 2>&1 || { rm -f "$tmp"; die "handover: ssh-keygen does not read that key"; }
+    rm -f "$tmp"
+  fi
+  echo "$k"
+}
+
+handover_keys() {   # $1 user, $2 home, $3 "TYPE BASE64" to put in, or "" to take out
+  local d="$2/.ssh" f="$2/.ssh/authorized_keys" g tmp
+  # the owner's own files: never followed through a link into root's
+  [[ ! -L "$d" && ! -L "$f" ]] || die "handover: $d or its authorized_keys is a link; refusing to write through it"
+  if [[ -z "$3" && ! -f "$f" ]]; then return 0; fi
+  g="$(id -gn "$1")"
+  if [[ ! -d "$d" ]]; then
+    mkdir -p "$d"; chown "$1:$g" "$d"; chmod 0700 "$d"
+  fi
+  tmp="$(mktemp)"
+  # every other line exactly as it was; the app's own line (by its mark) once
+  if [[ -f "$f" ]]; then grep -v " ${HANDOVER_MARK}\$" "$f" > "$tmp" || true; fi
+  [[ -z "$3" ]] || echo "restrict,command=\"${HANDOVER_GATE}\" $3 ${HANDOVER_MARK}" >> "$tmp"
+  cat "$tmp" > "$f"
+  rm -f "$tmp"
+  chown "$1:$g" "$f"; chmod 0600 "$f"
+}
+
+handover_sudoers() {   # $1 user; prints a checked temp file beside SUDOERS_FILE, or dies
+  local tmp
+  # a name with a dot: sudo skips it in sudoers.d until it is moved in place
+  tmp="$(mktemp "${SUDOERS_FILE}.XXXXXX")"
+  cat > "$tmp" <<SUDO
+# ConcordeVPN (concordevpn-server.sh handover): $1 may set the home-LAN allow
+# list and read the status without a password - nothing else. Taken back by
+# concordevpn-server.sh handover off.
+Defaults!${CLI_PATH} !requiretty
+$1 ALL=(root) NOPASSWD: ${CLI_PATH} allow-lan *, ${CLI_PATH} status
+SUDO
+  chmod 0440 "$tmp"
+  if ! visudo -cf "$tmp" >/dev/null 2>&1; then
+    rm -f "$tmp"
+    die "handover: visudo does not accept the rule; nothing was changed"
+  fi
+  echo "$tmp"
+}
+
+write_handover_gate() {
+cat > "$HANDOVER_GATE" <<'GATE'
+#!/usr/bin/env bash
+# The command the app's key is held to (authorized_keys command=, written by
+# concordevpn-server.sh handover): the status, or the allow list, through
+# sudo's rule for exactly these two. Anything else is refused.
+CLI=/usr/local/bin/concordevpn
+cmd="${SSH_ORIGINAL_COMMAND:-}"
+if [[ "$cmd" == "sudo -n $CLI status" ]]; then
+  exec sudo -n "$CLI" status
+fi
+if [[ "$cmd" =~ ^sudo\ -n\ /usr/local/bin/concordevpn\ allow-lan\ ([0-9.:,]+|none)$ ]]; then
+  exec sudo -n "$CLI" allow-lan "${BASH_REMATCH[1]}"
+fi
+echo "this key runs 'concordevpn status' and 'concordevpn allow-lan' only" >&2
+exit 1
+GATE
+chmod 0755 "$HANDOVER_GATE"
+}
+
+# this machine's own SSH on its home network, "ADDR:PORT[,...]", or nothing
+# when it has no private address (as pi-setup.sh finds it)
+own_lan_ssh() {
+  local ip p out=""
+  ip="$(ip -o -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -1)"
+  [[ "$ip" =~ ^(10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.) ]] || return 0
+  for p in $(sshd -T 2>/dev/null | awk '$1=="port"{print $2}' | sort -un); do
+    out="${out:+${out},}${ip}:${p}"
+  done
+  echo "${out:-${ip}:22}"
+}
+
+handover_off() {   # the key, the rule and the gate go; the allow list stays
+  local user home
+  user="$(cat "$HANDOVER_REC" 2>/dev/null || true)"
+  user="${user:-${SUDO_USER:-}}"
+  if [[ "$user" =~ ^[a-z_][a-z0-9_.-]{0,31}$ ]]; then
+    home="$(getent passwd "$user" | cut -d: -f6 || true)"
+    [[ -z "$home" || ! -d "$home" ]] || handover_keys "$user" "$home" ""
+  fi
+  rm -f "$SUDOERS_FILE" "$HANDOVER_GATE" "$HANDOVER_REC"
+  ok "handover taken back: the app's key and its sudo rule are gone${user:+ (from $user)}"
+}
+
 # ---------------------------------------------------------------- uninstall --
 do_uninstall() {
   [[ $EUID -eq 0 ]] || die "must run as root"
@@ -316,6 +438,7 @@ do_uninstall() {
     read -r reply
     [[ "$reply" == "REMOVE" ]] || die "aborted"
   fi
+  if [[ -e "$SUDOERS_FILE" || -e "$HANDOVER_REC" ]]; then handover_off; fi
   systemctl disable --now hysteria-server.service 2>/dev/null || true
   systemctl disable --now sing-box.service 2>/dev/null || true
   systemctl disable --now xray.service 2>/dev/null || true
@@ -1103,7 +1226,8 @@ SB = os.environ.get("V23_SB_CFG", "/etc/sing-box/config.json")
 HY = os.environ.get("V23_HY_CFG", "/etc/hysteria/config.yaml")
 PRIVATE = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
 OCT = r"(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])"
-IP_RE = re.compile(r"^%s(\.%s){3}$" % (OCT, OCT))
+# \Z, not $: "$" also matches before a final newline
+IP_RE = re.compile(r"^%s(\.%s){3}\Z" % (OCT, OCT))
 
 
 def parse(spec):
@@ -1121,7 +1245,7 @@ def parse(spec):
         ip, port = ent.split(":")
         if not IP_RE.match(ip):
             raise ValueError("'%s': '%s' is not an IPv4 address (four numbers 0-255, no leading zeros)" % (ent, ip))
-        if not re.match(r"^[1-9][0-9]{0,4}$", port) or int(port) > 65535:
+        if not re.match(r"^[1-9][0-9]{0,4}\Z", port) or int(port) > 65535:
             raise ValueError("'%s': the port must be a number from 1 to 65535" % ent)
         if not any(ipaddress.ip_address(ip) in n for n in PRIVATE):
             raise ValueError("'%s' is not a private address. Only 10.x.x.x, 172.16-31.x.x and 192.168.x.x can be opened; loopback and 169.254.x.x (the cloud metadata address) never can" % ent)
@@ -1539,8 +1663,12 @@ S
     if [[ $# -lt 2 ]]; then echo "lan allow  ${V23_ALLOW_LAN:-none}"; exit 0; fi
     need_root
     shift
-    spec="$(IFS=,; echo "$*")"
+    # since a handover this runs under sudo with no password, for whatever
+    # the app's key passes: genlan checks every entry, and only its cleaned
+    # answer - addresses, ports and commas - ever reaches v23.env
+    spec="$(IFS=,; printf '%s' "$*")"
     norm="$("$LIB/genlan.sh" --check "$spec")" || exit 1
+    [[ "$norm" =~ ^[0-9.:,]*$ ]] || { echo "allow-lan: unexpected list '${norm}'" >&2; exit 1; }
     put_meta V23_ALLOW_LAN "$norm"
     lan_sync all
     echo "allowed LAN destinations: ${norm:-none}"
@@ -1633,6 +1761,50 @@ if [[ "$ACTION" == reality ]] && (( ALLOW_LAN_SET )); then
   die "--allow-lan is not an option of 'reality'; use: ./concordevpn-server.sh allow-lan ADDRESS:PORT"
 fi
 [[ "$ACTION" == "allow-lan" ]] && do_allow_lan
+
+# `handover KEY LIST` (see the handover section): everything is checked
+# first - the login, the key, the list, the sudoers rule by visudo - and
+# nothing changes unless all of it passes. Then the CLI and its helpers are
+# refreshed (the rule hands over THIS version's strict `allow-lan`), the
+# rule, the key and the list go in. Run again, it replaces its own line and
+# rule; it never adds a second.
+do_handover() {
+  [[ $EUID -eq 0 ]] || die "must run as root (sudo)"
+  if [[ "$HANDOVER_KEY" == off ]]; then handover_off; exit 0; fi
+  [[ -r "$META_FILE" ]] || die "no ${META_FILE} - run './concordevpn-server.sh install' first"
+  install_unfinished && die "the install on this server stopped part-way. Run the same './concordevpn-server.sh install ...' again first."
+  local user="${SUDO_USER:-}" home key tmp own e add=""
+  [[ -n "$user" && "$user" != root ]] || die "handover: run it with sudo from the login the app will use, not as root"
+  [[ "$user" =~ ^[a-z_][a-z0-9_.-]{0,31}$ ]] || die "handover: '$user' is not a login this can write a rule for"
+  home="$(getent passwd "$user" | cut -d: -f6 || true)"
+  [[ -n "$home" && -d "$home" ]] || die "handover: $user has no home folder for its SSH keys"
+  [[ ! -L "$home/.ssh" && ! -L "$home/.ssh/authorized_keys" ]] \
+    || die "handover: $home/.ssh or its authorized_keys is a link; refusing to write through it"
+  [[ -n "$HANDOVER_KEY" && -n "$HANDOVER_LIST" ]] \
+    || die "usage: concordevpn-server.sh handover \"ssh-ed25519 AAAA...\" ADDRESS:PORT[,...]   (or: handover off)"
+  key="$(handover_key_check "$HANDOVER_KEY")"
+  check_allow_lan "$HANDOVER_LIST"
+  # its own SSH stays on the list: from the road the tunnel is the only way
+  # the app reaches this server to change it again
+  own="$(own_lan_ssh)"
+  for e in ${own//,/ }; do
+    [[ ",${ALLOW_LAN}," == *",${e},"* ]] || add="${add:+${add},}${e}"
+  done
+  [[ -z "$add" ]] || ALLOW_LAN="${ALLOW_LAN:+${ALLOW_LAN},}${add}"
+  tmp="$(handover_sudoers "$user")"
+  install -d -m 0755 "$LIB_DIR"
+  write_genlan; write_genserver; write_cli; write_handover_gate
+  chown root:root "$tmp"
+  mv -f "$tmp" "$SUDOERS_FILE"
+  handover_keys "$user" "$home" "$key"
+  echo "$user" > "$HANDOVER_REC"
+  ok "the app's key logs in as $user and runs 'concordevpn status' and 'concordevpn allow-lan' only"
+  [[ -z "$add" ]] || ok "this server's own SSH ($add) joins the list"
+  "$CLI_PATH" allow-lan "${ALLOW_LAN:-none}"
+  ok "handed over: ConcordeVPN sets this list itself from now on (to take it back: handover off)"
+  exit 0
+}
+[[ "$ACTION" == "handover" ]] && do_handover
 [[ "$ACTION" == "reality" ]] && do_reality
 
 
