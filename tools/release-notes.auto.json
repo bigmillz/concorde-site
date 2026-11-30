@@ -182,6 +182,88 @@
       ],
       "fold": false,
       "model": "claude-opus-5-5"
+    },
+    "091d9facda4fdc4b": {
+      "channel": "release ai 7.0",
+      "source_tags": [
+        "v283"
+      ],
+      "generated": "2026-11-30",
+      "bullets": [
+        "Fixes and polish"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "96d72c7bd51418ad": {
+      "channel": "release ai 7.0 beta 5",
+      "source_tags": [
+        "v282"
+      ],
+      "generated": "2026-11-30",
+      "bullets": [
+        "A new reading typeface for answers",
+        "Stars and aurora behind your chats",
+        "A simpler, less cluttered interface"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "552b6efbf7a2da04": {
+      "channel": "release ai 7.0 beta 4",
+      "source_tags": [
+        "v281"
+      ],
+      "generated": "2026-11-30",
+      "bullets": [
+        "A new, lighter Mac app written in C++",
+        "A redesigned home screen and Settings",
+        "Cleaner, smoother answers with tables and lists"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "5742ac5173305d30": {
+      "channel": "release ai 7.0 beta 3",
+      "source_tags": [
+        "v280"
+      ],
+      "generated": "2026-11-30",
+      "bullets": [
+        "A redesigned home with a darker, starry sky",
+        "Chat, Code and Funnels behind one switch",
+        "Answers no longer fail to send"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "ccb6c6e64e534f86": {
+      "channel": "release ai 7.0 beta 2",
+      "source_tags": [
+        "v279"
+      ],
+      "generated": "2026-11-30",
+      "bullets": [
+        "Faster Mac launch with engine auto-restart",
+        "Redesigned effort slider with Ultra effects",
+        "Settings redesigned to match the new look"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "53c773e1cb554891": {
+      "channel": "release ai 7.0 beta 1",
+      "source_tags": [
+        "v278"
+      ],
+      "generated": "2026-11-30",
+      "bullets": [
+        "A native Mac app",
+        "Horizon, a redesigned home and chat",
+        "Import chats from ChatGPT, Claude or Gemini"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
     }
   },
   "bigmillz/concordevpn2-releases": {
