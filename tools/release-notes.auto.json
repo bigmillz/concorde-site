@@ -1,41 +1,6 @@
 {
   "_": "Channel summaries, generated. Keyed by repo (\"concordego\" for ConcordeGo's notes), then a hash of the channel's source notes + tools/release-notes-prompt.md + the model (see channel_key in sync-releases.py). Written by tools/summarize-notes.py in the GitHub Action (model = the Claude model that wrote it) or by hand (model \"hand\"). Edit \"bullets\" freely: an entry is kept until its channel's notes change. \"fold\": true adds the closing \"Plus smaller fixes and polish\" line. An entry with \"failed\" is ignored by the page and asked again after 7 days; delete it to try sooner. Keep this file valid JSON: while it does not parse, nothing is summarized.",
   "bigmillz/concordeai": {
-    "3393e542fe94e67b": {
-      "channel": "stable 6.1",
-      "source_tags": [
-        "v275",
-        "v277"
-      ],
-      "generated": "2026-10-02",
-      "bullets": [
-        "**Windows** — chats, searches the web, speaks and listens on Intel, AMD and ARM PCs; installs Ollama for you",
-        "**Video** — ask for a short clip and it renders on your Mac; a size ladder shows what each quality costs",
-        "**Export** — ask for an answer as a PDF, Word document, spreadsheet, slides, calendar file, CSV and more",
-        "**Removed** — Contribute and the free community image cloud"
-      ],
-      "fold": true,
-      "model": "claude-opus-5-5"
-    },
-    "ba4392df936d12db": {
-      "channel": "prerelease 7.0 beta 5",
-      "source_tags": [
-        "v278",
-        "v279",
-        "v280",
-        "v281",
-        "v282"
-      ],
-      "generated": "2026-11-13",
-      "bullets": [
-        "**Bring your chats** — drop a ChatGPT, Claude or Gemini export on the window; it's read on your computer",
-        "**Your own stuff** — ask about your notes and past chats with cited answers, and attach PDFs read locally",
-        "**Native Mac app** — lighter and quicker, signed and notarized by Apple, with your chats and settings carried over",
-        "**Horizon redesign** — a night-sky home, Chat, Code and Funnels in one switch, modes from Fast to Deep, simpler Settings"
-      ],
-      "fold": true,
-      "model": "claude-opus-5-5"
-    },
     "5f0bc1f9f208ee6b": {
       "channel": "nightly 7.0 nightly 25c5fc4",
       "source_tags": [
@@ -47,6 +12,26 @@
         "**Dialogs redesigned** — small dialogs share one look, with plain titles and a single row of buttons",
         "**Settings redesigned** — chunkier controls in a tighter layout",
         "**Usage at half a screen** — the header wraps, and the chart and menus fit the column"
+      ],
+      "fold": true,
+      "model": "claude-opus-5-5"
+    },
+    "a152ca1c89ff6d63": {
+      "channel": "stable 7.0",
+      "source_tags": [
+        "v278",
+        "v279",
+        "v280",
+        "v281",
+        "v282",
+        "v283"
+      ],
+      "generated": "2026-11-30",
+      "bullets": [
+        "**Native Mac app** — lighter and quicker, signed and notarized by Apple, with your chats and settings carried over",
+        "**Bring your chats** — import ChatGPT, Claude or Gemini exports, attach PDFs, ask about your notes; all read locally",
+        "**Horizon** — a new look under a night sky, a reading typeface, plain modes with an effort slider, a calmer Settings",
+        "**Dictation and clearer answers** — ⌘D or Ctrl+D to talk, fewer needless searches, plain messages when a connection drops"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
