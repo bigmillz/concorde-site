@@ -187,12 +187,13 @@ def main():
     d = ImageDraw.Draw(img)
     d.line([(W * 0.34, 468 * X), (W * 0.66, 468 * X)], fill=(38, 39, 44),
            width=max(1, X))
-    f_prod = ImageFont.truetype(FONT, int(19 * X))
+    f_prod = ImageFont.truetype(FONT, int(16 * X))
     b = max(1, int(1.1 * X))          # synthetic weight for the suffixes
-    segments(img, [("ZOAR ", 0), ("VIDEO", b), ("   \u00b7   ", 0),
-                   ("CONCORDE", 0), ("VPN", b), ("   \u00b7   ", 0),
+    segments(img, [("ZOAR ", 0), ("VIDEO", b), ("  \u00b7  ", 0),
+                   ("CONCORDE", 0), ("AI", b), ("  \u00b7  ", 0),
+                   ("CONCORDE", 0), ("VPN", b), ("  \u00b7  ", 0),
                    ("CONCORDE", 0), ("GO", b)],
-             f_prod, int(19 * X * 0.15), int(516 * X), (180, 180, 180))
+             f_prod, int(16 * X * 0.15), int(518 * X), (180, 180, 180))
 
     img.resize((W // X, H // X), Image.LANCZOS).save(OUT)
     print("wrote %s (%dx%d)" % (OUT, W // X, H // X))
