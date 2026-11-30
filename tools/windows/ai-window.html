@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ConcordeAI Window</title>
+<!--
+  ConcordeAI 7.0's Horizon home, a 2x capture of the app's REAL page from its
+  own dev copy (empty data folder: no chats, accounts or servers), Max mode at
+  Ultra effort. The water under the sky is NOT Apple's aerial footage (that is
+  never on the site): it is a Pexels photo (34155534, "Dark ocean waves at
+  night", Kris Møklebust, Pexels licence), graded grey-blue and made into a
+  slow-drifting clip that the dev copy plays through its own backdrop path,
+  so the app's own compositing draws it. 1180 x 780 CSS px. tools/README.md
+  says how to retake ai-capture.png. Only the window lights are drawn here.
+-->
+<style>
+html{margin:0;height:auto;min-height:100vh;display:grid;place-items:center;padding:60px;
+  box-sizing:border-box;overflow:hidden;background:linear-gradient(transparent,transparent)}
+body{margin:0;position:relative;width:1180px;height:780px;flex:none;border-radius:12px;overflow:hidden;
+  background:#08090b url(ai-capture.png) 0 0/1180px 780px no-repeat;
+  transform:translateZ(0);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.07);
+  outline:1px solid #26272c;outline-offset:-1px}
+.lights{position:absolute;left:14px;top:8px;display:flex;gap:8px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+</body>
+</html>

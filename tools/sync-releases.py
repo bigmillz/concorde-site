@@ -1152,8 +1152,8 @@ NEWS_KEY = "news"
 NEWS_PROMPT = Path(__file__).with_name("news-prompt.md")
 NEWS_FEATURES = 3
 # Products no longer developed: their downloads stay on the page, but they are
-# not news (ConcordeAI, retired 2026-11-27 for Zoar Video).
-NEWS_RETIRED = {"ai"}
+# not news. (ConcordeAI was here 2026-11-27 to 11-30; Pat brought it back.)
+NEWS_RETIRED = set()
 ANCHOR = {"ai": ("#concordeai", "ConcordeAI"), "vpn": ("#concordevpn", "ConcordeVPN"), "go": ("#concordego", "ConcordeGo")}
 # A ConcordeGo update whose every line is about Lite ("Lite, three good
 # flights…") links to Lite's own card instead, named in full, the "Lite" lead

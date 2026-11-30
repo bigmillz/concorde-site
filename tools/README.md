@@ -298,8 +298,8 @@ label is out of date.
 ## The product windows
 
 Each product card shows one window: `windows/zoar-window.html` (sample-film stills),
-`windows/vpn-window.html`, `windows/go-window.html` and `windows/lite-window.html`.
-ConcordeAI, retired, has no window.
+`windows/ai-window.html`, `windows/vpn-window.html`, `windows/go-window.html` and
+`windows/lite-window.html`.
 
 Three rules they exist to enforce:
 
@@ -373,7 +373,22 @@ Zoar's screens show the owner's own projects. To swap a film, replace its jpg,
 fix its caption, re-run `make-shots.py`, and update the matching link under
 the window in `index.html`. Only films that are original and fictional go here.
 
-(ConcordeAI's window was retired with the app on 2026-11-27; its recipe is in git history.)
+### Retaking `windows/ai-capture.png`
+
+ConcordeAI's window (back on 2026-11-30) is a 2x capture of the app's real
+Horizon home from its own dev copy, Max mode at Ultra effort, at 1180x780.
+Start the dev copy as before (MILLENAI_DEV=1, an empty MILLENAI_HOME,
+MILLENAI_NOWINDOW=1, MILLENAI_PORT=9931; its key in run/instance.json). The
+water is NOT Apple's aerial footage, which never goes on the site: it is the
+Pexels photo 34155534 ("Dark ocean waves at night", Kris Møklebust, Pexels
+licence), graded grey-blue with ffmpeg (eq saturation .35, brightness -.035,
+a little blue) into a 24 s slow-drift H.264 .mov. Hard-link that one file to
+every name the app caches clips under, `<home>/sky/sky-<sha1(url)[:10]>.mov`
+for each URL in SKY_SOURCES, and in the capture expression call
+`hzClipLoad(HZ_CLIPS[0])` after the intro, wait 6 s, pick Max, push the
+effort range to max, and remove the "window didn't finish starting" toast
+a window-less copy shows. Never type into the box, and check no chat row
+shows under it. The violet aurora in the real app did not draw headless.
 
 ### Retaking `windows/vpn-capture.png`
 
