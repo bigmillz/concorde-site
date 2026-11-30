@@ -399,6 +399,7 @@ html.hdrmarks .card-head .mark-hdr{position:relative;top:-2.5px}
 /* Zoar Video's name: its own word mark, not the Concorde lockup */
 .card-head .zmark{width:20px;height:18px;flex:0 0 auto;display:block}
 .card-head .zoar-name{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:-.01em;color:#fff;line-height:1}
+code.cmd{display:block;margin:10px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-all;user-select:all}
 .feats .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--faint);padding-top:2px}
 .feats b{
   display:block;font-family:var(--mono);font-size:11px;font-weight:600;
@@ -1475,31 +1476,24 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
       <div class="note reveal d1">
         <h3>Which build</h3>
         <div class="body">
-          <p>ConcordeAI and ConcordeVPN each come in up to three builds, one tab each on the download card:</p>
           <ul class="chans">
-            <li><b>Stable</b><span>The finished release. Start here if you just want it to work.</span></li>
-            <li><b>Prerelease</b><span>Betas and release candidates: new features before Stable, tested but not final.</span></li>
-            <li><b>Nightly</b><span>Built from the work in progress, often more than once a day. Newest of everything, and the most likely to break.</span></li>
+            <li><b>Stable</b><span>The finished release. Pick this if you just want it to work.</span></li>
+            <li><b>Prerelease</b><span>The next version, early. Mostly finished.</span></li>
+            <li><b>Nightly</b><span>Today&rsquo;s work in progress. Newest, and most likely to break.</span></li>
           </ul>
-          <p>The choice is not permanent. Each app has an <strong>Update channel</strong> setting in Settings, and updates follow whichever channel you pick.</p>
+          <p>You can switch any time in the app&rsquo;s Settings.</p>
         </div>
 
-        <h3>Gatekeeper</h3>
+        <h3>On a Mac</h3>
         <div class="body">
-          <p><strong>ConcordeAI</strong> for Mac is signed and notarized by Apple, so it opens like any other app. <strong>ConcordeVPN</strong> is <strong>not notarized</strong> yet, so its first launch will be blocked: open <span class="path">System Settings &rsaquo; Privacy &amp; Security</span>, scroll to the message naming the app, and click <strong>Open Anyway</strong>. Once per version.</p>
+          <p>ConcordeAI opens like any other app. ConcordeVPN isn&rsquo;t notarized yet, so the first time, go to <span class="path">System Settings &rsaquo; Privacy &amp; Security</span> and click <strong>Open Anyway</strong>.</p>
         </div>
 
-        <h3>ConcordeVPN servers</h3>
+        <h3>Your VPN server</h3>
         <div class="body">
-          <p>Bring your own server &mdash; there is no network to sign up for. Three ways to get one:</p>
-          <ol class="ways">
-            <li><div><b>Automated setup</b>Paste a DigitalOcean token, pick a region and size. The app does the rest.</div></li>
-            <li><div><b>Command line setup</b>On a fresh Ubuntu 22.04 or 24.04 server, as root:
-              <code>curl -fsSL https://flyconcordefly.com/concordevpn-server.sh -o concordevpn-server.sh &amp;&amp; bash concordevpn-server.sh install</code>
-              Paste the block it prints into the app. <code class="in">concordevpn show</code> prints it again.</div></li>
-            <li><div><b>Manual setup</b>For a server you already run: address, three passwords, certificate fingerprint. NextDNS profile ID is optional.</div></li>
-          </ol>
-          <p>The tunnel is yours end to end. It is not an anonymity tool, and we make no claims about what your server, your host or your network records.</p>
+          <p>ConcordeVPN connects to a server you own. The app can set one up on DigitalOcean for you, or run this on a fresh Ubuntu server as root and paste what it prints into the app:</p>
+          <code class="cmd">curl -fsSL https://flyconcordefly.com/concordevpn-server.sh -o concordevpn-server.sh &amp;&amp; bash concordevpn-server.sh install</code>
+          <p>Already have a server? Add it by hand in the app.</p>
         </div>
       </div>
 
@@ -1507,8 +1501,9 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
   </section>
 
   <!-- ============ FAQ ============
-       Answers are checked against each app's source; keep them to what
-       the software does today, not what it might do. An answer about a
+       Short and human, a few questions per app (Pat, 2026-11-30: "people
+       don't need that much instruction"). Keep answers to what the software
+       does today. An answer about a
        feature that is not in every build carries a version label:
          <strong class="since" data-since="vpn 1.4"></strong>         (ends an answer)
          <strong class="since inline" data-since="vpn 1.4"></strong>  (mid-sentence)
@@ -1522,34 +1517,38 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
       </div>
       <div class="faq reveal d1">
         <div class="faq-group">
+          <h3>Zoar Video<span class="sub">Beta</span><span class="sub"><a href="https://zoarvideo.com/" target="_blank" rel="noopener">zoarvideo.com&nbsp;&#8599;</a></span></h3>
+          <div class="qs">
+            <details><summary>What does it make?</summary><div class="a"><p>Short films with a story, a cast, music and sound: a finished film, not a clip. You describe it, Zoar writes it, storyboards it and films it.</p></div></details>
+            <details><summary>What do I need?</summary><div class="a"><p>A browser to use it, and your own computer with an NVIDIA graphics card to make the films on.</p></div></details>
+            <details><summary>How do I get in?</summary><div class="a"><p>It&rsquo;s a small beta. Sign in at zoarvideo.com and ask; people are let in by hand for now.</p></div></details>
+          </div>
+        </div>
+        <div class="faq-group">
           <h3><span class="lockup">Concorde<span class="tld">AI</span></span></h3>
           <div class="qs">
-            <details><summary>Does ConcordeAI run locally?</summary><div class="a"><p>Yes. Models download to your computer and run there: MLX on Apple silicon, Ollama on Intel Macs and Windows, using CUDA on NVIDIA cards. Cloud models stay off until you add an API key. Without one, two things still go online: web search, for questions about the world, and image requests, unless local image generation (Apple silicon only) is installed.</p></div></details>
-            <details><summary>How much disk space do I need?</summary><div class="a"><p>The setup wizard shows each model set&#x27;s download size for your machine before anything downloads. Basic is one 0.8 GB model. On a Mac, Pro is 7 to 11 GB, and Max, the largest set, is 22 to 25 GB with 16 GB of memory or about 50 GB with 32 GB. Local image generation, Apple silicon only, adds 9.6 GB.</p></div></details>
-            <details><summary>How much memory do I need?</summary><div class="a"><p>ConcordeAI only lists models your machine can hold: by default, those within 75% of your RAM, or on a PC with an NVIDIA card, 1.25 times the card&#x27;s memory if that is lower. Loading a model needs about one and a half times its size free, so roughly 4 GB for Llama 3.2 3B and 12 GB for Gemma 4 12B. If a model can&#x27;t load, a smaller installed one answers.</p></div></details>
-            <details><summary>Why use it over an online AI tool?</summary><div class="a"><p>With no cloud key, text answers come from models on your computer, your chats are saved in a file on it, and local models work offline. Add a Gemini, Groq, Claude or Kimi key and cloud models join in. Thinking and Pro modes blend several models&#x27; drafts into one answer, and the same window has a Code lane, with an SSH agent that asks before irreversible commands, and Funnels for step-by-step decisions.</p></div></details>
-            <details><summary>What is Funnel?</summary><div class="a"><p>A way to make a decision rather than chat about one. Open Funnels and say what you&rsquo;re deciding, plus anything that has to hold, such as a budget or a size. ConcordeAI then asks one question at a time, each with a few options to pick from, and every pick narrows the next question, so the choices close in instead of starting over. It ends with one recommendation: a real, named pick, why it fits what you chose, and what to do next. Some funnels show a real photo from the web with each option.</p></div></details>
-            <details><summary>Can I use my chats on another computer?</summary><div class="a"><p>It&rsquo;s coming: an optional sign-in that carries your chats between your own computers. Until then, your chats are saved in a file on the computer you use, and ConcordeAI keeps working without an account.</p></div></details>
+            <details><summary>Does it run on my computer?</summary><div class="a"><p>Yes. Models download and run on your own Mac or PC, and your chats stay there too. Cloud models only come in if you add a key for one.</p></div></details>
+            <details><summary>What do I need?</summary><div class="a"><p>A Mac or a Windows PC. The setup shows which models fit your machine and how much space they take before anything downloads.</p></div></details>
+            <details><summary>What are the modes?</summary><div class="a"><p>Fast answers right away. Thinking, Pro, Max and Deep take longer and combine several drafts into one better answer. The effort slider sets how hard it tries.</p></div></details>
+            <details><summary>Can I bring my chats from ChatGPT or Claude?</summary><div class="a"><p>Yes. Drop an export from ChatGPT, Claude or Gemini on the window and they show up in your chat list.</p></div></details>
           </div>
         </div>
         <div class="faq-group">
           <h3><span class="lockup">Concorde<span class="tld">VPN</span></span></h3>
           <div class="qs">
-            <details><summary>Is a Windows version coming?</summary><div class="a"><p>Not at the moment. ConcordeVPN is macOS only and no Windows version has been announced: it is built from macOS parts, from the background service that runs the tunnel to the menu-bar app itself.</p></div></details>
-            <details><summary>What does it do that other VPN software doesn&#x27;t?</summary><div class="a"><p>It has three ways through, Trojan, VLESS + REALITY and Hysteria 2, and when one stops answering it moves to the next. REALITY answers a probe with the real website whose certificate it borrows. The app names your exit only after checking your public address, has a built-in leak test, and has a kill switch that stops internet traffic leaving outside the tunnel <strong class="since inline" data-since="vpn 1.4">(from 1.4)</strong>.</p></div></details>
-            <details><summary>Why do I need to run my own server?</summary><div class="a"><p>ConcordeVPN is only the client: there is no ConcordeVPN network or account to sign up for. The tunnel ends at a server you run, where the installer generates the passwords and keeps the system log in memory only. The app can also create one on DigitalOcean for you. It is not an anonymity tool: the server sits in your own hosting account.</p></div></details>
-            <details><summary>How does Auto optimize work?</summary><div class="a"><p>A slider sets how the app trades privacy for speed, in five modes: Ultra Stealth, Stealth, Balanced, Performance and Ultra Performance. Auto optimize picks the mode for you. It runs the Quick speed test on the network you&rsquo;re on, which takes about three minutes, then takes the fastest mode, unless a more private one comes within 5% of it. It tests again whenever you join a new network, and every two hours on the same one; <span class="path">Settings &rsaquo; Network &rsaquo; Retest every</span> changes the interval. The two Ultra modes are left out unless you tick <strong>Include Ultra modes</strong>. <strong class="since" data-since="vpn 1.4">Available from 1.4.</strong></p></div></details>
-            <details><summary>What are the Ultra modes for?</summary><div class="a"><p>They are the two ends of the slider, with no compromise: Ultra Stealth for the most stealth and privacy, Ultra Performance for the most speed. Ultra Stealth is for networks that inspect traffic or block VPNs: it uses one disguised line, VLESS + REALITY, with no fallback, and keeps even your bank, region and captcha exceptions inside the tunnel. Ultra Performance holds on to the quickest line even when it wobbles, pushes its speed limit a little past Performance&rsquo;s and keeps adjusting it as you go, and sends big game and system-update downloads, such as Steam or Windows Update, outside the tunnel from your real address. Those extra tweaks are what can cause glitches, such as some sites not loading or speed that comes and goes; the other three modes are less likely to have quirks. To see which is best on your network, run the Speed test in <span class="path">Settings &rsaquo; Network</span>. <strong class="since" data-since="vpn 1.4">Available from 1.4.</strong></p></div></details>
+            <details><summary>Why do I need my own server?</summary><div class="a"><p>There&rsquo;s no ConcordeVPN network to sign up for. The app connects to a server you own, and can set one up for you on DigitalOcean.</p></div></details>
+            <details><summary>What does the slider do?</summary><div class="a"><p>It trades privacy for speed, from Ultra Stealth to Ultra Performance. Turn on Auto optimize and the app tests your network and picks for you.</p></div></details>
+            <details><summary>Is there a Windows version?</summary><div class="a"><p>Not right now. It&rsquo;s Mac only.</p></div></details>
+            <details><summary>Does it make me anonymous?</summary><div class="a"><p>No. It&rsquo;s a private tunnel to your own server, not an anonymity tool.</p></div></details>
           </div>
         </div>
         <div class="faq-group">
           <h3><span class="lockup">Concorde<span class="tld">Go</span></span><span class="sub">Beta</span><span class="sub"><a href="https://go.flyconcordefly.com/" target="_blank" rel="noopener">go.flyconcordefly.com&nbsp;&#8599;</a></span></h3>
           <div class="qs">
-            <details><summary>Why use it over other flight search tools?</summary><div class="a"><p>Every flight site sells the same flights. ConcordeGo ranks them by what the trip costs door to door, in dollars: the ticket, bags the fare leaves out, rides to and from the airports, layovers, your time and comfort. Each flight gets a letter grade on six rubrics, with price judged against a fair fare for that route and date. Same search, same data, same order.</p></div></details>
-            <details><summary>What&#x27;s the Flight Fixer?</summary><div class="a"><p>It is for a flight that is delayed or canceled. It searches the day&#x27;s other flights and prices each one: the ticket, less any refund you may get, less the time it saves at your hourly rate, plus an estimated hotel night and rides if it leaves tomorrow. It says switch, stay or wait, estimates your odds of flying out today, and lists what you may ask the airline for.</p></div></details>
-            <details><summary>How is the all-in cost worked out?</summary><div class="a"><p>All in is what you pay: the ticket with taxes and fees, checked bags the fare doesn&#x27;t include, rides to and from the airports, a hotel night when a layover runs overnight, and extras you ask for, such as a wifi pass. Rides are estimated from your address and the time of day, and lean high; an unpublished bag fee is priced high, never free. Your time and comfort change the order, not the bill.</p></div></details>
-            <details><summary>Is it free? Do I need an account?</summary><div class="a"><p>It&rsquo;s free, in any browser, with nothing to download. Signed out, you get 5 searches a day; a free account raises that to 30. The limits will go up as we adjust for demand.</p></div></details>
-            <details><summary>How do points and miles work?</summary><div class="a"><p>Add your balances, and each flight also shows what it costs in points, priced from the airlines&rsquo; published award charts, with a plan for which card&rsquo;s points to transfer and how many. A chart price is what a seat costs if the airline releases one: ConcordeGo can&rsquo;t see award availability, and says so. Programs that publish no chart, such as Delta, United and Flying Blue, are shown as able to book the flight, never with a guessed price.</p></div></details>
+            <details><summary>What makes it different?</summary><div class="a"><p>It ranks flights by what the trip really costs: the ticket, bags, the ride to the airport and the layovers. Every flight gets a grade, with the reasons.</p></div></details>
+            <details><summary>Is it free?</summary><div class="a"><p>Yes. 5 searches a day without an account, 30 with a free one.</p></div></details>
+            <details><summary>What&rsquo;s ConcordeGo Lite?</summary><div class="a"><p>The quick version: say where you need to be, and it shows the earliest and the cheapest flights you can still make.</p></div></details>
+            <details><summary>What&rsquo;s the Flight Fixer?</summary><div class="a"><p>For a delayed or canceled flight. Give it your flight number and it tells you whether to switch, stay or wait.</p></div></details>
           </div>
         </div>
       </div>
