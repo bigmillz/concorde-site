@@ -1,29 +1,31 @@
 {
   "_": "Channel summaries, generated. Keyed by repo (\"concordego\" for ConcordeGo's notes), then a hash of the channel's source notes + tools/release-notes-prompt.md + the model (see channel_key in sync-releases.py). Written by tools/summarize-notes.py in the GitHub Action (model = the Claude model that wrote it) or by hand (model \"hand\"). Edit \"bullets\" freely: an entry is kept until its channel's notes change. \"fold\": true adds the closing \"Plus smaller fixes and polish\" line. An entry with \"failed\" is ignored by the page and asked again after 7 days; delete it to try sooner. Keep this file valid JSON: while it does not parse, nothing is summarized.",
   "bigmillz/concordeai": {
-    "cd0766ca0d30d704": {
-      "channel": "nightly 7.0 nightly 36eb6a6",
+    "aada9e4ef3d34f18": {
+      "channel": "stable 7.0.2",
       "source_tags": [
-        "nightly"
+        "v285"
       ],
-      "generated": "2026-11-30",
+      "generated": "2026-12-01",
       "bullets": [
-        "Same code as 7.0"
+        "**Backup for live search** — save a free Tavily key under Models > Cloud; searches go there when DuckDuckGo returns nothing",
+        "**Settings redesign** — logo and your Mac's details head the sidebar, with clearer headings and thin dividers",
+        "**Switching to Classic works** — changing the look redraws the page cleanly and reopens Settings"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "8f7d12884e921650": {
-      "channel": "stable 7.0.1",
+    "8c15b50ae107910c": {
+      "channel": "nightly 7.0.1 nightly 26e6e7e",
       "source_tags": [
-        "v284"
+        "nightly"
       ],
       "generated": "2026-12-01",
       "bullets": [
-        "**Large text files** — attach files up to 40 MB; questions answer from the matching parts, or **Read all of it** summarizes everything",
-        "**Long files read whole** — logs, CSV spreadsheets and code aren't cut short, and more file types are accepted",
-        "**Clear file errors** — a file that can't be used says why: too big, not a text file, or one too many",
-        "**Models screen** — everything in one view, with what each model is for, its own Remove, and **Check now** for updates"
+        "**Large text files** — read in full up to 40 MB and searched by default, with a 'Read all of it' option on the file chip",
+        "**Models screen** — lists presets, picture, video and cleanup models, and what each model is for",
+        "**Settings** — each section gets a color and an icon, About comes first, and the gear sits in the corner",
+        "**About page** — new header and menu, still in progress"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
@@ -267,6 +269,20 @@
         "Text files up to 40 MB, searched or summarized",
         "Long logs, CSVs and code read in full",
         "Redesigned Models screen with update checks"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "098b680df4df3b93": {
+      "channel": "release ai 7.0.2",
+      "source_tags": [
+        "v285"
+      ],
+      "generated": "2026-12-01",
+      "bullets": [
+        "A backup provider for live search",
+        "Redesigned Settings sidebar",
+        "Switching to Classic look fixed"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
