@@ -15,19 +15,18 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "8c15b50ae107910c": {
-      "channel": "nightly 7.0.1 nightly 26e6e7e",
+    "bb8f70ed7bfed00f": {
+      "channel": "nightly 7.0.2 nightly e9e4c22",
       "source_tags": [
         "nightly"
       ],
       "generated": "2026-12-01",
       "bullets": [
-        "**Large text files** — read in full up to 40 MB and searched by default, with a 'Read all of it' option on the file chip",
-        "**Models screen** — lists presets, picture, video and cleanup models, and what each model is for",
-        "**Settings** — each section gets a color and an icon, About comes first, and the gear sits in the corner",
-        "**About page** — new header and menu, still in progress"
+        "**Settings** — now uses the same layout as ConcordeVPN",
+        "**Live search** — now has a backup to fall back on",
+        "Switching to Classic now works"
       ],
-      "fold": true,
+      "fold": false,
       "model": "claude-opus-5-5"
     }
   },
