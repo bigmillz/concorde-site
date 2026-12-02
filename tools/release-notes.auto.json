@@ -63,19 +63,6 @@
       ],
       "fold": true,
       "model": "claude-opus-5-5"
-    },
-    "6da9c2947b896178": {
-      "channel": "nightly 2.0 nightly e792138",
-      "source_tags": [
-        "nightly"
-      ],
-      "generated": "2026-12-02",
-      "bullets": [
-        "**Server card** — an opened server gets its own card, split into sections from Details and Updates to devices and passwords",
-        "**Settings** — keeps one height on every page and scrolls instead of growing and shrinking"
-      ],
-      "fold": true,
-      "model": "claude-opus-5-5"
     }
   },
   "concordego": {
