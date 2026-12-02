@@ -61,21 +61,6 @@
       ],
       "fold": true,
       "model": "claude-opus-5-5"
-    },
-    "3b41b047d325add8": {
-      "channel": "nightly 2.0 nightly 0994c8d",
-      "source_tags": [
-        "nightly"
-      ],
-      "generated": "2026-12-02",
-      "bullets": [
-        "**Back from 1.x** — bonding connections with metered links, data limits and Low data, the leak test, Flush DNS cache, NextDNS",
-        "**No 1.x needed** — setup, engine install, start and updates, and server password changes; home devices can be checked",
-        "**Safer on its own** — Auto leaves a dead server, Stealth health checks, DNS drift warning with Fix, speed kept on network change",
-        "**Menu bar** — opens over full-screen apps, right under the menu bar, with a pause countdown beside the icon"
-      ],
-      "fold": true,
-      "model": "claude-opus-5-5"
     }
   },
   "concordego": {
