@@ -28,6 +28,22 @@
       ],
       "fold": false,
       "model": "claude-opus-5-5"
+    },
+    "04e44fdde30784ea": {
+      "channel": "prerelease 7.1 beta 1",
+      "source_tags": [
+        "v286"
+      ],
+      "generated": "2026-12-02",
+      "bullets": [
+        "**Your apps** — the assistant can act in your Mac's apps, asking first",
+        "**Voice** — choose your microphone, and dictation is cleaned up (the ums are taken out)",
+        "**Servers** — searches can go through your own server when this connection is blocked; servers stay current while open",
+        "**Settings, refined** — About comes first, General holds Appearance and Voice, and Privacy and data has its own section",
+        "**Removed** — the Classic look; the app is Horizon only, and the sky is drawn natively, smoother on fast screens"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
     }
   },
   "bigmillz/concordevpn-releases": {
@@ -322,6 +338,20 @@
         "Build a server at DigitalOcean or Vultr from Settings",
         "Pick an update channel: Stable, Pre-release or Nightly",
         "Signed updates"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "9f7bff9e12d7a719": {
+      "channel": "release ai 7.1 beta 1",
+      "source_tags": [
+        "v286"
+      ],
+      "generated": "2026-12-02",
+      "bullets": [
+        "Acts in your Mac's apps, with permission",
+        "Redesigned Settings with a privacy section",
+        "Microphone choice and cleaner dictation"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
