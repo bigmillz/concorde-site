@@ -598,6 +598,8 @@ net.core.wmem_default = 4194304
 net.core.netdev_max_backlog = 32768
 net.core.somaxconn = 32768
 net.core.default_qdisc = fq
+net.ipv4.tcp_rmem = 4096 131072 16777216
+net.ipv4.tcp_wmem = 4096 65536 16777216
 net.ipv4.udp_rmem_min = 16384
 net.ipv4.udp_wmem_min = 16384
 ${1:+net.ipv4.udp_mem = $1
@@ -826,12 +828,27 @@ METAR
   rm -f "$tmp"
 }
 
+# A download is installed only if it is the exact file that was pinned
+# (2.0 audit, security 5): SHA-256 of each release asset, measured 2026-12-02
+# (Xray's match its published .dgst files). Bump them with the version.
+sha_ok() {   # sha_ok FILE EXPECTED
+  local got
+  got="$(sha256sum "$1" 2>/dev/null | awk '{print $1}')"
+  [[ -n "$got" && "$got" == "$2" ]]
+}
+XRAY_SHA_64="23cd9af937744d97776ee35ecad4972cf4b2109d1e0fe6be9930467608f7c8ae"
+XRAY_SHA_arm64_v8a="4d30283ae614e3057f730f67cd088a42be6fdf91f8639d82cb69e48cde80413c"
+SB_SHA_amd64="e37c312859dfa84cba148f41072ff6369f08361ae91d622dc1fd3aab49611a8d"
+SB_SHA_arm64="d587fb00bdc3c044227f35d15d154f271bc75108475091eda2542e4b82bb2949"
+
 install_reality() {
   say "Installing Xray-core ${XRAY_VER} (VLESS/REALITY TCP ${REALITY_PORT})"
   XR_ARCH="64"; [[ "$(uname -m)" == "aarch64" ]] && XR_ARCH="arm64-v8a"
   XR_TMP="$(mktemp -d)"
   if curl -fsSL --retry 3 -o "${XR_TMP}/xray.zip" \
       "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VER}/Xray-linux-${XR_ARCH}.zip"; then
+    _want="XRAY_SHA_${XR_ARCH//-/_}"
+    sha_ok "${XR_TMP}/xray.zip" "${!_want}" || { rm -rf "$XR_TMP"; die "Xray-core ${XRAY_VER} does not match its pinned checksum - refusing to install"; }
     command -v unzip >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq unzip; }
     unzip -oq "${XR_TMP}/xray.zip" -d "${XR_TMP}"
     install -m 0755 "${XR_TMP}/xray" /usr/local/bin/xray
@@ -2220,6 +2237,8 @@ if [[ $TROJAN_ENABLED -eq 1 ]]; then
   SB_TMP="$(mktemp -d)"
   if curl -fsSL --retry 3 -o "${SB_TMP}/${SB_TGZ}" \
       "https://github.com/SagerNet/sing-box/releases/download/v${SB_VER}/${SB_TGZ}"; then
+    _want="SB_SHA_${SB_ARCH}"
+    sha_ok "${SB_TMP}/${SB_TGZ}" "${!_want}" || { rm -rf "$SB_TMP"; die "sing-box ${SB_VER} does not match its pinned checksum - refusing to install"; }
     tar -xzf "${SB_TMP}/${SB_TGZ}" -C "$SB_TMP"
     install -m 0755 "${SB_TMP}"/sing-box-*/sing-box /usr/local/bin/sing-box
     rm -rf "$SB_TMP"
@@ -2251,6 +2270,7 @@ if [[ $TROJAN_ENABLED -eq 1 ]]; then
   "outbounds": [ { "type": "direct", "tag": "direct" } ],
   "route": {
     "rules": [
+      { "action": "resolve" },
       { "ip_is_private": true, "action": "reject" },
       { "ip_cidr": ["169.254.0.0/16"], "action": "reject" }
     ]
