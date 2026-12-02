@@ -29,20 +29,20 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "04e44fdde30784ea": {
-      "channel": "prerelease 7.1 beta 1",
+    "07fcfe016e1e033c": {
+      "channel": "prerelease 7.1 beta 2",
       "source_tags": [
-        "v286"
+        "v286",
+        "v287"
       ],
       "generated": "2026-12-02",
       "bullets": [
-        "**Your apps** — the assistant can act in your Mac's apps, asking first",
+        "**Your apps** — the assistant can act in your Mac's apps, asking first, and explains what it can do",
         "**Voice** — choose your microphone, and dictation is cleaned up (the ums are taken out)",
-        "**Servers** — searches can go through your own server when this connection is blocked; servers stay current while open",
-        "**Settings, refined** — About comes first, General holds Appearance and Voice, and Privacy and data has its own section",
-        "**Removed** — the Classic look; the app is Horizon only, and the sky is drawn natively, smoother on fast screens"
+        "**Settings redesigned** — About comes first, General holds Appearance and Voice, and Privacy and data has its own section",
+        "**Servers** stay current while the window is open, and searches can go through your own server when blocked"
       ],
-      "fold": false,
+      "fold": true,
       "model": "claude-opus-5-5"
     }
   },
@@ -352,6 +352,18 @@
         "Acts in your Mac's apps, with permission",
         "Redesigned Settings with a privacy section",
         "Microphone choice and cleaner dictation"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "cd839dd7e413cabe": {
+      "channel": "release ai 7.1 beta 2",
+      "source_tags": [
+        "v287"
+      ],
+      "generated": "2026-12-02",
+      "bullets": [
+        "Fixes and polish"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
