@@ -64,15 +64,15 @@
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "a8c65033f20e0493": {
-      "channel": "nightly 2.0 nightly e902661",
+    "e042a012583a0a07": {
+      "channel": "nightly 2.0 nightly 17a8177",
       "source_tags": [
         "nightly"
       ],
       "generated": "2026-12-02",
       "bullets": [
-        "**Servers list and Add a server** — tidied, with a plainer intro and buttons regrouped beside the main actions",
-        "**Engine tab** — now organized into sections"
+        "**Interface polish** — buttons in a row and segmented choices now fit their labels and match each other",
+        "Shorter wording in Add a server and the server card; the update channel row keeps its height when flipped"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
