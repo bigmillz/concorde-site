@@ -46,36 +46,35 @@
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "49f9595d9b6390df": {
-      "channel": "prerelease 2.0 beta 9",
+    "8c4005dc2693b872": {
+      "channel": "prerelease 2.0 beta 10",
       "source_tags": [
-        "v69"
+        "v69",
+        "v70"
       ],
-      "generated": "2026-11-28",
+      "generated": "2026-12-02",
       "bullets": [
-        "**ConcordeVPN 2.0** — the new native app installs in place of 1.x and keeps your settings, servers and engine",
-        "**Auto mode** — weighs Stealth against Performance based on the network you're on",
-        "**USB phone fix** — the VPN stays on Wi-Fi when a phone is plugged in",
-        "**Not yet in 2.0** — bonding, the leak test and NextDNS on the servers stay in 1.5.7 until 2.1",
-        "Nightly and Prerelease copies move to 2.0 with their next update; Stable stays on 1.5.7"
+        "**ConcordeVPN 2.0** — replaces 1.x in place, keeps your settings, servers and engine; setup no longer needs 1.x",
+        "**Back from 1.x** — bonding connections with metered links and data limits, the leak test, Flush DNS and NextDNS",
+        "**Safer on its own** — Auto leaves a dead server and picks Stealth or Performance by network; DNS drift warning with Fix",
+        "**Menu bar** — opens over full-screen apps, shows a pause countdown, and holds the bypass choices"
       ],
-      "fold": false,
+      "fold": true,
       "model": "claude-opus-5-5"
     },
-    "43bde88d6f863b8f": {
-      "channel": "nightly 2.0 nightly e85fe6a",
+    "3b41b047d325add8": {
+      "channel": "nightly 2.0 nightly 0994c8d",
       "source_tags": [
         "nightly"
       ],
-      "generated": "2026-11-28",
+      "generated": "2026-12-02",
       "bullets": [
-        "**ConcordeVPN 2.0** — the native app installs in place of 1.x and keeps your settings, servers and engine",
-        "Nightly and Prerelease copies move to 2.0 with their next update; Stable stays on 1.5.7",
-        "**Auto mode** — weighs Stealth against Performance based on the network you are on",
-        "The VPN stays on Wi-Fi when a phone is plugged in",
-        "**Not yet in 2.0** — bonding, the leak test and NextDNS on the servers remain in 1.5.7 and are planned for 2.1"
+        "**Back from 1.x** — bonding connections with metered links, data limits and Low data, the leak test, Flush DNS cache, NextDNS",
+        "**No 1.x needed** — setup, engine install, start and updates, and server password changes; home devices can be checked",
+        "**Safer on its own** — Auto leaves a dead server, Stealth health checks, DNS drift warning with Fix, speed kept on network change",
+        "**Menu bar** — opens over full-screen apps, right under the menu bar, with a pause countdown beside the icon"
       ],
-      "fold": false,
+      "fold": true,
       "model": "claude-opus-5-5"
     }
   },
@@ -282,6 +281,20 @@
         "A backup provider for live search",
         "Redesigned Settings sidebar",
         "Switching to Classic look fixed"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "9ad56cf5e6942c78": {
+      "channel": "release vpn 2.0 beta 10",
+      "source_tags": [
+        "v70"
+      ],
+      "generated": "2026-12-02",
+      "bullets": [
+        "Bonding connections and leak test return",
+        "Setup and engine updates without 1.x",
+        "Auto switches away from a dead server"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
