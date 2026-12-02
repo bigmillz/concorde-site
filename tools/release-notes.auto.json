@@ -46,18 +46,33 @@
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "8c4005dc2693b872": {
-      "channel": "prerelease 2.0 beta 10",
+    "b515494c7f25e1a5": {
+      "channel": "prerelease 2.0 beta 12",
       "source_tags": [
         "v69",
-        "v70"
+        "v70",
+        "v71",
+        "v72"
       ],
       "generated": "2026-12-02",
       "bullets": [
-        "**ConcordeVPN 2.0** — replaces 1.x in place, keeps your settings, servers and engine; setup no longer needs 1.x",
-        "**Back from 1.x** — bonding connections with metered links and data limits, the leak test, Flush DNS and NextDNS",
-        "**Safer on its own** — Auto leaves a dead server and picks Stealth or Performance by network; DNS drift warning with Fix",
-        "**Menu bar** — opens over full-screen apps, shows a pause countdown, and holds the bypass choices"
+        "**ConcordeVPN 2.0** — the native app replaces 1.x in place with your settings and servers; bonding, leak test and NextDNS are back",
+        "**Add a server** — build one at DigitalOcean or Vultr with each location's ping and price, or use the one-line installer",
+        "**Updates** — pick Stable, Pre-release or Nightly in Settings; only versions signed by ConcordeVPN install",
+        "**Safer on its own** — Auto leaves a dead server, your set speed survives network changes, and a DNS drift warning offers Fix"
+      ],
+      "fold": true,
+      "model": "claude-opus-5-5"
+    },
+    "6da9c2947b896178": {
+      "channel": "nightly 2.0 nightly e792138",
+      "source_tags": [
+        "nightly"
+      ],
+      "generated": "2026-12-02",
+      "bullets": [
+        "**Server card** — an opened server gets its own card, split into sections from Details and Updates to devices and passwords",
+        "**Settings** — keeps one height on every page and scrolls instead of growing and shrinking"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
@@ -280,6 +295,33 @@
         "Bonding connections and leak test return",
         "Setup and engine updates without 1.x",
         "Auto switches away from a dead server"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "6456c55df6bba10f": {
+      "channel": "release vpn 2.0 beta 12",
+      "source_tags": [
+        "v72"
+      ],
+      "generated": "2026-12-02",
+      "bullets": [
+        "Redesigned server detail card",
+        "Settings window keeps one height and scrolls"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "293843e2f02363f0": {
+      "channel": "release vpn 2.0 beta 11",
+      "source_tags": [
+        "v71"
+      ],
+      "generated": "2026-12-02",
+      "bullets": [
+        "Build a server at DigitalOcean or Vultr from Settings",
+        "Pick an update channel: Stable, Pre-release or Nightly",
+        "Signed updates"
       ],
       "fold": false,
       "model": "claude-opus-5-5"

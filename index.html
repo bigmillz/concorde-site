@@ -904,7 +904,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
       <!-- releases:news -->
       <div class="news-day">
         <time datetime="2026-12-02">2 Dec</time>
-        <ul><li><a href="#concordevpn">ConcordeVPN</a> 2.0 beta 11 now available &mdash; Add a server; An update channel to pick in Settings &gt; About</li></ul>
+        <ul><li><a href="#concordevpn">ConcordeVPN</a> 2.0 beta 12 now available &mdash; Redesigned server detail card; Settings window keeps one height and scrolls</li></ul>
       </div>
       <div class="news-day">
         <time datetime="2026-12-01">1 Dec</time>
@@ -1229,11 +1229,11 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
               <div class="chan-top">
                 <span class="chan-name">Prerelease</span>
                 <span class="chan-ver">2.0</span>
-                <span class="chan-commit">beta 11</span>
+                <span class="chan-commit">beta 12</span>
                 <span class="chan-date">Released <time datetime="2026-12-02">2 Dec 2026</time></span>
               </div>
               <div class="btns">
-                <a class="btn" href="https://github.com/bigmillz/concordevpn-releases/releases/download/v71/ConcordeVPN-2.0.0.dmg">
+                <a class="btn" href="https://github.com/bigmillz/concordevpn-releases/releases/download/v72/ConcordeVPN-2.0.0.dmg">
                   <span class="os">macOS</span>
                   <span class="file">ConcordeVPN-2.0.0.dmg</span>
                   <svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v9M2.4 6.6 6 10.2l3.6-3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1242,7 +1242,29 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
               <details class="sum notes">
                 <summary>Release notes</summary>
                 <div class="sum-body">
-<ul><li>Add a server: build one at DigitalOcean or Vultr from Settings &gt; Servers</li><li>An update channel to pick in Settings &gt; About: Stable, Pre-release or Nightly</li><li>Updates are signed: this app installs a new version only if it carries ConcordeVPN's signature</li><li>No 1.x needed any more for first-time setup, installing, starting and updating the engine, or changing a server's passwords</li><li class="more">Plus 11 more changes &mdash; <a href="https://github.com/bigmillz/concordevpn-releases/releases">full notes on GitHub</a></li></ul>
+<ul><li><b>ConcordeVPN 2.0</b> — the native app replaces 1.x in place with your settings and servers; bonding, leak test and NextDNS are back</li><li><b>Add a server</b> — build one at DigitalOcean or Vultr with each location's ping and price, or use the one-line installer</li><li><b>Updates</b> — pick Stable, Pre-release or Nightly in Settings; only versions signed by ConcordeVPN install</li><li><b>Safer on its own</b> — Auto leaves a dead server, your set speed survives network changes, and a DNS drift warning offers Fix</li><li class="more">Plus smaller fixes and polish &mdash; <a href="https://github.com/bigmillz/concordevpn-releases/releases">full notes on GitHub</a></li></ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="chan">
+              <div class="chan-top">
+                <span class="chan-name">Nightly</span>
+                <span class="chan-ver">2.0</span>
+                <span class="chan-commit" data-nightly-commit="vpn" data-nightly-ver="2.0">build e792138</span>
+                <span class="chan-date">Built <time datetime="2026-12-02" data-nightly-date="vpn">2 Dec 2026</time></span>
+              </div>
+              <div class="btns">
+                <a class="btn" href="https://github.com/bigmillz/concordevpn-releases/releases/download/nightly/ConcordeVPN-2.0.0.dmg">
+                  <span class="os">macOS</span>
+                  <span class="file">ConcordeVPN-2.0.0.dmg</span>
+                  <svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v9M2.4 6.6 6 10.2l3.6-3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <details class="sum notes">
+                <summary>Release notes</summary>
+                <div class="sum-body">
+<ul><li><b>Server card</b> — an opened server gets its own card, split into sections from Details and Updates to devices and passwords</li><li><b>Settings</b> — keeps one height on every page and scrolls instead of growing and shrinking</li><li class="more">Plus smaller fixes and polish &mdash; <a href="https://github.com/bigmillz/concordevpn-releases/releases">full notes on GitHub</a></li></ul>
                 </div>
               </details>
             </div>
