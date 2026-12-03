@@ -15,20 +15,6 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "bb8f70ed7bfed00f": {
-      "channel": "nightly 7.0.2 nightly e9e4c22",
-      "source_tags": [
-        "nightly"
-      ],
-      "generated": "2026-12-01",
-      "bullets": [
-        "**Settings** — now uses the same layout as ConcordeVPN",
-        "**Live search** — now has a backup to fall back on",
-        "Switching to Classic now works"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
     "07fcfe016e1e033c": {
       "channel": "prerelease 7.1 beta 2",
       "source_tags": [
@@ -42,6 +28,16 @@
         "**Settings redesigned** — About comes first, General holds Appearance and Voice, and Privacy and data has its own section",
         "**Servers** stay current while the window is open, and searches can go through your own server when blocked"
       ],
+      "fold": true,
+      "model": "claude-opus-5-5"
+    },
+    "4db2dafff0b3d6d6": {
+      "channel": "nightly 7.1 nightly 1168fb3",
+      "source_tags": [
+        "nightly"
+      ],
+      "generated": "2026-12-03",
+      "bullets": [],
       "fold": true,
       "model": "claude-opus-5-5"
     }
@@ -80,17 +76,19 @@
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "e042a012583a0a07": {
-      "channel": "nightly 2.0 nightly 17a8177",
+    "ed13f66b71cbbf94": {
+      "channel": "nightly 2.0 nightly 9452e7b",
       "source_tags": [
         "nightly"
       ],
-      "generated": "2026-12-02",
+      "generated": "2026-12-03",
       "bullets": [
-        "**Interface polish** — buttons in a row and segmented choices now fit their labels and match each other",
-        "Shorter wording in Add a server and the server card; the update channel row keeps its height when flipped"
+        "**2.0 features for the first release candidate** — pick a line, a \"may be low\" warning, Brutal's ceiling, and What's new",
+        "**Safer updates** — updates are signed for 1.x too, and the app will not install an older version",
+        "**Engine tab** — split into Controls, Remove and Log sections, with shorter wording",
+        "**Servers list and Add a server** — simpler layout, with buttons sized to fit their labels"
       ],
-      "fold": false,
+      "fold": true,
       "model": "claude-opus-5-5"
     }
   },
