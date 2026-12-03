@@ -632,6 +632,29 @@ write_quic_sysctl() {
   chmod 0644 "$SYSCTL_FILE" || return 1
 }
 
+# fq now, not from the next reboot (2.0 review, perf B6): default_qdisc only
+# shapes queues made later, so the NIC kept fq_codel until a reboot and BBR
+# paced without it. Re-made only where it is not fq already - at the root,
+# or under a multiqueue NIC's mq, whose children take default_qdisc when the
+# root is made again. A queue swap drops what is queued at that instant; TCP
+# resends it. Best effort, never fatal.
+fq_now() {
+  command -v tc >/dev/null 2>&1 || return 0
+  local nic q
+  nic="$(ip -o -4 route show default 2>/dev/null | awk '{print $5; exit}')"
+  [[ -n "$nic" ]] || return 0
+  q="$(tc qdisc show dev "$nic" 2>/dev/null)" || return 0
+  if [[ "$q" == *"qdisc mq 0: root"* ]]; then
+    [[ "$q" == *"qdisc fq_codel"* || "$q" == *"qdisc pfifo_fast"* ]] || return 0
+    tc qdisc replace dev "$nic" root pfifo_fast >/dev/null 2>&1 \
+      && tc qdisc replace dev "$nic" root mq >/dev/null 2>&1 \
+      || { tc qdisc replace dev "$nic" root mq >/dev/null 2>&1; return 0; }
+  elif [[ "$q" != *"qdisc fq 0: root"* ]]; then
+    tc qdisc replace dev "$nic" root fq >/dev/null 2>&1 || return 0
+  fi
+  ok "fq queueing active on ${nic}"
+}
+
 do_tune_net() {
   [[ $EUID -eq 0 ]] || die "must run as root (sudo)"
   [[ -r "$META_FILE" ]] || die "no ${META_FILE} — run './concordevpn-server.sh install' first"
@@ -643,6 +666,7 @@ do_tune_net() {
   [[ -n "$um" ]] || warn "could not read this server's memory from ${MEMINFO}: udp_mem not set"
   # this file alone: --system would load every other file in sysctl.d again
   sysctl -q -p "$SYSCTL_FILE" >/dev/null 2>&1 || warn "some sysctl keys rejected by this kernel"
+  [[ "$(sysctl -n net.core.default_qdisc 2>/dev/null)" == fq ]] && fq_now
   if (( rc == 2 )); then
     ok "UDP buffers already set${um:+ (udp_mem $um pages)}"
   else
@@ -1906,10 +1930,10 @@ say "Tuning kernel for high-rate QUIC"
 write_quic_sysctl || (( $? == 2 )) || die "could not write ${SYSCTL_FILE}"
 modprobe tcp_bbr 2>/dev/null || true
 sysctl -q --system >/dev/null 2>&1 || warn "some sysctl keys rejected by this kernel"
-# default_qdisc only shapes qdiscs created LATER: the NIC keeps the root qdisc
-# it booted with (fq_codel on Ubuntu) until the next reboot, so fq is not
-# active yet and this used to claim it was. BBR paces by itself meanwhile.
-ok "socket buffers raised to 32 MB, bbr active (fq from the next reboot)"
+ok "socket buffers raised to 32 MB, bbr active"
+# default_qdisc only shapes qdiscs created LATER: the NIC keeps the one it
+# booted with (fq_codel on Ubuntu) until it is made again - now, below
+[[ "$(sysctl -n net.core.default_qdisc 2>/dev/null)" == fq ]] && fq_now
 
 # NIC offloads: best-effort, purely a pps win. Never fatal. Runtime only - a
 # reboot puts the NIC's defaults back (GRO/GSO/TSO are normally on anyway;
