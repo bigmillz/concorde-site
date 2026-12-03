@@ -30,16 +30,6 @@
       ],
       "fold": true,
       "model": "claude-opus-5-5"
-    },
-    "4db2dafff0b3d6d6": {
-      "channel": "nightly 7.1 nightly 1168fb3",
-      "source_tags": [
-        "nightly"
-      ],
-      "generated": "2026-12-03",
-      "bullets": [],
-      "fold": true,
-      "model": "claude-opus-5-5"
     }
   },
   "bigmillz/concordevpn-releases": {
