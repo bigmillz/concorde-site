@@ -2,6 +2,42 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "d66ef0b",
+   "version": "0.5.8709",
+   "date": "2026-12-07",
+   "summary": "On phones the footer lives only in Settings, About"
+  },
+  {
+   "commit": "aef8a8e",
+   "version": "0.5.8708",
+   "date": "2026-12-07",
+   "summary": "A one-screen Home on phones, About in Settings, and the family's line under the Concorde mark"
+  },
+  {
+   "commit": "0d4c8ca",
+   "version": "0.5.8698",
+   "date": "2026-12-07",
+   "summary": "The iPhone app: notifications, Sign in with Apple, Google sign-in, and links that open it"
+  },
+  {
+   "commit": "47c86fb",
+   "version": "0.5.8644",
+   "date": "2026-12-07",
+   "summary": "The start of the ConcordeGo iPhone app, and the site knows when it is inside it"
+  },
+  {
+   "commit": "e9df09e",
+   "version": "0.5.8631",
+   "date": "2026-12-07",
+   "summary": "Sign-in through Cloudflare is accepted only from this site's own applications"
+  },
+  {
+   "commit": "b1a0a86",
+   "version": "0.5.8628",
+   "date": "2026-12-07",
+   "summary": "Security hardening across sign-in, the airport chat, meet-ups, invitations and notifications"
+  },
+  {
    "commit": "fa4ba9b",
    "version": "0.5.8521",
    "date": "2026-11-28",
