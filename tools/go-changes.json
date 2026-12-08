@@ -2,6 +2,66 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "054ea1d",
+   "version": "0.5.8821",
+   "date": "2026-12-08",
+   "summary": "The phone's tab bar is a floating glass capsule"
+  },
+  {
+   "commit": "ab238f8",
+   "version": "0.5.8820",
+   "date": "2026-12-08",
+   "summary": "On phones the backdrop runs to the bottom edge behind a frosted tab bar, and the photo glides slowly"
+  },
+  {
+   "commit": "6d1b262",
+   "version": "0.5.8818",
+   "date": "2026-12-08",
+   "summary": "A much faster start: the page opens from this phone's own copy, already signed in; and in the iPhone app the sky runs up behind the Dynamic Island"
+  },
+  {
+   "commit": "d599891",
+   "version": "0.5.8802",
+   "date": "2026-12-08",
+   "summary": "A living sky behind the app on phones, more backdrop photos, and a quieter pass away from the airport"
+  },
+  {
+   "commit": "c009414",
+   "version": "0.5.8783",
+   "date": "2026-12-08",
+   "summary": "Quieter, truer planes in the phone's sky: a fine contrail that takes the hour's light"
+  },
+  {
+   "commit": "4666e68",
+   "version": "0.5.8777",
+   "date": "2026-12-08",
+   "summary": "A place behind the app on phones, and the pass leads with who's at your airport"
+  },
+  {
+   "commit": "25cf830",
+   "version": "0.5.8765",
+   "date": "2026-12-08",
+   "summary": "Mockup: planes with contrails and wingtip lights over the mountains"
+  },
+  {
+   "commit": "e27d2d2",
+   "version": "0.5.8761",
+   "date": "2026-12-08",
+   "summary": "A smaller wing beside the name in the top left"
+  },
+  {
+   "commit": "8e47588",
+   "version": "0.5.8758",
+   "date": "2026-12-08",
+   "summary": "Even spacing between CONCORDE and GO in the top-left name"
+  },
+  {
+   "commit": "27ecba7",
+   "version": "0.5.8756",
+   "date": "2026-12-08",
+   "summary": "A faster start: the sky's colour from the first frame, then the wash as the page is ready"
+  },
+  {
    "commit": "dfe5501",
    "version": "0.5.8746",
    "date": "2026-12-08",
