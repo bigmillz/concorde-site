@@ -2,6 +2,30 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "dfe5501",
+   "version": "0.5.8746",
+   "date": "2026-12-08",
+   "summary": "One logo everywhere on phones, and a half-second wash in place of an opening"
+  },
+  {
+   "commit": "1139c18",
+   "version": "0.5.8740",
+   "date": "2026-12-08",
+   "summary": "The family lockup in the top left, the pass arriving on its own sky, smoother tab changes, and no opening animation"
+  },
+  {
+   "commit": "15645d2",
+   "version": "0.5.8731",
+   "date": "2026-12-08",
+   "summary": "The pass centred between the top bar and the tabs on phones"
+  },
+  {
+   "commit": "34d5e74",
+   "version": "0.5.8729",
+   "date": "2026-12-08",
+   "summary": "On phones, Home is the pass alone, with Scan beside your code"
+  },
+  {
    "commit": "d66ef0b",
    "version": "0.5.8709",
    "date": "2026-12-07",
