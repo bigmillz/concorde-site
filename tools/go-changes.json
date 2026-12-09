@@ -2,6 +2,84 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "21afff8",
+   "version": "0.5.9056",
+   "date": "2026-12-09",
+   "summary": "The phone header's stripes are a wide band across the corner again, in the photo's colours, with the name on them in one solid ink"
+  },
+  {
+   "commit": "3e6bb60",
+   "version": "0.5.9047",
+   "date": "2026-12-09",
+   "summary": "A cleaner phone header: small stripes in the very corner with the name clear of them, reaching the screen's corner in the iPhone app; the welcome offers Not now, with the tour as an arrow link or a swipe"
+  },
+  {
+   "commit": "9553f53",
+   "version": "0.5.9035",
+   "date": "2026-12-09",
+   "summary": "The stripes take calmer colours from the photo behind them and fly in already matched; no more sparks, stars or twinkling dust"
+  },
+  {
+   "commit": "dc587d6",
+   "version": "0.5.9019",
+   "date": "2026-12-09",
+   "summary": "The pass arrives in plain white light: no rainbow shimmer or violet glow while it draws"
+  },
+  {
+   "commit": "6a268ab",
+   "version": "0.5.9013",
+   "date": "2026-12-09",
+   "summary": "On loading only the stripes cross the window: no wash of light, rings or glow, and nothing shows before them; a plain sky until the photo loads, no placeholder mountains; the sun's ray off the pass is gone"
+  },
+  {
+   "commit": "969a558",
+   "version": "0.5.8997",
+   "date": "2026-12-09",
+   "summary": "The stripes fly in one by one, sharp and crossing, and land in turn; the pass's top is a clear pane of glass; nothing follows the mouse any more"
+  },
+  {
+   "commit": "0455cdf",
+   "version": "0.5.8983",
+   "date": "2026-12-09",
+   "summary": "The stripes open giant and fall into the corner; the greeting is traced in light; the sun in the picture flares and bounces off the pass; the picture is behind every tab; the pass's top is clearer glass"
+  },
+  {
+   "commit": "49a18cd",
+   "version": "0.5.8947",
+   "date": "2026-12-09",
+   "summary": "The pass arrives with a show on phones and computers and its top is glass; the phone's top wears the stripes and the name; a little more motion in the sky"
+  },
+  {
+   "commit": "cb32464",
+   "version": "0.5.8929",
+   "date": "2026-12-09",
+   "summary": "Home on computers arrives with a show: the corner stripe is struck in with light and sparks in the picture's own colours, and the greeting, pass and cards follow"
+  },
+  {
+   "commit": "995ecb5",
+   "version": "0.5.8911",
+   "date": "2026-12-09",
+   "summary": "The corner stripe is struck in with light when the page opens and its colours are bolder; no more planes crossing the sky"
+  },
+  {
+   "commit": "a3d45b8",
+   "version": "0.5.8898",
+   "date": "2026-12-09",
+   "summary": "The corner stripe comes alive on computers: colour drifts through it, a glint slides down, and a soft glow falls on the page"
+  },
+  {
+   "commit": "9369c6f",
+   "version": "0.5.8893",
+   "date": "2026-12-09",
+   "summary": "On computers: the Concorde mark in the footer is the family's own lockup, Home grows on a wide window, and the pass wears the corner's stripes"
+  },
+  {
+   "commit": "80b1aaf",
+   "version": "0.5.8890",
+   "date": "2026-12-09",
+   "summary": "A test of a fuller effects show on the computer's Home, off unless asked for"
+  },
+  {
    "commit": "c15ae05",
    "version": "0.5.8882",
    "date": "2026-12-08",
@@ -330,66 +408,6 @@
    "version": "0.5.8274",
    "date": "2026-11-09",
    "summary": "A simpler Home with only your trips and what's new by default, and tabs that slide"
-  },
-  {
-   "commit": "1ed6984",
-   "version": "0.5.8265",
-   "date": "2026-11-08",
-   "summary": "Tap a place to search it right away, a more beautiful heading, and simpler search defaults"
-  },
-  {
-   "commit": "cb42098",
-   "version": "0.5.8254",
-   "date": "2026-11-08",
-   "summary": "A cleaner Home: the search and two clear tiles, find a flight and find your friends, with the page centred and empty cards gone"
-  },
-  {
-   "commit": "9ef8728",
-   "version": "0.5.8243",
-   "date": "2026-11-08",
-   "summary": "Cleaner pages: one left edge on every tab, quieter page buttons, tidier empty cards and results header"
-  },
-  {
-   "commit": "329a210",
-   "version": "0.5.8238",
-   "date": "2026-11-08",
-   "summary": "A simpler, centred front page with the search up front, and Settings now shows only what works"
-  },
-  {
-   "commit": "5786c98",
-   "version": "0.5.8228",
-   "date": "2026-11-08",
-   "summary": "Fixes across Home and the social tabs: Back moves between tabs, side panels no longer freeze the page, friend chips on the map open, and removing a trip asks first"
-  },
-  {
-   "commit": "5c20ef1",
-   "version": "0.5.8214",
-   "date": "2026-11-08",
-   "summary": "Smoother tabs, cards that lift under the pointer, and leaner result rows with one footer"
-  },
-  {
-   "commit": "c6ea353",
-   "version": "0.5.8209",
-   "date": "2026-11-08",
-   "summary": "Trip ideas on an empty map, tidier Home cards, a simpler passport card, Back that works, and the 2nd and 3rd picks back in the results list"
-  },
-  {
-   "commit": "67392e9",
-   "version": "0.5.8159",
-   "date": "2026-11-08",
-   "summary": "Version 0.5: a calmer welcome, smoother moves between screens, a route card with a plane while flights load, and Cash or Points no longer reshuffles the results"
-  },
-  {
-   "commit": "83997fd",
-   "version": "0.2.8130",
-   "date": "2026-11-08",
-   "summary": "Type just a city to search: the Magic trip box suggests places as you type, fills in where you fly from, and the opening plays every visit"
-  },
-  {
-   "commit": "e3e72e7",
-   "version": "0.2.8104",
-   "date": "2026-11-08",
-   "summary": "Search results now show which friends are around each flight: in the city you land in, at your connection, and the meet-ups at your airports"
   }
  ]
 }
