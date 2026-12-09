@@ -2,6 +2,48 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "c15ae05",
+   "version": "0.5.8882",
+   "date": "2026-12-08",
+   "summary": "Home on computers: more lifelike planes, a living sky over the city photo, one row of clearer glass cards, and a corner banner that takes its colour from the photo"
+  },
+  {
+   "commit": "3642611",
+   "version": "0.5.8864",
+   "date": "2026-12-08",
+   "summary": "More motion between tabs on computers: pages glide in from the side and a band of light crosses the window"
+  },
+  {
+   "commit": "917d02c",
+   "version": "0.5.8862",
+   "date": "2026-12-08",
+   "summary": "A fuller Home on computers: a welcome, your pass, the sky behind, and a row of things to see and do"
+  },
+  {
+   "commit": "c2a6e78",
+   "version": "0.5.8835",
+   "date": "2026-12-08",
+   "summary": "The iPhone app finds your airport by itself once location is allowed"
+  },
+  {
+   "commit": "c631368",
+   "version": "0.5.8826",
+   "date": "2026-12-08",
+   "summary": "Tests follow the floating tab bar"
+  },
+  {
+   "commit": "7b7f083",
+   "version": "0.5.8825",
+   "date": "2026-12-08",
+   "summary": "The corner stripes fade out level, straight down the page"
+  },
+  {
+   "commit": "e634856",
+   "version": "0.5.8822",
+   "date": "2026-12-08",
+   "summary": "On a computer, Home's cards keep clear of the logo in a short window"
+  },
+  {
    "commit": "054ea1d",
    "version": "0.5.8821",
    "date": "2026-12-08",
