@@ -179,20 +179,6 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "53c773e1cb554891": {
-      "channel": "release ai 7.0 beta 1",
-      "source_tags": [
-        "v278"
-      ],
-      "generated": "2026-11-30",
-      "bullets": [
-        "A native Mac app",
-        "Horizon, a redesigned home and chat",
-        "Import chats from ChatGPT, Claude or Gemini"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
     "873c4506291a4909": {
       "channel": "release ai 7.0.1",
       "source_tags": [
