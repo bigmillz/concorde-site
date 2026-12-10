@@ -2,6 +2,18 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "924f922",
+   "version": "0.6.9489",
+   "date": "2026-12-10",
+   "summary": "A Support page: how to reach ConcordeGo, report someone, report a bug and manage your account"
+  },
+  {
+   "commit": "f29c53f",
+   "version": "0.6.9487",
+   "date": "2026-12-10",
+   "summary": "Version 0.6: open to everyone. Sturdier sign-in, log out and Back; a real Unblock; a safer airport chat; a language filter on messages; new Terms; the iPhone app's no-signal screen and privacy manifest"
+  },
+  {
    "commit": "21afff8",
    "version": "0.5.9056",
    "date": "2026-12-09",
@@ -294,120 +306,6 @@
    "version": "0.5.8350",
    "date": "2026-11-10",
    "summary": "One glass style across Home, a search bar that glows as you type, buttons that press in, and places with accents like Reykjavík now search"
-  },
-  {
-   "commit": "392d3f9",
-   "version": "0.5.8346",
-   "date": "2026-11-09",
-   "summary": "Home's map now fills the screen edge to edge"
-  },
-  {
-   "commit": "93a9b72",
-   "version": "0.5.8344",
-   "date": "2026-11-09",
-   "summary": "The corner banner takes the colour of the time of day, without the plane"
-  },
-  {
-   "commit": "4998eff",
-   "version": "0.5.8341",
-   "date": "2026-11-09",
-   "summary": "The corner banner keeps to two colours: lavender on dark skies, indigo on light ones"
-  },
-  {
-   "commit": "923ac86",
-   "version": "0.5.8339",
-   "date": "2026-11-09",
-   "summary": "Faster searches that ask every flight source at once, and a lighter page to download"
-  },
-  {
-   "commit": "099c57c",
-   "version": "0.5.8332",
-   "date": "2026-11-09",
-   "summary": "Flights land into place when results arrive, and the logo's plane sits clear of its stripes"
-  },
-  {
-   "commit": "3d49909",
-   "version": "0.5.8329",
-   "date": "2026-11-09",
-   "summary": "The striped corner banner is back on Home, wider, with the plane tucked against it"
-  },
-  {
-   "commit": "f729f0d",
-   "version": "0.5.8320",
-   "date": "2026-11-09",
-   "summary": "The logo's lavender stripes are back, shooting in like speed lines as the page opens"
-  },
-  {
-   "commit": "83ebafb",
-   "version": "0.5.8317",
-   "date": "2026-11-09",
-   "summary": "On phones, Where to? sits right under today's flight"
-  },
-  {
-   "commit": "0ef3b85",
-   "version": "0.5.8294",
-   "date": "2026-11-09",
-   "summary": "Home balances the map and your cards to fill the window, the Concorde mark sits in the corner"
-  },
-  {
-   "commit": "7c3a6c4",
-   "version": "0.5.8309",
-   "date": "2026-11-09",
-   "summary": "The demo's Plan to meet opens the made-up friend's chat with the first line written"
-  },
-  {
-   "commit": "3af61a3",
-   "version": "0.5.8306",
-   "date": "2026-11-09",
-   "summary": "The hero's recent searches keep to one short line; airline tiles stand off the glass"
-  },
-  {
-   "commit": "d5c6df2",
-   "version": "0.5.8301",
-   "date": "2026-11-09",
-   "summary": "Plan to meet a friend straight from the top pick, and the results, trips, Friends and Meet in the hero's light"
-  },
-  {
-   "commit": "6527d2b",
-   "version": "0.5.8297",
-   "date": "2026-11-09",
-   "summary": "Type a place on Home and press Enter to see flights; recent searches one tap under the bar"
-  },
-  {
-   "commit": "3ca386c",
-   "version": "0.5.8287",
-   "date": "2026-11-09",
-   "summary": "Front page test follows friends on the map"
-  },
-  {
-   "commit": "42006ac",
-   "version": "0.5.8286",
-   "date": "2026-11-09",
-   "summary": "Places to go on the map beside your next trip, one tap to flights"
-  },
-  {
-   "commit": "f903af4",
-   "version": "0.5.8282",
-   "date": "2026-11-09",
-   "summary": "A bolder Home: the full map behind, the destination lit in chrome with a passing glint, and glass that glows"
-  },
-  {
-   "commit": "7206912",
-   "version": "0.5.8281",
-   "date": "2026-11-09",
-   "summary": "A simpler trip page, one clear timeline with each step a single line, and Home's cards always the full width"
-  },
-  {
-   "commit": "86449ae",
-   "version": "0.5.8275",
-   "date": "2026-11-09",
-   "summary": "Your trips now spans the same width as the map above it"
-  },
-  {
-   "commit": "41e55ca",
-   "version": "0.5.8274",
-   "date": "2026-11-09",
-   "summary": "A simpler Home with only your trips and what's new by default, and tabs that slide"
   }
  ]
 }
