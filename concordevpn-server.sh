@@ -16,9 +16,18 @@
 #   ./concordevpn-server.sh uninstall
 #
 set -euo pipefail
+# Nothing this script writes can be read by others unless it says so (review
+# 2026-12-09, S30): a config holding a password was world-readable between
+# its `cat >` and its chmod. A file others must read gets an explicit mode.
+umask 077
+# Packages install with their own modes, but their maintainer scripts follow
+# the umask: they get the usual one.
+apt-get() { (umask 022; command apt-get "$@"); }
 
 # ---------------------------------------------------------------- constants --
 HY_VERSION="app/v2.10.0"
+HY_VERSION_PINNED="$HY_VERSION"   # the release HY_SHA_* below are for
+HY_SHA_ARG=""          # --hy-sha256: the asset's SHA-256 for any other --hy-version
 REPO="apernet/hysteria"
 BIN_PATH="/usr/local/bin/hysteria"
 CFG_DIR="/etc/hysteria"
@@ -173,7 +182,9 @@ Options:
   --no-fail2ban       No fail2ban on an OpenSSH older than 9.8 (newer ones
                       block repeat login failures themselves)
   --no-auto-reboot    Install security updates but never reboot for them
-  --hy-version TAG    Hysteria release tag (default: app/v2.10.0)
+  --hy-version TAG    Hysteria release tag (default: app/v2.10.0); another tag
+                      needs --hy-sha256 with its linux asset's SHA-256
+  --hy-sha256 HEX     SHA-256 of hysteria-linux-ARCH for --hy-version
   --no-reality        Skip the VLESS/REALITY transport (Xray-core)
   --reality-port N    TCP port for REALITY (default: 8443)
   --reality-sni HOST  Site REALITY borrows a certificate from
@@ -196,9 +207,18 @@ Add Hysteria on UDP 3478 to a server that is already set up (touches nothing
 else; 'off' takes it away again):
   ./concordevpn-server.sh zoom-port          (or: zoom-port off)
 
+Let an existing server's Trojan carry many connections in one (touches
+nothing else; plain clients keep working; 'off' takes it away again):
+  ./concordevpn-server.sh trojan-mux         (or: trojan-mux off)
+
 Bring an existing server's UDP buffer settings up to this version's (the
 kernel file 99-v23-quic.conf only; nothing restarts, no key changes):
   ./concordevpn-server.sh tune-net
+
+Bring the proxies (Hysteria 2, sing-box, Xray) up to this script's pinned,
+checksum-verified versions and restart them (no key, password or setting
+changes):
+  ./concordevpn-server.sh upgrade
 
 Use your NextDNS profile for the server's lookups (or stop: 'nextdns off'):
   ./concordevpn-server.sh nextdns abc123
@@ -222,7 +242,9 @@ USAGE
 ACTION="${1:-install}"
 [[ "$ACTION" == "-h" || "$ACTION" == "--help" ]] && { usage; exit 0; }
 case "$ACTION" in
-  install|uninstall|reality) shift || true ;;
+  install|uninstall|reality|upgrade) shift || true ;;
+  trojan-mux) shift || true
+              TROJAN_MUX_ON=1; if [[ "${1:-}" == off ]]; then TROJAN_MUX_ON=0; shift; fi ;;
   zoom-port)  shift || true
               if [[ "${1:-}" == off ]]; then ALT_ENABLED=0; shift; fi ;;
   tune-net)   shift || true ;;
@@ -266,6 +288,7 @@ while [[ $# -gt 0 ]]; do
     --no-fail2ban) FAIL2BAN=0; shift ;;
     --no-auto-reboot) AUTO_REBOOT=0; shift ;;
     --hy-version)  HY_VERSION="$2"; shift 2 ;;
+    --hy-sha256)   HY_SHA_ARG="$2"; shift 2 ;;
     --no-reality)     REALITY_ENABLED=0; shift ;;
     # remembered separately so the standalone `reality` path can tell an
     # explicit flag from the value it recovered out of an existing config
@@ -310,6 +333,14 @@ check_num --up "$CLI_UP_MBPS" 1 100000
 check_num "--hop (start)" "$HOP_START" 1 65535
 check_num "--hop (end)" "$HOP_END" 1 65535
 (( HOP_START <= HOP_END )) || die "--hop A-B needs A no bigger than B, got ${HOP_START}-${HOP_END}"
+# Another Hysteria release is installed only against a hash given with it
+# (review 2026-12-09, S9): the pinned ones are for the pinned release alone.
+[[ "$HY_VERSION" =~ ^app/v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "--hy-version looks like app/v2.10.0, got '${HY_VERSION}'"
+if [[ -n "$HY_SHA_ARG" ]]; then
+  [[ "$HY_SHA_ARG" =~ ^[0-9a-f]{64}$ ]] || die "--hy-sha256 must be 64 lowercase hex digits"
+elif [[ "$HY_VERSION" != "$HY_VERSION_PINNED" ]]; then
+  die "--hy-version ${HY_VERSION} needs --hy-sha256 <SHA-256 of hysteria-linux-$( [[ "$(uname -m)" == aarch64 ]] && echo arm64 || echo amd64 )> - only ${HY_VERSION_PINNED} is pinned here"
+fi
 [[ "$CC_MODE" == "brutal" || "$CC_MODE" == "bbr" ]] || die "--cc must be 'brutal' or 'bbr'"
 [[ "$TUN_MTU" =~ ^[0-9]+$ ]] && (( TUN_MTU >= 1200 && TUN_MTU <= 1500 )) \
   || die "--mtu must be 1200-1500"
@@ -449,7 +480,7 @@ do_uninstall() {
   if [[ -f "$NEXTDNS_DROPIN" || -e "$RESOLV_ORIG" || -L "$RESOLV_ORIG" ]]; then
     rm -f "$NEXTDNS_DROPIN"
     if [[ -e "$RESOLV_ORIG" || -L "$RESOLV_ORIG" ]]; then
-      rm -f "$RESOLV_CONF" && cp -P "$RESOLV_ORIG" "$RESOLV_CONF" && rm -f "$RESOLV_ORIG"
+      rm -f "$RESOLV_CONF" && cp -pP "$RESOLV_ORIG" "$RESOLV_CONF" && rm -f "$RESOLV_ORIG"
     fi
     systemctl restart systemd-resolved 2>/dev/null || true
   fi
@@ -700,7 +731,8 @@ nextdns_on() {    # $1: the profile ID
   fi
   local old=""
   [[ -f "$NEXTDNS_DROPIN" ]] && old="$(cat "$NEXTDNS_DROPIN")"
-  mkdir -p "$(dirname "$NEXTDNS_DROPIN")"
+  # systemd-resolved runs as its own user and reads this folder itself
+  install -d -m 0755 "$(dirname "$NEXTDNS_DROPIN")"
   cat > "$NEXTDNS_DROPIN" <<RES
 # ConcordeVPN: this server's lookups go through NextDNS (concordevpn-server.sh nextdns)
 [Resolve]
@@ -723,7 +755,7 @@ RES
       warn "systemd-resolved has no local stub here ($RESOLV_STUB); nothing changed"
       return 1
     fi
-    [[ -e "$RESOLV_ORIG" || -L "$RESOLV_ORIG" ]] || cp -P "$RESOLV_CONF" "$RESOLV_ORIG"
+    [[ -e "$RESOLV_ORIG" || -L "$RESOLV_ORIG" ]] || cp -pP "$RESOLV_CONF" "$RESOLV_ORIG"
     ln -sfn "$RESOLV_STUB" "$RESOLV_CONF"
     swapped=1
   fi
@@ -752,7 +784,7 @@ RES
 
 resolv_restore() {   # the resolv.conf the server had before NextDNS
   if [[ -e "$RESOLV_ORIG" || -L "$RESOLV_ORIG" ]]; then
-    rm -f "$RESOLV_CONF" && cp -P "$RESOLV_ORIG" "$RESOLV_CONF" && rm -f "$RESOLV_ORIG"
+    rm -f "$RESOLV_CONF" && cp -pP "$RESOLV_ORIG" "$RESOLV_CONF" && rm -f "$RESOLV_ORIG"
   fi
 }
 
@@ -864,28 +896,200 @@ XRAY_SHA_64="23cd9af937744d97776ee35ecad4972cf4b2109d1e0fe6be9930467608f7c8ae"
 XRAY_SHA_arm64_v8a="4d30283ae614e3057f730f67cd088a42be6fdf91f8639d82cb69e48cde80413c"
 SB_SHA_amd64="e37c312859dfa84cba148f41072ff6369f08361ae91d622dc1fd3aab49611a8d"
 SB_SHA_arm64="d587fb00bdc3c044227f35d15d154f271bc75108475091eda2542e4b82bb2949"
+# Hysteria's too (review 2026-12-09, S9): hashes.txt from the same release
+# only proved the download matched whatever that release page said.
+# From app/v2.10.0's hashes.txt (build/hysteria-linux-amd64, -arm64), 2026-12-09.
+HY_SHA_amd64="04f7804159ef1d798de12a817d73aab4b9040ebe45fc62e223000c5c59e987fe"
+HY_SHA_arm64="8995b33085f7b07769955e23c1c53468064ebf6c408b1d7b663044556898426a"
+
+# The three proxies, each fetched and checked against its pin before it is
+# installed - by install, by reality, and by upgrade.
+fetch_hysteria() {
+  local arch want tmp
+  case "$(uname -m)" in
+    x86_64|amd64) arch="amd64" ;;
+    aarch64|arm64) arch="arm64" ;;
+    *) die "unsupported architecture: $(uname -m)" ;;
+  esac
+  want="HY_SHA_${arch}"; want="${HY_SHA_ARG:-${!want}}"
+  tmp="$(mktemp -d)"
+  curl -fsSL --retry 3 -o "${tmp}/hysteria" \
+      "https://github.com/${REPO}/releases/download/${HY_VERSION//\//%2F}/hysteria-linux-${arch}" \
+    || { rm -rf "$tmp"; die "download failed: Hysteria ${HY_VERSION} (${arch})"; }
+  sha_ok "${tmp}/hysteria" "$want" \
+    || { rm -rf "$tmp"; die "Hysteria ${HY_VERSION} does not match its pinned checksum - refusing to install"; }
+  install -m 0755 "${tmp}/hysteria" "$BIN_PATH"
+  rm -rf "$tmp"
+  ok "hysteria ${HY_VERSION} installed, sha256 ${want:0:16}… verified"
+}
+fetch_singbox() {
+  local arch want tmp tgz
+  arch="amd64"; [[ "$(uname -m)" == "aarch64" ]] && arch="arm64"
+  tgz="sing-box-${SB_VER}-linux-${arch}.tar.gz"
+  want="SB_SHA_${arch}"
+  tmp="$(mktemp -d)"
+  curl -fsSL --retry 3 -o "${tmp}/${tgz}" "https://github.com/SagerNet/sing-box/releases/download/v${SB_VER}/${tgz}" \
+    || { rm -rf "$tmp"; die "could not download sing-box ${SB_VER}"; }
+  sha_ok "${tmp}/${tgz}" "${!want}" \
+    || { rm -rf "$tmp"; die "sing-box ${SB_VER} does not match its pinned checksum - refusing to install"; }
+  tar -xzf "${tmp}/${tgz}" -C "$tmp"
+  install -m 0755 "${tmp}"/sing-box-*/sing-box /usr/local/bin/sing-box
+  rm -rf "$tmp"
+  ok "sing-box $(/usr/local/bin/sing-box version | head -1 | awk '{print $3}') installed"
+}
+singbox_dirs() {
+  install -d -m 0750 -o root -g "$SVC_USER" /etc/sing-box
+  install -d -m 0750 -o "$SVC_USER" -g "$SVC_USER" /var/lib/sing-box
+}
+# sing-box runs as the hysteria user (review 2026-12-09, S10), not root: that
+# group already reads the shared cert and key (0640), and the ambient
+# capability binds :443. The route rules in its config are what stop it being
+# an open relay into the VPC; the hardening is the xray unit's. The caller
+# reloads systemd.
+write_singbox_unit() {
+  singbox_dirs
+  # the Trojan password is in here: root writes it, the service's group reads it
+  chown root:"$SVC_USER" /etc/sing-box/config.json
+  chmod 0640 /etc/sing-box/config.json
+  cat > /etc/systemd/system/sing-box.service <<SBUNIT
+[Unit]
+Description=ConcordeVPN — Trojan/TLS (TCP transport)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=${SVC_USER}
+Group=${SVC_USER}
+ExecStart=/usr/local/bin/sing-box run -c /etc/sing-box/config.json
+WorkingDirectory=/var/lib/sing-box
+Restart=on-failure
+RestartSec=3s
+LimitNOFILE=1048576
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+ReadWritePaths=/var/lib/sing-box
+DevicePolicy=closed
+
+[Install]
+WantedBy=multi-user.target
+SBUNIT
+}
+fetch_xray() {
+  local arch want tmp geo
+  arch="64"; [[ "$(uname -m)" == "aarch64" ]] && arch="arm64-v8a"
+  want="XRAY_SHA_${arch//-/_}"
+  tmp="$(mktemp -d)"
+  curl -fsSL --retry 3 -o "${tmp}/xray.zip" \
+      "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VER}/Xray-linux-${arch}.zip" \
+    || { rm -rf "$tmp"; die "could not download Xray-core ${XRAY_VER}"; }
+  sha_ok "${tmp}/xray.zip" "${!want}" \
+    || { rm -rf "$tmp"; die "Xray-core ${XRAY_VER} does not match its pinned checksum - refusing to install"; }
+  command -v unzip >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq unzip; }
+  unzip -oq "${tmp}/xray.zip" -d "${tmp}"
+  install -m 0755 "${tmp}/xray" /usr/local/bin/xray
+  install -d -m 0755 /usr/local/share/xray
+  for geo in geoip.dat geosite.dat; do
+    if [[ -f "${tmp}/${geo}" ]]; then install -m 0644 "${tmp}/${geo}" /usr/local/share/xray/; fi
+  done
+  rm -rf "$tmp"
+  ok "xray $(/usr/local/bin/xray version | head -1 | awk '{print $2}') installed"
+}
+
+# `upgrade` (review 2026-12-09, S10): a server installed once kept the
+# proxies it was installed with for good. This fetches the three pinned
+# binaries again (whichever this server runs), checks each against its pin,
+# and restarts them. No key, password, certificate or config is touched.
+do_upgrade() {
+  [[ $EUID -eq 0 ]] || die "must run as root (sudo)"
+  [[ -r "$META_FILE" ]] || die "no ConcordeVPN server here (${META_FILE} is missing) - nothing to upgrade"
+  say "Upgrading the proxies to this script's pinned versions (keys and settings stay as they are)"
+  local units=(hysteria-server) u bad=0
+  fetch_hysteria
+  if [[ -x /usr/local/bin/sing-box && -f /etc/systemd/system/sing-box.service && -f /etc/sing-box/config.json ]]; then
+    fetch_singbox
+    # a server installed before 2026-12-09 ran sing-box as root: its unit and
+    # file modes are brought to this version's (the config itself is not touched)
+    write_singbox_unit
+    units+=(sing-box)
+  fi
+  if [[ -x /usr/local/bin/xray && -f /etc/systemd/system/xray.service ]]; then fetch_xray; units+=(xray); fi
+  systemctl daemon-reload
+  for u in "${units[@]}"; do systemctl restart "$u.service" >/dev/null 2>&1 || true; done
+  sleep 2
+  for u in "${units[@]}"; do
+    if systemctl is-active --quiet "$u.service"; then
+      ok "$u running"
+    else
+      journalctl -u "$u.service" -n 20 --no-pager || true
+      warn "$u did not come back after the upgrade (log above)"
+      bad=1
+    fi
+  done
+  (( bad == 0 )) || die "the upgrade finished, but a service is down"
+  ok "upgraded: Hysteria ${HY_VERSION}, sing-box ${SB_VER}, Xray ${XRAY_VER} (where installed)"
+  exit 0
+}
+[[ "$ACTION" == "upgrade" ]] && do_upgrade
+
+# `trojan-mux [off]` (perf review 2026-12-10, item 4): Trojan accepts
+# multiplexed connections - one TLS connection carries many streams, so a
+# new connection from the Mac costs one round trip instead of three (a lab
+# with a 50 ms round trip: 134 ms -> 55 ms a request). Plain Trojan clients
+# keep working; nothing else is touched. The Mac multiplexes only once this
+# server's V23_TROJAN_MUX reads on (concordevpn show).
+do_trojan_mux() {
+  [[ $EUID -eq 0 ]] || die "must run as root (sudo)"
+  [[ -r "$META_FILE" ]] || die "no ConcordeVPN server here (${META_FILE} is missing)"
+  local cfg=/etc/sing-box/config.json want tmp
+  [[ -f "$cfg" ]] || die "no Trojan on this server (${cfg} is missing)"
+  want=$([[ ${TROJAN_MUX_ON:-1} -eq 1 ]] && echo on || echo off)
+  tmp="$(mktemp)"
+  V23_WANT="$want" python3 - "$cfg" "$tmp" <<'PYMUX' || { rm -f "$tmp"; die "could not edit ${cfg}"; }
+import json, os, sys
+src, dst = sys.argv[1], sys.argv[2]
+c = json.load(open(src))
+n = 0
+for ib in c.get("inbounds", []):
+    if ib.get("type") == "trojan":
+        n += 1
+        if os.environ["V23_WANT"] == "on":
+            ib["multiplex"] = {"enabled": True}
+        else:
+            ib.pop("multiplex", None)
+if not n:
+    sys.exit("no trojan inbound")
+json.dump(c, open(dst, "w"), indent=2)
+PYMUX
+  /usr/local/bin/sing-box check -c "$tmp" || { rm -f "$tmp"; die "sing-box refused the edited config; nothing changed"; }
+  install -m 0640 -o root -g "$SVC_USER" "$tmp" "$cfg"
+  rm -f "$tmp"
+  systemctl restart sing-box.service >/dev/null 2>&1 || true
+  sleep 2
+  systemctl is-active --quiet sing-box.service || { journalctl -u sing-box.service -n 20 --no-pager || true; die "sing-box did not come back (log above)"; }
+  tmp="$(mktemp)"
+  grep -v '^V23_TROJAN_MUX=' "$META_FILE" > "$tmp" 2>/dev/null || true
+  echo "V23_TROJAN_MUX=${want}" >> "$tmp"
+  install -m 0600 "$tmp" "$META_FILE"
+  rm -f "$tmp"
+  ok "Trojan multiplexing ${want}"
+  echo "V23_TROJAN_MUX=${want}"
+  echo "Add that line to the Mac's server keys (suffixed for a second exit), then Reinstall."
+  exit 0
+}
+[[ "$ACTION" == "trojan-mux" ]] && do_trojan_mux
 
 install_reality() {
   say "Installing Xray-core ${XRAY_VER} (VLESS/REALITY TCP ${REALITY_PORT})"
-  XR_ARCH="64"; [[ "$(uname -m)" == "aarch64" ]] && XR_ARCH="arm64-v8a"
-  XR_TMP="$(mktemp -d)"
-  if curl -fsSL --retry 3 -o "${XR_TMP}/xray.zip" \
-      "https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VER}/Xray-linux-${XR_ARCH}.zip"; then
-    _want="XRAY_SHA_${XR_ARCH//-/_}"
-    sha_ok "${XR_TMP}/xray.zip" "${!_want}" || { rm -rf "$XR_TMP"; die "Xray-core ${XRAY_VER} does not match its pinned checksum - refusing to install"; }
-    command -v unzip >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq unzip; }
-    unzip -oq "${XR_TMP}/xray.zip" -d "${XR_TMP}"
-    install -m 0755 "${XR_TMP}/xray" /usr/local/bin/xray
-    install -d -m 0755 /usr/local/share/xray
-    for geo in geoip.dat geosite.dat; do
-      [[ -f "${XR_TMP}/${geo}" ]] && install -m 0644 "${XR_TMP}/${geo}" /usr/local/share/xray/
-    done
-    rm -rf "$XR_TMP"
-    ok "xray $(/usr/local/bin/xray version | head -1 | awk '{print $2}') installed"
-  else
-    rm -rf "$XR_TMP"
-    die "could not download Xray-core ${XRAY_VER}"
-  fi
+  fetch_xray
 
   # Keys. `xray x25519` renamed its output labels between releases — it used
   # to print "Private key:"/"Public key:" and on 26.3.27 prints
@@ -924,7 +1128,7 @@ install_reality() {
   fi
 
   id xray >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin xray
-  mkdir -p /usr/local/etc/xray
+  install -d -m 0755 /usr/local/etc/xray   # the xray user reaches its config through it
   # `reality --reality-sni X` on a LIVE box: keep the working config until the
   # new one has carried a request. Without this a dest that failed the
   # self-test stayed in force - xray accepting only the new name, v23.env
@@ -1527,9 +1731,12 @@ ${MASQ_TCP_BLOCK}
 # nothing got ~14 either way.
 ignoreClientBandwidth: false
 
-# Big QUIC windows are what let one flow fill a fat pipe.
+# Big QUIC windows are what let one flow fill a fat pipe. A stream's window
+# starts at 8 MB and grows to the max as the flow needs it (review 2026-12-09,
+# P9): starting every stream at the max reserved its memory on a 1 GB box for
+# streams that never used it.
 quic:
-  initStreamReceiveWindow: 26843545
+  initStreamReceiveWindow: 8388608
   maxStreamReceiveWindow: 26843545
   initConnReceiveWindow: 67108864
   maxConnReceiveWindow: 67108864
@@ -1545,7 +1752,9 @@ quic:
 # actually applies to proxied traffic.
 
 # Refuse to proxy into the droplet's own networks. Without this, any client
-# can read 169.254.169.254 and lift the droplet's cloud credentials.
+# can read 169.254.169.254 and lift the droplet's cloud credentials. 0.0.0.0/8
+# and :: reach this box itself on Linux, and 100.64/10 is the carrier-grade
+# NAT space some clouds use inside (review 2026-12-09, S30).
 acl:
   inline:
 ${LAN_ACL}    - reject(127.0.0.0/8)
@@ -1556,6 +1765,9 @@ ${LAN_ACL}    - reject(127.0.0.0/8)
     - reject(172.16.0.0/12)
     - reject(192.168.0.0/16)
     - reject(fc00::/7)
+    - reject(0.0.0.0/8)
+    - reject(::/128)
+    - reject(100.64.0.0/10)
     - direct(all)
 
 udpIdleTimeout: 60s
@@ -1626,6 +1838,7 @@ V23_REALITY_SID=${V23_REALITY_SID}
 V23_REALITY_SNI=${V23_REALITY_SNI}
 V23_REALITY_PORT=${V23_REALITY_PORT}
 V23_HOP_PORTS=$([[ "${V23_HOP:-0}" == "1" ]] && echo "${V23_HOP_START}-${V23_HOP_END}" || echo off)
+V23_TROJAN_MUX=${V23_TROJAN_MUX:-off}
 S
     echo "(V23_NEXTDNS_ID stays empty here: NextDNS is set once in the app, for every" >&2
     echo " server - Settings > Network > NextDNS, or the first-run screen.)" >&2
@@ -1725,8 +1938,12 @@ S
     new="$(head -c 24 /dev/urandom | base64 | tr -d '/+=' | head -c 32)"
     set_meta V23_PASSWORD "$new"; apply_all
     echo "new Hysteria 2 password: ${new}"
-    echo "(Trojan, obfs and REALITY keys are unchanged - to change those too, use"
-    echo " ConcordeVPN > Settings > Servers > this server > Change passwords)"
+    # (review 2026-12-09, S30: this once sent REALITY to Change passwords,
+    # which leaves the REALITY identity as it is)
+    echo "(Trojan, obfs and REALITY keys are unchanged. ConcordeVPN > Settings > Servers >"
+    echo " this server > Change passwords changes Trojan, Hysteria 2 and obfs; the REALITY"
+    echo " identity changes only with ./concordevpn-server.sh install --rotate-everything,"
+    echo " which changes every key and the certificate)"
     ;;
   speedtest)
     # Parallel streams: one TCP flow understates a fast line by 2x or more.
@@ -1759,7 +1976,8 @@ concordevpn <command>
   allow-lan [A:P|none]  show / set the home-LAN addresses clients may reach,
                      e.g. 192.168.1.50:8097 (comma-separated; TCP only)
   rotate             new Hysteria 2 password only (Trojan, obfs and REALITY
-                     keys stay; the app's Change passwords does all of them)
+                     keys stay; the app's Change passwords does Trojan,
+                     Hysteria 2 and obfs, not REALITY)
   apply              regenerate the Hysteria 2 config and client files from
                      /etc/v23/v23.env and restart Hysteria 2 (sing-box, xray
                      and the port-hop redirect are NOT rewritten from it)
@@ -1879,13 +2097,16 @@ esac
 # actually push the rate being asked of it.
 NCPU="$(nproc)"
 MEM_MB="$(( $(awk '/MemTotal/{print $2}' /proc/meminfo) / 1024 ))"
-if grep -qE '^flags.*\baes\b' /proc/cpuinfo 2>/dev/null || [[ "$ARCH" == "arm64" ]]; then
+# The CPU's own flags on both: x86 lists "aes" under flags, arm64 under
+# Features. Every arm64 used to read "yes", and a Raspberry Pi 4 has no AES
+# instructions (review 2026-12-09, P9).
+if grep -qE '^(flags|Features)[[:space:]]*:.*\baes\b' /proc/cpuinfo 2>/dev/null; then
   AES_HW="yes"
 else
   AES_HW="no"
 fi
 ok "Ubuntu ${VERSION_ID:-?} · ${ARCH} · ${NCPU} vCPU · ${MEM_MB} MB RAM · AES accel: ${AES_HW}"
-[[ "$AES_HW" == "no" ]] && warn "no AES-NI: expect throughput to top out well under 200 Mbps"
+if [[ "$AES_HW" == "no" ]]; then warn "no AES instructions on this CPU: expect throughput to top out well under 200 Mbps"; fi
 if (( NCPU < 2 )); then
   warn "1 vCPU handles roughly 300-600 Mbps of QUIC — fine for a ~123 Mbps line,"
   warn "but resize the droplet before expecting more."
@@ -1947,22 +2168,7 @@ fi
 
 # ---------------------------------------------------------------- binary    --
 say "Installing Hysteria ${HY_VERSION} (${ARCH})"
-TAG_ENC="${HY_VERSION//\//%2F}"
-BASE="https://github.com/${REPO}/releases/download/${TAG_ENC}"
-ASSET="hysteria-linux-${ARCH}"
-TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
-
-curl -fsSL --retry 3 -o "${TMP}/${ASSET}" "${BASE}/${ASSET}" \
-  || die "download failed: ${BASE}/${ASSET}"
-curl -fsSL --retry 3 -o "${TMP}/hashes.txt" "${BASE}/hashes.txt" \
-  || die "could not fetch hashes.txt — refusing to install an unverified binary"
-EXPECTED="$(awk -v a="build/${ASSET}" '$2==a{print $1}' "${TMP}/hashes.txt")"
-[[ -n "$EXPECTED" ]] || die "no checksum for ${ASSET} in hashes.txt"
-ACTUAL="$(sha256sum "${TMP}/${ASSET}" | cut -d' ' -f1)"
-[[ "$EXPECTED" == "$ACTUAL" ]] || die "checksum mismatch: expected ${EXPECTED}, got ${ACTUAL}"
-ok "sha256 verified ${ACTUAL:0:16}…"
-install -m 0755 "${TMP}/${ASSET}" "$BIN_PATH"
+fetch_hysteria
 
 # ---------------------------------------------------------------- layout   --
 id -u "$SVC_USER" >/dev/null 2>&1 || \
@@ -2001,6 +2207,7 @@ V23_SNI=${SNI}
 V23_PASSWORD=${PASSWORD}
 V23_OBFS_PW=${OBFS_PW}
 V23_TROJAN_PW=${TROJAN_PW}
+V23_TROJAN_MUX=$([[ $TROJAN_ENABLED -eq 1 ]] && echo on || echo off)
 V23_VLESS_UUID=${VLESS_UUID}
 V23_REALITY_PBK=${REALITY_PUB}
 V23_REALITY_SID=${REALITY_SID}
@@ -2256,23 +2463,9 @@ fi
 # so the stack is actually reproducible. NOT VLESS/REALITY — plain Trojan.)
 if [[ $TROJAN_ENABLED -eq 1 ]]; then
   say "Installing sing-box ${SB_VER} (Trojan/TCP ${PORT})"
-  SB_ARCH="amd64"; [[ "$(uname -m)" == "aarch64" ]] && SB_ARCH="arm64"
-  SB_TGZ="sing-box-${SB_VER}-linux-${SB_ARCH}.tar.gz"
-  SB_TMP="$(mktemp -d)"
-  if curl -fsSL --retry 3 -o "${SB_TMP}/${SB_TGZ}" \
-      "https://github.com/SagerNet/sing-box/releases/download/v${SB_VER}/${SB_TGZ}"; then
-    _want="SB_SHA_${SB_ARCH}"
-    sha_ok "${SB_TMP}/${SB_TGZ}" "${!_want}" || { rm -rf "$SB_TMP"; die "sing-box ${SB_VER} does not match its pinned checksum - refusing to install"; }
-    tar -xzf "${SB_TMP}/${SB_TGZ}" -C "$SB_TMP"
-    install -m 0755 "${SB_TMP}"/sing-box-*/sing-box /usr/local/bin/sing-box
-    rm -rf "$SB_TMP"
-    ok "sing-box $(/usr/local/bin/sing-box version | head -1 | awk '{print $3}') installed"
-  else
-    rm -rf "$SB_TMP"
-    die "could not download sing-box ${SB_VER}"
-  fi
+  fetch_singbox
 
-  mkdir -p /etc/sing-box /var/lib/sing-box
+  singbox_dirs
   cat > /etc/sing-box/config.json <<SBCFG
 {
   "log": { "level": "warn", "timestamp": true },
@@ -2283,6 +2476,7 @@ if [[ $TROJAN_ENABLED -eq 1 ]]; then
       "listen": "::",
       "listen_port": ${PORT},
       "users": [ { "name": "v23", "password": "${TROJAN_PW}" } ],
+      "multiplex": { "enabled": true },
       "tls": {
         "enabled": true,
         "server_name": "${SNI}",
@@ -2302,31 +2496,7 @@ if [[ $TROJAN_ENABLED -eq 1 ]]; then
 }
 SBCFG
   apply_lan_rules   # --allow-lan rules, ahead of the private block (none by default)
-  chmod 0600 /etc/sing-box/config.json
-  # sing-box runs as root to bind :443 and read the shared cert; the route
-  # rules above are what stop it being an open relay into the VPC.
-  cat > /etc/systemd/system/sing-box.service <<'SBUNIT'
-[Unit]
-Description=ConcordeVPN — Trojan/TLS (TCP transport)
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-ExecStart=/usr/local/bin/sing-box run -c /etc/sing-box/config.json
-Restart=on-failure
-RestartSec=3s
-LimitNOFILE=1048576
-AmbientCapabilities=CAP_NET_BIND_SERVICE
-NoNewPrivileges=true
-ProtectSystem=strict
-ProtectHome=true
-ReadWritePaths=/var/lib/sing-box
-DevicePolicy=closed
-
-[Install]
-WantedBy=multi-user.target
-SBUNIT
+  write_singbox_unit
   systemctl daemon-reload
   # restart for the same reason as hysteria-server above: a re-run rewrote
   # the Trojan password, and "enable --now" left the old one in memory
@@ -2556,6 +2726,7 @@ cat > /etc/apt/apt.conf.d/20auto-upgrades <<'AUP'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 AUP
+chmod 0644 /etc/apt/apt.conf.d/20auto-upgrades   # apt run by any user reads it
 if [[ $AUTO_REBOOT -eq 1 ]]; then
   # 04:00 local, as UTC (droplets run on UTC); unknown regions use the
   # server's own clock
@@ -2575,6 +2746,7 @@ Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
 Unattended-Upgrade::Automatic-Reboot-Time "${REBOOT_AT}";
 AUR
+  chmod 0644 /etc/apt/apt.conf.d/52concordevpn-reboot
   ok "security updates daily; when one needs a reboot, it happens at ${REBOOT_AT} (server clock)"
 else
   rm -f /etc/apt/apt.conf.d/52concordevpn-reboot
@@ -2595,6 +2767,7 @@ cat > /etc/sysctl.d/98-concordevpn-recovery.conf <<'RCV'
 kernel.panic = 10
 kernel.panic_on_oops = 1
 RCV
+chmod 0644 /etc/sysctl.d/98-concordevpn-recovery.conf
 sysctl -q -p /etc/sysctl.d/98-concordevpn-recovery.conf >/dev/null 2>&1 \
   || warn "could not set kernel.panic"
 # drop-ins, not edits: the units are the upstream ones. All three are written
@@ -2618,6 +2791,7 @@ if (( MEM_MB < 2000 )) && [[ -z "$(swapon --show --noheadings 2>/dev/null || tru
     if chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile; then
       grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
       echo 'vm.swappiness = 10' > /etc/sysctl.d/98-concordevpn-swap.conf
+      chmod 0644 /etc/sysctl.d/98-concordevpn-swap.conf
       sysctl -q vm.swappiness=10 >/dev/null 2>&1 || true
       ok "1 GB swap file (this server has ${MEM_MB} MB of memory)"
     else
