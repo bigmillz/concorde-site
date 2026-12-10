@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Concorde: Zoar Video, ConcordeVPN and ConcordeGo</title>
-<meta name="description" content="Zoar Video: describe a film and your own machines make it. ConcordeVPN: a menu-bar VPN for your own server. ConcordeGo: flights, and friends where you fly.">
+<meta name="description" content="Zoar Video: describe a film and your own machines make it. ConcordeVPN: a menu-bar VPN for your own server. ConcordeGo: meet people at the airport.">
 <link rel="canonical" href="https://flyconcordefly.com/">
 <!-- ?v= is the cache-buster: browsers keep favicons in a separate store they
      never refetch on reload, so a changed icon needs a changed URL. -->
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://flyconcordefly.com/">
 <meta property="og:site_name" content="Concorde">
 <meta property="og:title" content="Concorde: Zoar Video, ConcordeVPN and ConcordeGo">
-<meta property="og:description" content="Zoar Video: describe a film and your own machines make it. ConcordeVPN: a menu-bar VPN for your own server. ConcordeGo: flights, and friends where you fly.">
+<meta property="og:description" content="Zoar Video: describe a film and your own machines make it. ConcordeVPN: a menu-bar VPN for your own server. ConcordeGo: meet people at the airport.">
 <meta property="og:image" content="https://flyconcordefly.com/og.png?v=4">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
  {"@type":"WebApplication","name":"Zoar Video","url":"https://zoarvideo.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any browser","description":"Describe a film and your own machines make it: story, cast, voices, score and sound. Invite-only beta.","publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"SoftwareApplication","name":"ConcordeAI","url":"https://flyconcordefly.com/#concordeai","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows","description":"An AI chat app that runs on your own Mac or PC.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"SoftwareApplication","name":"ConcordeVPN","url":"https://flyconcordefly.com/#concordevpn","applicationCategory":"SecurityApplication","operatingSystem":"macOS","description":"A menu-bar VPN client for your own exit node.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
- {"@type":"WebApplication","name":"ConcordeGo","url":"https://go.flyconcordefly.com/","applicationCategory":"TravelApplication","operatingSystem":"Any browser","description":"Your flights and the people you know in one place: friends who cross your path, airport meet-ups, trip tracking and flight search.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
+ {"@type":"MobileApplication","name":"ConcordeGo","url":"https://go.flyconcordefly.com/","applicationCategory":"SocialNetworkingApplication","operatingSystem":"iOS","availableOnDevice":"iPhone","installUrl":"https://apps.apple.com/us/app/concordego/id6843917827","downloadUrl":"https://apps.apple.com/us/app/concordego/id6843917827","contentRating":"18+","description":"Meet people at the airport. Every airport has a group chat for the day. Say hello to the travelers around you, and see when friends' trips cross yours. On iPhone and in any browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"WebApplication","name":"ConcordeGo Lite","url":"https://go.flyconcordefly.com/lite","applicationCategory":"TravelApplication","operatingSystem":"Any browser","description":"Say where you need to be and get the earliest and the cheapest flights you can still make.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}}
 ]}
 </script>
@@ -1307,7 +1307,10 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
         </article>
 
         <!-- ============ CARD: CONCORDEGO ============
-             Not a download: it runs at go.flyconcordefly.com. Hand-written,
+             A social app for people who fly: an iPhone app on the App Store
+             (since 2026-12-10) that also runs at go.flyconcordefly.com. Its
+             flight search, prices, points and booking are hidden, so nothing
+             here describes them. Hand-written,
              except its Release notes list: sync-releases.py writes that
              (between the releases:go markers, which stay at twenty spaces of
              indent) from the builds go.flyconcordefly.com/changes lists,
@@ -1332,11 +1335,11 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
                 <picture>
                   <source srcset="assets/shot-go.webp" type="image/webp">
                   <img src="assets/shot-go.png" width="1458" height="1532" loading="lazy" decoding="async"
-                       alt="ConcordeGo in a browser, in its dark theme: a world map with trip ideas, a search box with Lisbon in May, two of us, nothing before 9am typed in plain words, and tabs for Home, Friends, Meet and Chats.">
+                       alt="ConcordeGo in a browser, in its dark theme: the heading Find friends where you fly over a dotted world map, a boarding-pass card that reads Meet the travelers at your airport, first names only, and tabs for Home, Friends, Meet and Chats.">
                 </picture>
                 <span class="visually-hidden">Enlarge</span>
               </a>
-              <p class="how"><span class="label">In your browser</span>No download, no install.<br>Free: 5 searches a day, or 30 with a free&nbsp;account.</p>
+              <p class="how"><span class="label">iPhone and the web</span>Free on the App Store.<br>Or open it in any browser: no download, no&nbsp;install.</p>
             </div>
           </div>
 
@@ -1352,29 +1355,29 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
                 <h3 id="go-name" class="lockup"><span class="mark-txt">Concorde<span class="tld">Go</span></span><video class="mark-hdr" data-mark="go" muted playsinline loop preload="none" aria-hidden="true"></video></h3>
                 <span class="chip label">Beta</span>
               </div>
-              <p class="desc">Fly happy again. Fly with friends. Your flights and the people you know, in one place.</p>
+              <p class="desc">Fly happy again. Fly with friends. Meet people at the airport.</p>
               <div class="plats label">
+                <span>iPhone</span>
                 <span>Any browser</span>
-                <span>Desktop + phone</span>
               </div>
             </div>
 
             <ul class="feats">
               <li>
                 <span class="n">01</span>
-                <div><b>Friends cross your path</b><span class="d">See when you and a friend are in the same airport or city, message them, and meet up.</span></div>
+                <div><b>Meet people at the airport</b><span class="d">Every airport has a group chat for the day. Say hello to the travelers around you.</span></div>
               </li>
               <li>
                 <span class="n">02</span>
-                <div><b>Meet people at the airport</b><span class="d">See who else is traveling there today, by first name only. Join a meet-up or make one.</span></div>
+                <div><b>Friends cross your path</b><span class="d">See when a friend&rsquo;s trip crosses yours, in the same airport or city. Message them and meet up.</span></div>
               </li>
               <li>
                 <span class="n">03</span>
-                <div><b>Your trips, your call</b><span class="d">Forward a booking email for live status, a leave-by reminder and the Flight Fixer. You choose who sees it.</span></div>
+                <div><b>Your trips, your call</b><span class="d">Add a flight or forward a booking email. A saved trip sets your airport for the day. You choose who sees it.</span></div>
               </li>
               <li>
                 <span class="n">04</span>
-                <div><b>Find it in plain words</b><span class="d">Say &ldquo;Lisbon in May, two of us, nothing before 9am&rdquo; and every flight comes back graded.</span></div>
+                <div><b>First names only</b><span class="d">The airport chat shows first names. Leave or report anytime.</span></div>
               </li>
             </ul>
 
@@ -1386,8 +1389,14 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
                   <span class="chan-date">Updated <time datetime="2026-12-10" data-go-date>10 Dec 2026</time></span>
                 </div>
                 <div class="btns">
+                  <a class="btn open" href="https://apps.apple.com/us/app/concordego/id6843917827" target="_blank" rel="noopener">
+                    <span class="os">Download for iPhone</span>
+                    <span class="file">App Store</span>
+                    <svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9.2 2.8M4 2.6h5.4V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="visually-hidden">(opens in a new tab)</span>
+                  </a>
                   <a class="btn open" href="https://go.flyconcordefly.com/" target="_blank" rel="noopener">
-                    <span class="os">Open ConcordeGo</span>
+                    <span class="os">Open on the web</span>
                     <span class="file">go.flyconcordefly.com</span>
                     <svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9.2 2.8M4 2.6h5.4V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span class="visually-hidden">(opens in a new tab)</span>
@@ -1576,13 +1585,13 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
           </div>
         </div>
         <div class="faq-group">
-          <h3><span class="lockup">Concorde<span class="tld">Go</span></span><span class="sub">Beta</span><span class="sub"><a href="https://go.flyconcordefly.com/" target="_blank" rel="noopener">go.flyconcordefly.com&nbsp;&#8599;</a></span></h3>
+          <h3><span class="lockup">Concorde<span class="tld">Go</span></span><span class="sub">Beta</span><span class="sub"><a href="https://apps.apple.com/us/app/concordego/id6843917827" target="_blank" rel="noopener">App Store&nbsp;&#8599;</a></span><span class="sub"><a href="https://go.flyconcordefly.com/" target="_blank" rel="noopener">go.flyconcordefly.com&nbsp;&#8599;</a></span></h3>
           <div class="qs">
-            <details><summary>What is it?</summary><div class="a"><p>Flights and the people you know, in one place. Search for a trip, see when friends cross your path, message them, and meet up at the airports on the way.</p></div></details>
-            <details><summary>How does meeting people work?</summary><div class="a"><p>Add friends and you&rsquo;ll see when you&rsquo;re in the same airport or city. At any airport you can also see other travelers there today, by first name only, and join or make a meet-up. You can leave or report anytime.</p></div></details>
+            <details><summary>What is it?</summary><div class="a"><p>A social app for people who fly. Every airport has a group chat for the day. Say hello to the travelers around you, and see when friends&rsquo; trips cross yours.</p></div></details>
+            <details><summary>How does meeting people work?</summary><div class="a"><p>Every airport has a group chat for the day. Say hello to the travelers around you, by first name only. Add friends and you&rsquo;ll see when your trips cross, in the same airport or city. You can leave or report anytime.</p></div></details>
             <details><summary>Who can see my trips?</summary><div class="a"><p>You choose, in Settings: everyone, your friends, or just you.</p></div></details>
-            <details><summary>What does it do with my flights?</summary><div class="a"><p>Forward a booking email and it becomes a trip, with live flight status, a reminder when to leave, and the Flight Fixer if it&rsquo;s delayed or canceled.</p></div></details>
-            <details><summary>Is it free?</summary><div class="a"><p>Yes. A free account gets you friends, meet-ups and 30 searches a day; without one you get 5 searches.</p></div></details>
+            <details><summary>What does it do with my flights?</summary><div class="a"><p>Add a flight or forward a booking email and it becomes a saved trip. A trip says which airport you&rsquo;re at and when friends cross your path. It doesn&rsquo;t search for flights or book them.</p></div></details>
+            <details><summary>Is it free?</summary><div class="a"><p>Yes. It&rsquo;s free on the App Store for iPhone and in any browser. It&rsquo;s for people 18 and older.</p></div></details>
           </div>
         </div>
         <div class="faq-group">
@@ -1658,7 +1667,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
         <h3>Why they exist</h3>
         <div class="body">
           <p>I built these to fill gaps: things the apps I already used couldn&rsquo;t do, and tools I needed that didn&rsquo;t exist. Once they worked well enough for me every day, I cleaned them up so other people could use them too.</p>
-          <p>This is a hobby, not a business, and I&rsquo;m adding features all the time. If one of these turns out to be useful to you, keep it up to date. ConcordeAI and ConcordeVPN update themselves; Zoar Video and ConcordeGo are websites, so they are always current.</p>
+          <p>This is a hobby, not a business, and I&rsquo;m adding features all the time. If one of these turns out to be useful to you, keep it up to date. ConcordeAI and ConcordeVPN update themselves; Zoar Video and ConcordeGo run on the web, so they are always current, and the ConcordeGo iPhone app updates through the App Store.</p>
           <p class="sig">&mdash; Pat</p>
         </div>
 
