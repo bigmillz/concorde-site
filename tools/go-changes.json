@@ -2,6 +2,18 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "bdc9c39",
+   "version": "0.6.9526",
+   "date": "2026-12-10",
+   "summary": "The top tabs stay clear of the larger name while it animates in; phones load the background picture once"
+  },
+  {
+   "commit": "968a4b3",
+   "version": "0.6.9523",
+   "date": "2026-12-10",
+   "summary": "A new opening on computers: the picture arrives in diagonal panes of glass and the pass swings in; larger corner stripes; no empty boxes on Home"
+  },
+  {
    "commit": "924f922",
    "version": "0.6.9489",
    "date": "2026-12-10",
