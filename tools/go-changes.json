@@ -2,6 +2,30 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "d92cecb",
+   "version": "0.6.9552",
+   "date": "2026-12-10",
+   "summary": "The opening on computers starts from black: no flash of plain sky before the glass panes slide in"
+  },
+  {
+   "commit": "53d6cc5",
+   "version": "0.6.9545",
+   "date": "2026-12-10",
+   "summary": "A download page at /get with one button to the App Store; a sitemap, and a clearer description for search engines and Safari's app banner"
+  },
+  {
+   "commit": "c95da0d",
+   "version": "0.6.9536",
+   "date": "2026-12-10",
+   "summary": "Two more app icons: a full-bleed one for launchers that cut their own shape, and a plain plane for notifications"
+  },
+  {
+   "commit": "8db9a38",
+   "version": "0.6.9529",
+   "date": "2026-12-10",
+   "summary": "The site answers app-link checks, ready for a companion app"
+  },
+  {
    "commit": "bdc9c39",
    "version": "0.6.9526",
    "date": "2026-12-10",
