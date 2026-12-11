@@ -2,6 +2,12 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "20120fd",
+   "version": "0.6.9669",
+   "date": "2026-12-11",
+   "summary": "The site vouches for the Android app as Google Play signs it"
+  },
+  {
    "commit": "865556f",
    "version": "0.6.9668",
    "date": "2026-12-11",
