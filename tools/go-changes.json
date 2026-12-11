@@ -2,6 +2,18 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "865556f",
+   "version": "0.6.9668",
+   "date": "2026-12-11",
+   "summary": "A page that says how to delete an account, what goes and what is kept"
+  },
+  {
+   "commit": "5b354ea",
+   "version": "0.6.9664",
+   "date": "2026-12-11",
+   "summary": "The download page's headline matches the App Store: Turn a layover into a friend"
+  },
+  {
    "commit": "01f3dd7",
    "version": "0.6.9661",
    "date": "2026-12-10",
@@ -378,18 +390,6 @@
    "version": "0.5.8370",
    "date": "2026-11-11",
    "summary": "Each flight named for the airline you fly, grades you can read by day, whole airline names on phones, and many more cities found at once"
-  },
-  {
-   "commit": "fc0fdf5",
-   "version": "0.5.8352",
-   "date": "2026-11-10",
-   "summary": "Smoother tabs with one sliding pill, and the corner banner only on Home"
-  },
-  {
-   "commit": "a50a762",
-   "version": "0.5.8350",
-   "date": "2026-11-10",
-   "summary": "One glass style across Home, a search bar that glows as you type, buttons that press in, and places with accents like Reykjavík now search"
   }
  ]
 }
