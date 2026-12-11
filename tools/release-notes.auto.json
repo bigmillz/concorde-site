@@ -150,20 +150,6 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "ccb6c6e64e534f86": {
-      "channel": "release ai 7.0 beta 2",
-      "source_tags": [
-        "v279"
-      ],
-      "generated": "2026-11-30",
-      "bullets": [
-        "Faster Mac launch with engine auto-restart",
-        "Redesigned effort slider with Ultra effects",
-        "Settings redesigned to match the new look"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
     "873c4506291a4909": {
       "channel": "release ai 7.0.1",
       "source_tags": [

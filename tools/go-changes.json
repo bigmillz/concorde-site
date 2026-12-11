@@ -2,6 +2,54 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "01f3dd7",
+   "version": "0.6.9661",
+   "date": "2026-12-10",
+   "summary": "Home is never bare: the app refreshes itself to the newest build, the photo always arrives, the pass shows your next flight and busy airports, and it no longer rides over the name on short screens"
+  },
+  {
+   "commit": "98e7d1c",
+   "version": "0.6.9648",
+   "date": "2026-12-10",
+   "summary": "Listing art and words for the Android app"
+  },
+  {
+   "commit": "98f23e9",
+   "version": "0.6.9639",
+   "date": "2026-12-10",
+   "summary": "The Android app is signed, and the site vouches for it"
+  },
+  {
+   "commit": "4f3b557",
+   "version": "0.6.9636",
+   "date": "2026-12-10",
+   "summary": "The tab behind \"Go\" hugs the word; the sun's flare drifts, and moves between the bright lights in a photo"
+  },
+  {
+   "commit": "354ca79",
+   "version": "0.6.9628",
+   "date": "2026-12-10",
+   "summary": "New App Store screenshots, one bold colour each, and iPhone app version 1.0.1"
+  },
+  {
+   "commit": "226f586",
+   "version": "0.6.9613",
+   "date": "2026-12-10",
+   "summary": "The demo's chats talk about meeting up, not fares"
+  },
+  {
+   "commit": "1a2bef3",
+   "version": "0.6.9606",
+   "date": "2026-12-10",
+   "summary": "The name in the corner reads over any photo: \"Go\" sits on a white tab, and the slogan changes colour by whole word"
+  },
+  {
+   "commit": "e1fb943",
+   "version": "0.6.9595",
+   "date": "2026-12-10",
+   "summary": "The Android app's project, built from the site's own manifest"
+  },
+  {
    "commit": "d92cecb",
    "version": "0.6.9552",
    "date": "2026-12-10",
