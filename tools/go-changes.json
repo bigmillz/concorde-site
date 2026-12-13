@@ -2,6 +2,24 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "78429bf",
+   "version": "0.6.9707",
+   "date": "2026-12-12",
+   "summary": "A tab's title follows the photo behind it by day: white on a dark picture, dark on a pale one"
+  },
+  {
+   "commit": "09923b3",
+   "version": "0.6.9702",
+   "date": "2026-12-12",
+   "summary": "Tab titles are readable by day on phones, and the site is ready for the Android app"
+  },
+  {
+   "commit": "b6f16db",
+   "version": "0.6.9673",
+   "date": "2026-12-12",
+   "summary": "The Android app no longer shows a link to the iPhone app"
+  },
+  {
    "commit": "20120fd",
    "version": "0.6.9669",
    "date": "2026-12-11",
@@ -390,12 +408,6 @@
    "version": "0.5.8371",
    "date": "2026-11-19",
    "summary": "Search engines now skip the app's behind-the-scenes addresses"
-  },
-  {
-   "commit": "2256ede",
-   "version": "0.5.8370",
-   "date": "2026-11-11",
-   "summary": "Each flight named for the airline you fly, grades you can read by day, whole airline names on phones, and many more cities found at once"
   }
  ]
 }
