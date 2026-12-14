@@ -108,20 +108,6 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "96d72c7bd51418ad": {
-      "channel": "release ai 7.0 beta 5",
-      "source_tags": [
-        "v282"
-      ],
-      "generated": "2026-11-30",
-      "bullets": [
-        "A new reading typeface for answers",
-        "Stars and aurora behind your chats",
-        "A simpler, less cluttered interface"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
     "873c4506291a4909": {
       "channel": "release ai 7.0.1",
       "source_tags": [
