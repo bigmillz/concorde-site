@@ -366,9 +366,9 @@ is what lets the site's starfield show around the window instead of a flat box.
 
 ### The Zoar Video window
 
-`windows/zoar-window.html` frames three stills from sample films made with Zoar
-Video (`zoar-loop.jpg`, `zoar-bullrun.jpg`, `zoar-upthere.jpg`: each film's
-YouTube poster frame, letterbox trimmed). It is never a capture of Zoar itself:
+`windows/zoar-window.html` frames four stills from sample films made with Zoar
+Video (`zoar-quarter.jpg`, `zoar-vault.jpg`, `zoar-zoomies.jpg`, `zoar-neon.jpg`:
+frames pulled from the films themselves at a moment of motion, cropped 4:3). It is never a capture of Zoar itself:
 Zoar's screens show the owner's own projects. To swap a film, replace its jpg,
 fix its caption, re-run `make-shots.py`, and update the matching link under
 the window in `index.html`. Only films that are original and fictional go here.

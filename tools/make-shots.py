@@ -64,7 +64,7 @@ SOURCES = {
     "ai":  ("ai-window.html",  (1500, 1100)),
     "vpn": ("vpn-window.html", (780, 960)),
     "go":  ("go-window.html",  (1470, 1600)),   # a browser frame round go-capture.png
-    "zoar": ("zoar-window.html", (1520, 1580)),  # three sample-film stills
+    "zoar": ("zoar-window.html", (1520, 1450)),  # four sample-film stills
     "lite": ("lite-window.html", (1470, 1600)),  # the same frame round lite-capture.png
 }
 
