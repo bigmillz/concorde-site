@@ -2,6 +2,12 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "9466416",
+   "version": "0.6.9722",
+   "date": "2026-12-17",
+   "summary": "Pull down on Home to refresh, on a phone"
+  },
+  {
    "commit": "8b3d454",
    "version": "0.6.9715",
    "date": "2026-12-16",
