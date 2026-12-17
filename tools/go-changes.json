@@ -2,6 +2,12 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "8b3d454",
+   "version": "0.6.9715",
+   "date": "2026-12-16",
+   "summary": "A chat keeps its name and close button while you type on a phone, and no sideways scroll when a page opens"
+  },
+  {
    "commit": "78429bf",
    "version": "0.6.9707",
    "date": "2026-12-12",
