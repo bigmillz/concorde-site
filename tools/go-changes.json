@@ -2,6 +2,12 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "db7fe0f",
+   "version": "0.6.9725",
+   "date": "2026-12-19",
+   "summary": "Home no longer slides sideways on a phone"
+  },
+  {
    "commit": "9466416",
    "version": "0.6.9722",
    "date": "2026-12-17",
