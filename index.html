@@ -140,8 +140,6 @@ ul{list-style:none;padding:0}
   padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap;
 }
 .nav a:hover,.nav a:focus-visible{color:#fff;border-bottom-color:var(--faint)}
-/* the short label only takes over where the full one cannot fit */
-.nav .ns{display:none}
 
 /* ---------- hero (from C) ---------- */
 .hero{
@@ -399,7 +397,6 @@ html.hdrmarks .card-head .mark-hdr{position:relative;top:-2.5px}
 /* Zoar Video's name: its own word mark, not the Concorde lockup */
 .card-head .zmark,.card-head .pmark{width:22px;height:22px;flex:0 0 auto;display:block}
 .card-head .zoar-name,.card-head .p10-name{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:-.01em;color:#fff;line-height:1}
-code.cmd{display:block;margin:10px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-all;user-select:all}
 .feats .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--faint);padding-top:2px}
 .feats b{
   display:block;font-family:var(--mono);font-size:11px;font-weight:600;
@@ -580,11 +577,6 @@ dialog.zoom:focus{outline:none}
 }
 .note .body{color:var(--dim);font-size:14.5px;max-width:70ch}
 .note .body strong{color:var(--text);font-weight:600}
-.note .body .path{
-  font-family:var(--mono);font-size:13px;color:var(--text);
-  background:var(--panel2);border:1px solid var(--line-soft);
-  border-radius:6px;padding:1px 6px;white-space:nowrap;
-}
 .note .body p + p{margin-top:10px}
 .note .body .chans + p{margin-top:14px}
 /* the three ways to get a ConcordeVPN server — the card feature lists'
@@ -747,7 +739,6 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
    34px of width, and at 390 that clips ConcordeAI-6.0.4-Windows.zip. */
 @media (max-width:560px){
   .site-head .brand .lockup{display:none}
-  .nav .nl{display:none}.nav .ns{display:inline}
   .faq-group{grid-template-columns:1fr;gap:10px}
   .contact .pair{grid-template-columns:1fr}
   .chans li{grid-template-columns:1fr;gap:2px}
@@ -774,7 +765,6 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
   .chan-date{margin-left:0;width:100%}
   /* one channel on show: version and date share the line when they fit */
   .dl.switched .chan-date,.go-dl .chan-date{margin-left:auto;width:auto}
-  .note .body .path{white-space:normal}
 }
 @media (max-width:400px){
   .btn{padding-left:11px;padding-right:11px;gap:8px}
@@ -856,7 +846,6 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="#downloads">Products</a>
-      <a href="#install"><span class="nl">Installation</span><span class="ns">Install</span></a>
       <a href="#faq">FAQ</a>
       <a href="#contact" data-contact>Contact</a>
       <a href="#about">About</a>
@@ -1142,7 +1131,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
                 </picture>
                 <span class="visually-hidden">Enlarge</span>
               </a>
-              <p class="how"><span class="label">Downloads</span>macOS.<br>Bring your own server &mdash; three ways to set one up, <a href="#install">below</a>.</p>
+              <p class="how"><span class="label">Downloads</span>macOS.<br>Bring your own server, or let the app set one up on DigitalOcean.</p>
             </div>
           </div>
 
@@ -1582,40 +1571,6 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
     </div>
   </section>
 
-
-  <!-- ============ INSTALL ============ -->
-  <section class="section" id="install" aria-labelledby="install-h">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="install-h">Install</h2>
-      </div>
-
-      <div class="note reveal d1">
-        <h3>Which build</h3>
-        <div class="body">
-          <ul class="chans">
-            <li><b>Stable</b><span>The finished release. Pick this if you just want it to work.</span></li>
-            <li><b>Prerelease</b><span>The next version, early. Mostly finished.</span></li>
-            <li><b>Nightly</b><span>Today&rsquo;s work in progress. Newest, and most likely to break.</span></li>
-          </ul>
-          <p>You can switch any time in the app&rsquo;s Settings.</p>
-        </div>
-
-        <h3>On a Mac</h3>
-        <div class="body">
-          <p>ConcordeAI opens like any other app. ConcordeVPN isn&rsquo;t notarized yet, so the first time, go to <span class="path">System Settings &rsaquo; Privacy &amp; Security</span> and click <strong>Open Anyway</strong>.</p>
-        </div>
-
-        <h3>Your VPN server</h3>
-        <div class="body">
-          <p>ConcordeVPN connects to a server you own. The app can set one up on DigitalOcean for you, or run this on a fresh Ubuntu server as root and paste what it prints into the app:</p>
-          <code class="cmd">curl -fsSL https://flyconcordefly.com/concordevpn-server.sh -o concordevpn-server.sh &amp;&amp; bash concordevpn-server.sh install</code>
-          <p>Already have a server? Add it by hand in the app.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
 
   <!-- ============ FAQ ============
        Short and human, a few questions per app (Pat, 2026-11-30: "people
