@@ -368,6 +368,21 @@ html.hdrmarks .card-head .mark-hdr{position:relative;top:-2.5px}
   border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:8px;
   vertical-align:1px;white-space:nowrap;
 }
+/* Zoar Video's coming-soon panel: lit in the mark's periwinkle, a live dot
+   beside the label. The dot holds still under prefers-reduced-motion. */
+.zsoon{margin:8px 26px 18px;padding:16px 18px 6px;border-radius:12px;position:relative;overflow:hidden;
+  border:1px solid rgba(169,180,255,.30);
+  background:radial-gradient(120% 140% at 0% 0%,rgba(169,180,255,.16),rgba(169,180,255,.03) 55%,rgba(169,180,255,0))}
+.zsoon-h{display:flex;align-items:center;gap:9px;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#A9B4FF}
+.zsoon-h i{width:7px;height:7px;border-radius:50%;background:#A9B4FF;box-shadow:0 0 0 0 rgba(169,180,255,.6);animation:zping 2.2s ease-out infinite}
+@keyframes zping{70%{box-shadow:0 0 0 9px rgba(169,180,255,0)}100%{box-shadow:0 0 0 0 rgba(169,180,255,0)}}
+@media (prefers-reduced-motion:reduce){.zsoon-h i{animation:none}}
+.zsoon ul{list-style:none;margin:6px 0 0;padding:0}
+.zsoon li{padding:12px 0;border-top:1px solid rgba(169,180,255,.14)}
+.zsoon li:first-child{border-top:0}
+.zsoon li b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.zsoon li span{display:block;margin-top:5px;color:var(--dim);font-size:14px;line-height:1.5}
+
 /* ConcordeGo, coming soon: grayed out, its picture and details blurred. The
    blur is only the look; the page holds no real copy for it (the card's
    comment says why). The badge sits crisp over the middle. */
@@ -968,7 +983,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
                 </picture>
                 <span class="visually-hidden">Enlarge</span>
               </a>
-              <p class="how"><span class="label">Watch full films</span><a href="https://youtu.be/WkCibxCnui0" target="_blank" rel="noopener">Loop</a> &middot; <a href="https://youtu.be/CKb5Fz61tOI" target="_blank" rel="noopener">Bull Run</a> &middot; <a href="https://youtu.be/OpGa-YGO4Hs" target="_blank" rel="noopener">Somewhere Up There</a><br>Story, voices and score all made with Zoar.</p>
+              <p class="how"><span class="label">Watch full films</span><a href="https://youtu.be/WkCibxCnui0" target="_blank" rel="noopener">Loop</a> &middot; <a href="https://youtu.be/CKb5Fz61tOI" target="_blank" rel="noopener">Bull Run</a> &middot; <a href="https://youtu.be/OpGa-YGO4Hs" target="_blank" rel="noopener">Somewhere Up There</a><br>Story, cast and score all made with Zoar.</p>
             </div>
           </div>
 
@@ -983,7 +998,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
               <div class="plats label">
                 <span>Any browser</span>
                 <span>Mac app</span>
-                <span>Your own NVIDIA GPU</span>
+                <span>iPhone soon</span>
               </div>
             </div>
 
@@ -994,7 +1009,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
               </li>
               <li>
                 <span class="n">02</span>
-                <div><b>A cast that stays itself</b><span class="d">The same faces from the first scene to the last, with spoken lines in sync with their lips.</span></div>
+                <div><b>A cast that stays itself</b><span class="d">The same faces from the first scene to the last, checked shot by shot.</span></div>
               </li>
               <li>
                 <span class="n">03</span>
@@ -1002,9 +1017,18 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
               </li>
               <li>
                 <span class="n">04</span>
-                <div><b>On your own machines</b><span class="d">Films are made on your own computer with an NVIDIA graphics card. Watch each stage fill in as it works.</span></div>
+                <div><b>It checks its own work</b><span class="d">Every shot is reviewed and the ones that miss are redone before you see them. You&rsquo;re only asked about what needs a person.</span></div>
               </li>
             </ul>
+
+            <div class="zsoon">
+              <div class="zsoon-h"><i aria-hidden="true"></i>Coming soon</div>
+              <ul>
+                <li><b>Zoar for iPhone</b><span>Start a film from your pocket and watch it come together. In testing now.</span></li>
+                <li><b>Music videos from your own song</b><span>Drop in a track. Zoar finds the beat, writes the story and cuts the film to the rhythm.</span></li>
+                <li><b>Sound that fits the shot</b><span>Engines, footsteps and impacts laid under the music, shot by shot.</span></li>
+              </ul>
+            </div>
 
             <div class="dl go-dl">
               <div class="chan">
