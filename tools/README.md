@@ -367,11 +367,12 @@ is what lets the site's starfield show around the window instead of a flat box.
 ### The Zoar Video window
 
 `windows/zoar-window.html` frames four stills from sample films made with Zoar
-Video (`zoar-redline.jpg`, `zoar-runtime.jpg`, `zoar-redroad.jpg`, `zoar-loop.jpg`:
+Video (`zoar-crash.jpg`, `zoar-redline.jpg`, `zoar-sunset.jpg`, `zoar-market.jpg`:
 action frames cut from the films themselves, 16:9). It is never a capture of Zoar itself:
 Zoar's screens show the owner's own projects. To swap a film, replace its jpg,
 fix its caption, re-run `make-shots.py`, and update the alt text and image size
-in `index.html`. The films from December 2026 on star real people: never use them. Only films that are original and fictional go here.
+in `index.html`. The films from December 2026 on star real people:
+use only frames where nobody can be recognised.
 
 ### Retaking `windows/ai-capture.png`
 
