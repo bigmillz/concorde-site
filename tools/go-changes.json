@@ -2,6 +2,84 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "92040de",
+   "version": "0.6.9969",
+   "date": "2026-12-23",
+   "summary": "A message refused after you close its chat keeps its words, and Back never stops on an empty step after the account menu"
+  },
+  {
+   "commit": "e26c2fc",
+   "version": "0.6.9959",
+   "date": "2026-12-23",
+   "summary": "A half-typed message stays with its own chat, a message that didn't send stays with Try again, and Back closes menus and sheets instead of leaving"
+  },
+  {
+   "commit": "bd6d8ec",
+   "version": "0.6.9916",
+   "date": "2026-12-23",
+   "summary": "The airport pass no longer waits on Wi-Fi that never answers, and its No signal line goes when the connection is back"
+  },
+  {
+   "commit": "e9f5ec6",
+   "version": "0.6.9907",
+   "date": "2026-12-23",
+   "summary": "The airport pass says when it couldn't load and tries again, and opens as soon as you add your flight"
+  },
+  {
+   "commit": "a014dd6",
+   "version": "0.6.9898",
+   "date": "2026-12-23",
+   "summary": "Cancel, Report, Leave and Block can be tapped again, every Settings section is reachable on a phone, and notices show over chats"
+  },
+  {
+   "commit": "cee7ce5",
+   "version": "0.6.9887",
+   "date": "2026-12-23",
+   "summary": "A friend's link still works when someone new signs in on a shared browser, and trips load after a slow start"
+  },
+  {
+   "commit": "e6d5c27",
+   "version": "0.6.9876",
+   "date": "2026-12-23",
+   "summary": "Signing in on a shared browser never shows the last person's details, and a sign-in code can always be entered"
+  },
+  {
+   "commit": "c585278",
+   "version": "0.6.9852",
+   "date": "2026-12-23",
+   "summary": "Naming a new group is no longer interrupted when news of another group arrives"
+  },
+  {
+   "commit": "e53b5f3",
+   "version": "0.6.9844",
+   "date": "2026-12-23",
+   "summary": "A message or a meet-up that was saved is never answered as failed"
+  },
+  {
+   "commit": "d6af1ff",
+   "version": "0.6.9830",
+   "date": "2026-12-23",
+   "summary": "When a host lets you into a group, you're told, and a group you asked to join shows as waiting"
+  },
+  {
+   "commit": "46bbe24",
+   "version": "0.6.9818",
+   "date": "2026-12-23",
+   "summary": "A meet-up's time is kept on its airport's clock, whatever time zone your phone is in"
+  },
+  {
+   "commit": "6d8c9b8",
+   "version": "0.6.9810",
+   "date": "2026-12-23",
+   "summary": "The airport pass keeps finding your airport all day"
+  },
+  {
+   "commit": "3d041e6",
+   "version": "0.6.9801",
+   "date": "2026-12-23",
+   "summary": "Accounts, groups and meet-ups are never saved over a copy that failed to load"
+  },
+  {
    "commit": "db7fe0f",
    "version": "0.6.9725",
    "date": "2026-12-19",
@@ -420,12 +498,6 @@
    "version": "0.5.8439",
    "date": "2026-11-25",
    "summary": "Find friends at the airport: a pass on Home shows the travelers at your airport today, with a group chat and Add friend"
-  },
-  {
-   "commit": "4418554",
-   "version": "0.5.8371",
-   "date": "2026-11-19",
-   "summary": "Search engines now skip the app's behind-the-scenes addresses"
   }
  ]
 }
