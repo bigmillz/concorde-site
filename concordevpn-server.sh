@@ -12,7 +12,6 @@
 # Usage on a fresh Ubuntu 22.04/24.04 droplet, as root:
 #   ./concordevpn-server.sh install
 #   ./concordevpn-server.sh install --obfs --down 110 --up 14
-#   ./concordevpn-server.sh install --domain vpn.example.com --email me@example.com
 #   ./concordevpn-server.sh uninstall
 #
 set -euo pipefail
@@ -41,6 +40,7 @@ META_FILE="${V23_DIR}/v23.env"
 LIB_DIR="/usr/local/lib/v23"
 UNIT_FILE="/etc/systemd/system/hysteria-server.service"
 SYSCTL_FILE="/etc/sysctl.d/99-v23-quic.conf"
+NETPLAN_FILE="/etc/netplan/60-v23-ipv6.yaml"   # see v6_accept_ra
 MEMINFO="/proc/meminfo"     # udp_mem is sized from this box's RAM
 NFT_FILE="${CFG_DIR}/porthop.nft"
 NFT_UNIT="/etc/systemd/system/v23-porthop.service"
@@ -159,8 +159,6 @@ Options:
   --port N            UDP listen port (default: 443)
   --sni HOST          TLS SNI / masquerade host (default: zoom.us)
   --masquerade URL    Site reverse-proxied for TCP probes (default: https://SNI/)
-  --domain HOST       Real Let's Encrypt cert for HOST (replaces SNI spoofing)
-  --email ADDR        ACME contact email
   --obfs [PASSWORD]   Salamander obfuscation: makes the flow unfingerprintable
                       random UDP instead of a recognizable QUIC handshake.
                       Best anti-Sandvine setting. Random password if omitted.
@@ -216,8 +214,8 @@ kernel file 99-v23-quic.conf only; nothing restarts, no key changes):
   ./concordevpn-server.sh tune-net
 
 Bring the proxies (Hysteria 2, sing-box, Xray) up to this script's pinned,
-checksum-verified versions and restart them (no key, password or setting
-changes):
+checksum-verified versions and restart them, with this version's concordevpn
+command and log settings (no key or password changes):
   ./concordevpn-server.sh upgrade
 
 Use your NextDNS profile for the server's lookups (or stop: 'nextdns off'):
@@ -304,6 +302,11 @@ while [[ $# -gt 0 ]]; do
     *)             die "unknown option: $1 (try --help)" ;;
   esac
 done
+# --domain was offered and could never finish (RC audit 2026-12-22, server-6):
+# it makes no cert.pem, Trojan is always on and is pointed at one, so the
+# install died at sing-box with Hysteria up and no firewall yet - and the app
+# needs the pinned certificate's fingerprint, which that mode never has.
+[[ -z "$DOMAIN" ]] || die "--domain is not supported: this install makes its own certificate, and the app checks the server by that certificate's fingerprint. Leave --domain (and --email) out."
 
 # Values typed by hand end up UNQUOTED in a file that is later `source`d, and
 # inside JSON and YAML. A space, quote, $ or backtick would run as a command or
@@ -462,6 +465,12 @@ handover_off() {   # the key, the rule and the gate go; the allow list stays
 }
 
 # ---------------------------------------------------------------- uninstall --
+# our netplan file goes and netplan is told (see v6_accept_ra, which made it)
+v6_ra_undo() {
+  [[ -e "$NETPLAN_FILE" ]] || return 0
+  rm -f "$NETPLAN_FILE"
+  netplan generate >/dev/null 2>&1 || true
+}
 do_uninstall() {
   [[ $EUID -eq 0 ]] || die "must run as root"
   if [[ $ASSUME_YES -eq 0 ]]; then
@@ -485,13 +494,14 @@ do_uninstall() {
     systemctl restart systemd-resolved 2>/dev/null || true
   fi
   rm -f "$UNIT_FILE" "$NFT_UNIT" "$ALT_UNIT" "$SYSCTL_FILE" "$CLI_PATH" "$BIN_PATH"
+  v6_ra_undo
   rm -f /etc/systemd/system/sing-box.service /etc/systemd/system/xray.service
   rm -f /usr/local/bin/sing-box /usr/local/bin/xray
   rm -rf /etc/sing-box /var/lib/sing-box /usr/local/etc/xray /var/log/xray
   userdel xray 2>/dev/null || true
   rm -f /etc/systemd/journald.conf.d/99-v23.conf
   rm -f /etc/sysctl.d/98-concordevpn-recovery.conf /etc/apt/apt.conf.d/52concordevpn-reboot \
-        /etc/fail2ban/jail.d/concordevpn.local
+        /etc/fail2ban/jail.d/concordevpn.local /etc/fail2ban/fail2ban.d/concordevpn.local
   rm -f /etc/systemd/system/{hysteria-server,sing-box,xray}.service.d/10-concordevpn-restart.conf
   rm -rf "$CFG_DIR" "$V23_DIR" "$STATE_DIR" "$LIB_DIR"
   systemctl daemon-reload
@@ -684,6 +694,37 @@ fq_now() {
     tc qdisc replace dev "$nic" root fq >/dev/null 2>&1 || return 0
   fi
   ok "fq queueing active on ${nic}"
+}
+
+# IPv6 egress: with forwarding on router adverts are ignored unless asked
+# for, so a provider's SLAAC address (Vultr) never arrives and every v6 flow
+# a phone sends into the tunnel dies here - the 2026-12-12 message stalls.
+# Best-effort, never fatal; a server without v6 just stays v4.
+# Only where netplan ALREADY has this interface as an ethernet and networkd
+# runs it, so the one line joins that entry (RC audit 2026-12-22, server-1).
+# Anywhere else - Wi-Fi, a bond, NetworkManager on a box at home - the file
+# was a second definition with no DHCP, or one netplan refuses, and the box
+# came back from its next reboot with no network. A file that did not take
+# is removed again: left behind, it broke every later `netplan apply`. One
+# from an earlier run goes first, so netplan is asked about the box's own
+# settings and not about ours.
+v6_accept_ra() {
+  local nic have
+  [[ -d "${NETPLAN_FILE%/*}" ]] || return 0
+  v6_ra_undo
+  nic="$(ip -4 route show default 2>/dev/null | awk '{print $5; exit}')"
+  [[ -n "$nic" ]] || return 0
+  have="$(netplan get "ethernets.${nic}" 2>/dev/null)" || return 0
+  [[ -n "$have" && "$have" != null ]] || return 0
+  systemctl is-active --quiet systemd-networkd || return 0
+  if printf '%s\n' "# concordevpn-server.sh: take router adverts though forwarding is on" \
+       "network:" "  version: 2" "  ethernets:" "    ${nic}:" "      accept-ra: true" > "$NETPLAN_FILE" \
+     && chmod 600 "$NETPLAN_FILE" && netplan generate >/dev/null 2>&1 && networkctl reload >/dev/null 2>&1; then
+    ok "IPv6 router adverts accepted on ${nic}"
+  else
+    v6_ra_undo
+    warn "could not set up IPv6 router adverts on ${nic}: the network settings are as they were"
+  fi
 }
 
 do_tune_net() {
@@ -1004,14 +1045,87 @@ fetch_xray() {
   ok "xray $(/usr/local/bin/xray version | head -1 | awk '{print $2}') installed"
 }
 
+# Xray's ACCESS log is apart from "loglevel" and on unless told "none": every
+# REALITY connection wrote the client's address and where it went to the
+# journal (RC audit 2026-12-22, server-3). install_reality writes it off;
+# this turns it off in a config written before that - that key only, still
+# strict JSON (do_reality reads it back), and xray tests the result before
+# it replaces the live file. The caller restarts xray.
+# The copy is NAMED config.json: xray reads a file's format from its ending,
+# so a bare mktemp name failed the test every time and the log stayed on.
+xray_access_off() {
+  local cfg=/usr/local/etc/xray/config.json dir tmp rc=0
+  [[ -f "$cfg" ]] || return 0
+  dir="$(mktemp -d)"; tmp="${dir}/config.json"
+  python3 - "$cfg" "$tmp" <<'PYLOG' || rc=$?
+import json, sys
+c = json.load(open(sys.argv[1]))
+log = c.setdefault("log", {})
+if log.get("access") == "none":
+    sys.exit(3)
+log["access"] = "none"
+open(sys.argv[2], "w").write(json.dumps(c, indent=2) + "\n")
+PYLOG
+  if (( rc == 0 )) && /usr/local/bin/xray run -test -config "$tmp" >/dev/null 2>&1 \
+       && install -m 0640 -o root -g xray "$tmp" "$cfg"; then
+    ok "Xray's connection log is off (it named each client's address and where it went)"
+  elif (( rc != 3 )); then
+    warn "could not turn Xray's connection log off: ${cfg} is as it was"
+  fi
+  rm -rf "$dir"
+}
+
+# The journal: in memory only, kept about an hour. MaxRetentionSec alone never
+# did that (RC audit 2026-12-22, server-4): it removes only files journald
+# has closed, and the open one was closed at ~4 MB or after a month - so
+# lines naming addresses (sshd's, a proxy's errors) stayed for days or weeks
+# under "1h retention". MaxFileSec closes it hourly; the rotate drops what is
+# older now. Logs already on disk from before are the owner's and stay.
+journal_short() {
+  install -d -m 0755 /etc/systemd/journald.conf.d
+  cat > /etc/systemd/journald.conf.d/99-v23.conf <<'JRN'
+# v23: RAM-only logs, short retention — nothing durable to hand over.
+[Journal]
+Storage=volatile
+RuntimeMaxUse=32M
+MaxRetentionSec=1h
+MaxFileSec=1h
+ForwardToSyslog=no
+JRN
+  systemctl restart systemd-journald >/dev/null 2>&1 || warn "journald restart failed"
+  journalctl --rotate >/dev/null 2>&1 || true
+  ok "the journal is kept in memory, about an hour (logs written to disk before now are left in /var/log)"
+}
+
+# fail2ban's own log and ban list stay in memory too (RC audit 2026-12-22,
+# server-5): its defaults wrote every address that failed a login to
+# /var/log/fail2ban.log and a database, the one place this install kept
+# addresses on disk. Restarts fail2ban, then removes what it wrote before.
+# With the list in memory a repeat offender's longer ban starts over when
+# fail2ban restarts.
+f2b_no_disk() {
+  install -d -m 0755 /etc/fail2ban/fail2ban.d
+  printf '%s\n' '[DEFAULT]' 'logtarget = SYSTEMD-JOURNAL' 'dbfile = :memory:' \
+    > /etc/fail2ban/fail2ban.d/concordevpn.local
+  systemctl restart fail2ban >/dev/null 2>&1 || true
+  rm -f /var/log/fail2ban.log* /var/lib/fail2ban/fail2ban.sqlite3
+}
+
 # `upgrade` (review 2026-12-09, S10): a server installed once kept the
 # proxies it was installed with for good. This fetches the three pinned
 # binaries again (whichever this server runs), checks each against its pin,
-# and restarts them. No key, password, certificate or config is touched.
+# and restarts them. No key, password or certificate is touched, and of the
+# configs only Xray's log setting (xray_access_off); the journal's and
+# fail2ban's log settings are brought to this version's (journal_short,
+# f2b_no_disk).
+# The concordevpn command and its helpers are written again as well: a home
+# server the app was handed runs the installed command for good, and would
+# never get a fix to it (RC audit 2026-12-22, server-2). Called below
+# write_cli for that.
 do_upgrade() {
   [[ $EUID -eq 0 ]] || die "must run as root (sudo)"
   [[ -r "$META_FILE" ]] || die "no ConcordeVPN server here (${META_FILE} is missing) - nothing to upgrade"
-  say "Upgrading the proxies to this script's pinned versions (keys and settings stay as they are)"
+  say "Upgrading the proxies to this script's pinned versions (keys and passwords stay as they are)"
   local units=(hysteria-server) u bad=0
   fetch_hysteria
   if [[ -x /usr/local/bin/sing-box && -f /etc/systemd/system/sing-box.service && -f /etc/sing-box/config.json ]]; then
@@ -1021,8 +1135,18 @@ do_upgrade() {
     write_singbox_unit
     units+=(sing-box)
   fi
-  if [[ -x /usr/local/bin/xray && -f /etc/systemd/system/xray.service ]]; then fetch_xray; units+=(xray); fi
+  if [[ -x /usr/local/bin/xray && -f /etc/systemd/system/xray.service ]]; then fetch_xray; xray_access_off; units+=(xray); fi
+  install -d -m 0755 "$LIB_DIR"
+  write_genlan; write_genserver; write_cli
+  journal_short
+  if [[ -f /etc/fail2ban/jail.d/concordevpn.local ]]; then
+    f2b_no_disk
+    ok "fail2ban keeps its log and ban list in memory"
+  fi
   systemctl daemon-reload
+  # the session may ride one of these: its hang-up must not stop the others
+  # being restarted (the first line printed afterwards then ends this)
+  trap '' HUP PIPE
   for u in "${units[@]}"; do systemctl restart "$u.service" >/dev/null 2>&1 || true; done
   sleep 2
   for u in "${units[@]}"; do
@@ -1038,7 +1162,6 @@ do_upgrade() {
   ok "upgraded: Hysteria ${HY_VERSION}, sing-box ${SB_VER}, Xray ${XRAY_VER} (where installed)"
   exit 0
 }
-[[ "$ACTION" == "upgrade" ]] && do_upgrade
 
 # `trojan-mux [off]` (perf review 2026-12-10, item 4): Trojan accepts
 # multiplexed connections - one TLS connection carries many streams, so a
@@ -1072,14 +1195,17 @@ PYMUX
   /usr/local/bin/sing-box check -c "$tmp" || { rm -f "$tmp"; die "sing-box refused the edited config; nothing changed"; }
   install -m 0640 -o root -g "$SVC_USER" "$tmp" "$cfg"
   rm -f "$tmp"
-  systemctl restart sing-box.service >/dev/null 2>&1 || true
-  sleep 2
-  systemctl is-active --quiet sing-box.service || { journalctl -u sing-box.service -n 20 --no-pager || true; die "sing-box did not come back (log above)"; }
+  # recorded BEFORE the restart: a session riding Trojan ends there, and
+  # `show` then said off for a server that multiplexed
   tmp="$(mktemp)"
   grep -v '^V23_TROJAN_MUX=' "$META_FILE" > "$tmp" 2>/dev/null || true
   echo "V23_TROJAN_MUX=${want}" >> "$tmp"
   install -m 0600 "$tmp" "$META_FILE"
   rm -f "$tmp"
+  trap '' HUP PIPE
+  systemctl restart sing-box.service >/dev/null 2>&1 || true
+  sleep 2
+  systemctl is-active --quiet sing-box.service || { journalctl -u sing-box.service -n 20 --no-pager || true; die "sing-box did not come back (log above)"; }
   ok "Trojan multiplexing ${want}"
   echo "V23_TROJAN_MUX=${want}"
   echo "Add that line to the Mac's server keys (suffixed for a second exit), then Reinstall."
@@ -1162,7 +1288,7 @@ install_reality() {
   # client. Keep /usr/local/etc/xray/config.json strict JSON.
   cat > /usr/local/etc/xray/config.json <<XRCFG
 {
-  "log": { "loglevel": "warning", "dnsLog": false },
+  "log": { "access": "none", "loglevel": "warning", "dnsLog": false },
   "inbounds": [
     {
       "tag": "vless-reality",
@@ -1799,23 +1925,31 @@ put_meta() {   # set KEY=VALUE, adding the line when an older install lacks it
   if grep -q "^$1=" "$META"; then sed -i "s|^$1=.*|$1=$2|" "$META"; else echo "$1=$2" >> "$META"; fi
 }
 # Edit the xray / sing-box / hysteria allow rules from the env file and restart
-# whichever one changed. $1 = "all" to include hysteria (apply restarts it itself).
+# whichever one changed. $1 = "all" to include hysteria; any further words are
+# units to restart whatever changed (apply: hysteria).
+# The restarts are handed to systemd as ONE job two seconds on (AccuracySec:
+# a timer's own default lets it fire up to a minute late), never run
+# here (RC audit 2026-12-22, server-2): this session often rides one of those
+# services, so the first restart cut it off, the rest never ran, and a second
+# try found the files already right and restarted nothing - the others kept
+# the old allow list until a reboot.
 lan_sync() {
-  local out rc=0 u
+  local out rc=0 u units=("${@:2}")
   out="$("$LIB/genlan.sh")" || rc=$?
   for u in xray sing-box; do
-    grep -qx "changed $u" <<<"$out" && { systemctl restart "$u.service"; echo "$u restarted"; }
+    ! grep -qx "changed $u" <<<"$out" || units+=("$u.service")
   done
-  if [[ "${1:-}" == all ]] && grep -qx "changed hysteria" <<<"$out"; then
-    systemctl restart hysteria-server.service; echo "hysteria restarted"
+  if [[ "${1:-}" == all ]] && grep -qx "changed hysteria" <<<"$out"; then units+=(hysteria-server.service); fi
+  if (( ${#units[@]} )); then
+    systemd-run --quiet --on-active=2 --timer-property=AccuracySec=100ms /bin/systemctl restart "${units[@]}" || systemctl restart "${units[@]}"
+    echo "restarting in 2 s: ${units[*]}"
   fi
   return $rc
 }
 apply_all() {
   "$LIB/genserver.sh"; "$LIB/genclient.sh"
-  lan_sync
-  systemctl restart hysteria-server.service
-  echo "applied — server restarted"
+  lan_sync "" hysteria-server.service
+  echo "applied — the server restarts in 2 s"
 }
 
 case "${1:-status}" in
@@ -1990,6 +2124,7 @@ CLI
 chmod 0755 "$CLI_PATH"
 ln -sfn "${CLI_PATH}" "${CLI_ALIAS}" 2>/dev/null || true
 }
+[[ "$ACTION" == "upgrade" ]] && do_upgrade
 # `allow-lan LIST|none` on a server that is already set up: records the list,
 # refreshes the generator scripts and the concordevpn command (so a later
 # 'concordevpn apply' keeps the rules) and edits ONLY the allow rules in the
@@ -2130,10 +2265,21 @@ if (( REALITY_ENABLED == 1 )) && [[ -z "$REALITY_SID" ]]; then
   REALITY_SID="$(head -c 4 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 fi
 
-PUBLIC_IP="$(curl -fsS --max-time 3 http://169.254.169.254/metadata/v1/interfaces/public/0/ipv4/address 2>/dev/null || true)"
-[[ -z "$PUBLIC_IP" ]] && PUBLIC_IP="$(curl -fsS --max-time 5 https://api.ipify.org 2>/dev/null || true)"
-[[ -z "$PUBLIC_IP" ]] && PUBLIC_IP="SERVER_IP_HERE"
-DO_REGION="$(curl -fsS --max-time 3 http://169.254.169.254/metadata/v1/region 2>/dev/null || echo unknown)"
+# An answer is taken only if it is an address (RC audit 2026-12-22, server-7):
+# it lands unquoted in v23.env, which root then sources, and the first one
+# comes over plain HTTP from whatever answers 169.254.169.254 on this network
+# - at home that is the router, and "1.2.3.4;command" would have run.
+public_ip() {
+  local a u
+  for u in "-m 3 http://169.254.169.254/metadata/v1/interfaces/public/0/ipv4/address" "-m 5 https://api.ipify.org"; do
+    a="$(curl -fsS $u 2>/dev/null || true)"
+    if [[ "$a" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then echo "$a"; return 0; fi
+  done
+  echo SERVER_IP_HERE
+}
+PUBLIC_IP="$(public_ip)"
+DO_REGION="$(curl -fsS --max-time 3 http://169.254.169.254/metadata/v1/region 2>/dev/null || true)"
+[[ "$DO_REGION" =~ ^[a-z0-9-]{1,16}$ ]] || DO_REGION=unknown
 SERVER_ADDR="${DOMAIN:-$PUBLIC_IP}"
 ok "address ${SERVER_ADDR} · region ${DO_REGION}"
 
@@ -2155,6 +2301,8 @@ ok "socket buffers raised to 32 MB, bbr active"
 # default_qdisc only shapes qdiscs created LATER: the NIC keeps the one it
 # booted with (fq_codel on Ubuntu) until it is made again - now, below
 [[ "$(sysctl -n net.core.default_qdisc 2>/dev/null)" == fq ]] && fq_now
+
+v6_accept_ra
 
 # NIC offloads: best-effort, purely a pps win. Never fatal. Runtime only - a
 # reboot puts the NIC's defaults back (GRO/GSO/TSO are normally on anyway;
@@ -2617,17 +2765,7 @@ fi
 
 # ------------------------------------------------------------- log privacy --
 say "Reducing log retention"
-install -d -m 0755 /etc/systemd/journald.conf.d
-cat > /etc/systemd/journald.conf.d/99-v23.conf <<'JRN'
-# v23: RAM-only logs, short retention — nothing durable to hand over.
-[Journal]
-Storage=volatile
-RuntimeMaxUse=32M
-MaxRetentionSec=1h
-ForwardToSyslog=no
-JRN
-systemctl restart systemd-journald >/dev/null 2>&1 || warn "journald restart failed"
-ok "journald volatile, 1h retention"
+journal_short
 
 # -------------------------------------------------------------- ssh harden --
 # Key-only: a password can be guessed, a key cannot. Never applied when root
@@ -2700,7 +2838,7 @@ enabled = true
 port = ${SSH_PORTS// /,}
 F2B
       systemctl enable fail2ban >/dev/null 2>&1 || true
-      systemctl restart fail2ban >/dev/null 2>&1 || true
+      f2b_no_disk    # its own log and ban list in memory, then the restart
       sleep 2
       if fail2ban-client status sshd >/dev/null 2>&1; then
         ok "fail2ban: 5 failures in 10 min = banned for an hour, longer if they come back"
