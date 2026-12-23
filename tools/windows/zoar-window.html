@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <title>Zoar Video Window</title>
 <!--
-  Zoar Video's card picture: four stills from sample films made with Zoar
-  Video (Quarter Mile, The Vault, Zoomies, Fifteen Seconds), each a frame
-  pulled from the film itself at a moment of motion and cropped 4:3
-  (zoar-*.jpg). Not a mock of Zoar's interface: Zoar's own screens hold the
-  owner's projects, so they never go on the site. Every face is a fictional
-  character drawn from a written description. Swap a still by replacing its
-  jpg and re-running make-shots.py.
+  Zoar Video's card picture: action frames from four films made with Zoar
+  Video (Redline, Runtime, Red Road to the Sea, Loop), cut from the films
+  themselves (zoar-*.jpg). Not a mock of Zoar's interface: its own screens
+  hold the owner's projects, so they never go on the site. These four are
+  original stories whose faces were drawn from written descriptions. The
+  films from December 2026 on star real people: never use a frame of those.
 -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 html{margin:0;height:auto;min-height:100vh;display:grid;place-items:center;padding:60px;
   box-sizing:border-box;overflow:hidden;background:linear-gradient(transparent,transparent)}
-body{margin:0;position:relative;width:1180px;height:1060px;flex:none;border-radius:12px;overflow:hidden;
+body{margin:0;position:relative;width:1180px;padding-bottom:26px;flex:none;border-radius:12px;overflow:hidden;
   background:#0b0b0e;transform:translateZ(0);
   box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.07);
   outline:1px solid #26272c;outline-offset:-1px;
@@ -26,21 +25,22 @@ body{margin:0;position:relative;width:1180px;height:1060px;flex:none;border-radi
 .lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
 .bar b{position:absolute;left:50%;transform:translateX(-50%);font:500 12px/1 'IBM Plex Mono',monospace;
   letter-spacing:.18em;text-transform:uppercase;color:#8e8e8e}
-.grid{padding:28px 28px 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid{padding:28px 28px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+figure.big{grid-column:1/-1}
 figure{margin:0;position:relative}
-figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 figure figcaption{display:flex;align-items:baseline;gap:12px;margin-top:12px}
 figcaption b{font-weight:600;font-size:22px}
 figcaption span{font:400 13px/1 'IBM Plex Mono',monospace;color:#8e8e8e;letter-spacing:.04em}
 </style>
 </head>
 <body>
-<div class="bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><b>Sample films · made with Zoar Video</b></div>
+<div class="bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><b>Made with Zoar Video</b></div>
 <div class="grid">
-  <figure><img src="zoar-quarter.jpg" alt=""><figcaption><b>Quarter Mile</b><span>car film</span></figcaption></figure>
-  <figure><img src="zoar-vault.jpg" alt=""><figcaption><b>The Vault</b><span>heist</span></figcaption></figure>
-  <figure><img src="zoar-zoomies.jpg" alt=""><figcaption><b>Zoomies</b><span>family</span></figcaption></figure>
-  <figure><img src="zoar-neon.jpg" alt=""><figcaption><b>Fifteen Seconds</b><span>music video</span></figcaption></figure>
+  <figure class="big"><img src="zoar-redline.jpg" alt=""><figcaption><b>Redline</b><span>street racing</span></figcaption></figure>
+  <figure><img src="zoar-runtime.jpg" alt=""><figcaption><b>Runtime</b><span>thriller</span></figcaption></figure>
+  <figure><img src="zoar-redroad.jpg" alt=""><figcaption><b>Red Road to the Sea</b><span>music</span></figcaption></figure>
+  <figure><img src="zoar-loop.jpg" alt=""><figcaption><b>Loop</b><span>sci-fi</span></figcaption></figure>
 </div>
 </body>
 </html>
