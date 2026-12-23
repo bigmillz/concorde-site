@@ -1266,7 +1266,11 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
              (handed over by the Plan 10 session, 2026-12-23). Hand-written, no generated regions. The download is
              assets/Plan-10-VMware.zip, copied as is from the Plan 10 project's
              vmware/ folder; there is no public source, so no repository link.
-             The picture is the OS's own desktop, taken from that download
+             The picture is the OS's own desktop, taken from that download.
+             assets/plan10/ (update.txt, signed, and the .kernel it names) is what
+             Plan 10's Check for Updates reads: copy those byte for byte, and
+             never move them, the address is built into every copy.
+             The window is
              (tools/windows/plan10-window.html). Do not use Plan 9's mascot,
              its name as a character, or any picture of it, anywhere here. -->
         <article class="card reveal" id="plan10" aria-labelledby="p10-name">
@@ -1320,7 +1324,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             <div class="dl go-dl">
               <div class="chan">
                 <div class="chan-top">
-                  <span class="chan-ver">IN DEVELOPMENT</span>
+                  <span class="chan-ver">0.1.1</span>
                   <span class="chan-commit">Hobby project</span>
                 </div>
                 <div class="btns">
@@ -1661,6 +1665,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
           <div class="qs">
             <details><summary>What is it?</summary><div class="a"><p>An operating system I&rsquo;m writing from scratch in Rust, for fun. It borrows Plan 9&rsquo;s ideas, like everything being a file, and puts a calm, polished desktop on top.</p></div></details>
             <details><summary>Can I try it?</summary><div class="a"><p>Yes, on an Apple Silicon Mac with VMware Fusion. Download the zip from the Plan 10 card, unzip it, and double-click &ldquo;Plan 10.vmwarevm&rdquo;. If Fusion asks, choose &ldquo;I Copied It&rdquo;. It won&rsquo;t run on Intel Macs or Windows PCs.</p></div></details>
+            <details><summary>How do I update it?</summary><div class="a"><p>In Plan 10, open Settings, then Check for Updates. It only looks when you click. Copies downloaded before 0.1.1 can&rsquo;t update themselves, so download it once more from here.</p></div></details>
             <details><summary>Is it ready for everyday use?</summary><div class="a"><p>No, it&rsquo;s a hobby project, so don&rsquo;t keep anything precious in it. The web browser is a simple one: text, links and pictures, no JavaScript, so many sites won&rsquo;t work fully.</p></div></details>
           </div>
         </div>

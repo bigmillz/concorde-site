@@ -1,0 +1,9 @@
+signature MEUCIFxn8bGSCoh4dTPCHUaq8W4iAh/MBfcb3495vy5OdgD9AiEA3RvHz2J1jnKB5hIshRlIc3SQcNrN38SwLKXlVZOGWMA=
+plan10-update 1
+version 0.1.1
+kernel Plan-10-0.1.1.kernel
+size 7002424
+sha256 37b951be008ac15e256506bc420d9a03b018e7c8d2208bd6529e197f2e1bbce2
+note Software updates, right from Settings
+note Version numbers, starting here
+note Secure web pages in the VMware download
