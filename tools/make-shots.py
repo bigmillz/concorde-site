@@ -65,6 +65,7 @@ SOURCES = {
     "vpn": ("vpn-window.html", (780, 960)),
     "go":  ("go-window.html",  (1470, 1600)),   # a browser frame round go-capture.png
     "zoar": ("zoar-window.html", (1520, 1450)),  # four sample-film stills
+    "plan10": ("plan10-window.html", (1520, 1130)),  # the OS desktop in a display frame
     "lite": ("lite-window.html", (1470, 1600)),  # the same frame round lite-capture.png
 }
 
