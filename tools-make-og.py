@@ -190,9 +190,9 @@ def main():
     f_prod = ImageFont.truetype(FONT, int(16 * X))
     b = max(1, int(1.1 * X))          # synthetic weight for the suffixes
     segments(img, [("ZOAR ", 0), ("VIDEO", b), ("  \u00b7  ", 0),
-                   ("CONCORDE", 0), ("AI", b), ("  \u00b7  ", 0),
+                   ("CONCORDE", 0), ("GO", b), ("  \u00b7  ", 0),
                    ("CONCORDE", 0), ("VPN", b), ("  \u00b7  ", 0),
-                   ("CONCORDE", 0), ("GO", b)],
+                   ("CONCORDE", 0), ("AI", b)],
              f_prod, int(16 * X * 0.15), int(518 * X), (180, 180, 180))
 
     img.resize((W // X, H // X), Image.LANCZOS).save(OUT)
