@@ -310,7 +310,7 @@ Three rules they exist to enforce:
 2. **No real user data.** The conversation titles in the AI window's
    sidebar are invented and work-shaped. A real capture lists whatever you
    were actually asking about.
-3. **ConcordeGo is captured signed out, in a fresh browser.** Signed in, the
+3. **ConcordeGo is captured signed out, on a new simulator (Go Lite: in a fresh browser).** Signed in, the
    page carries the account's email, the owner's admin links and the count
    of searches left today; signed out it carries none of them. Never take
    it from your everyday browser.
@@ -418,22 +418,22 @@ changes, change the 432 and 553 in `vpn-window.html`.
 The full ConcordeGo card was "coming soon" from 2026-10-10 (blurred, grayed,
 no real copy) and came back on 2026-11-11 (per Pat: "push this to our
 website"); `GO_COMING_SOON` in `sync-releases.py` is now False and is the
-switch to hide it again. The capture is the live Home, signed out, in the
-**dark theme**, with the opening animation and the welcome skipped and a trip
-typed into the search box (typed, never searched, so it spends nothing). It is
-a 1240x1270 CSS px viewport at a device scale of 1.6935484, so the PNG is
-2100x2150 px, exactly the page area of `go-window.html` at 2x. Set these in
-the fresh browser profile before the page loads (Chrome DevTools
-`Page.addScriptToEvaluateOnNewDocument`), then type into `#bhq`:
+switch to hide it again.
 
-    localStorage.setItem('concordego.theme', 'dark');
-    sessionStorage.setItem('concordego.splashed', '1');
-    sessionStorage.setItem('concordego.welcome', '1');
-    localStorage.setItem('concordego.welcome', '1');
+Since 2026-12-24 the picture is **the iPhone app's own screen, bare** (per
+Pat: "use a screenshot of the app. Don't include an iPhone around it"): no
+phone, no browser frame. Build `concorde-travel/ios` for the simulator, make a
+**new** simulator (an existing one may be signed in) of an iPhone 17 Pro, open
+the app, tap Not now on the welcome, and wait for Home to settle:
 
-Crop to 2100x2150 into `tools/windows/go-capture.png` and run
-`make-shots.py`. Look at it first: Sign in at the top right and nothing about
-an account, no email, admin link or searches count anywhere.
+    xcrun simctl status_bar <device> override --time 9:41 \
+      --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularBars 4
+    xcrun simctl io <device> screenshot --mask=ignored go-capture.png
+
+`--mask=ignored` is what leaves out the camera cutout and the round screen
+corners. The PNG is 1206x2622 (402x874 at 3x, the size in `go-window.html`).
+Look at it first: Sign in at the top right, no name, email or admin link.
+Then run `make-shots.py`, and delete the simulator.
 
 ### Checking a layout
 
