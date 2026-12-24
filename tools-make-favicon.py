@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Concorde site favicon — the family delta wing on a dark tile.
+"""Concorde site favicon — the family mark on a dark tile.
 
 NOT the ConcordeVPN app icon: that one carries a padlock, which is wrong for
 a site fronting the whole family.
@@ -8,8 +8,8 @@ OPTICAL SIZING IS THE WHOLE POINT HERE. A single master downsampled to 16px
 turns into a dark square with a grey smudge in it — the bars collapse into
 each other and the dark end of the silver ramp sinks into the tile, so on a
 dark browser tab the icon reads as "missing image". Each .ico frame is
-therefore drawn from its OWN master: fewer bars, thicker strokes, brighter
-ramp and less padding as the canvas shrinks.
+therefore drawn from its OWN master: a brighter ramp and less padding as the
+canvas shrinks, and at 16px three strokes placed on whole pixels.
 
 PIL cannot do this on its own — `Image.save(sizes=[...])` downsamples one
 source image — so the .ico is assembled by hand below. PNG-compressed frames
@@ -28,34 +28,34 @@ X = 8                      # supersample factor
 
 BG = (16, 16, 19)          # --bg #101013
 
-# wgrad, bottom-left -> top-right
-STOPS_TRUE = [(0.00, (0x78, 0x7e, 0x89)),
-              (0.55, (0xb7, 0xbc, 0xc6)),
-              (1.00, (0xf4, 0xf5, 0xf8))]
+# along each stroke, foot to tip
+STOPS_TRUE = [(0.00, (0x55, 0x5a, 0x65)),
+              (0.50, (0xa4, 0xaa, 0xb5)),
+              (1.00, (0xff, 0xff, 0xff))]
 # Lifted ramp for small frames: the true ramp's dark end is invisible on a
 # tile this size.
-STOPS_LIFT = [(0.00, (0xc2, 0xc6, 0xce)),
-              (0.55, (0xe4, 0xe6, 0xea)),
-              (1.00, (0xfb, 0xfc, 0xfd))]
+STOPS_LIFT = [(0.00, (0x8e, 0x94, 0xa0)),
+              (0.50, (0xd6, 0xd9, 0xe0)),
+              (1.00, (0xff, 0xff, 0xff))]
 
-VB = (2.0, 2.3, 19.6, 16.4)
-LINES = [(3.2, 17.5, 20.4, 3.5),
-         (7.5, 17.5, 20.4, 7.0),
-         (11.8, 17.5, 20.4, 10.5),
-         (16.1, 17.5, 20.4, 14.0),
-         (19.3, 17.5, 20.4, 16.6)]
+# The mark (2026-12-23): four strokes that fan open a little as they rise.
+# The same numbers as index.html and the three apps' icon generators.
+VB = (1.0, 3.5, 28.9, 12.5)
+LINES = [(2, 15, 5, 12), (6.096, 15, 12.134, 9.5),
+         (10.408, 15, 20.055, 7), (14.968, 15, 28.902, 4.5)]
+# 16px, in pixels: four strokes would share 14 pixels and run together, so
+# three, four pixels apart, the last running off the tile as it does on the
+# app icons.
+LINES_16 = [(2.5, 12.9, 5.0, 10.4), (6.5, 12.9, 11.2, 8.7),
+            (10.6, 12.9, 19.0, 6.5)]
 RADIUS = 0.225             # corner radius as a fraction of the side
 
-# size -> (how many bars, stroke in viewBox units, padding, ramp)
-# Smaller canvas: fewer bars so each one gets real pixels, fatter strokes so
-# they survive, brighter ramp so the mark reads against a dark tab.
+# size -> (stroke in viewBox units, padding, ramp)
 PLAN = {
-    # 16px: bracketed against real tab grounds. Fatter than this and the
-    # three bars merge into a solid wedge; thinner and they dissolve.
-    16:  (3, 2.1, 0.060, STOPS_LIFT),
-    32:  (4, 2.5, 0.085, STOPS_LIFT),
-    48:  (4, 2.4, 0.105, STOPS_TRUE),
-    180: (5, 2.4, 0.170, STOPS_TRUE),
+    16:  (1.75, 0.0, STOPS_LIFT),       # stroke in pixels
+    32:  (1.95, 0.050, STOPS_LIFT),
+    48:  (2.0, 0.080, STOPS_TRUE),
+    180: (2.0, 0.140, STOPS_TRUE),
 }
 
 
@@ -70,33 +70,33 @@ def grad_rgb(t, stops):
     return stops[-1][1]
 
 
-def gradient_image(size, stops):
-    img = Image.new("RGB", (size, size))
-    px = img.load()
-    for y in range(size):
-        for x in range(size):
-            px[x, y] = grad_rgb((x / size + (1.0 - y / size)) / 2.0, stops)
-    return img
-
-
-def wing_mask(size, lines, stroke, pad):
-    m = Image.new("L", (size, size), 0)
-    d = ImageDraw.Draw(m)
-    vx, vy, vw, vh = VB
-    k = size * (1 - 2 * pad) / max(vw, vh)
-    ox = (size - vw * k) / 2.0
-    oy = (size - vh * k) / 2.0
-
-    def P(a, b):
-        return (ox + (a - vx) * k, oy + (b - vy) * k)
-
-    w = stroke * k
+def draw_mark(tile, target):
+    """The strokes, each with the ramp running along it, onto `tile`."""
+    stroke, pad, stops = PLAN[target]
+    size = tile.size[0]
+    if target == 16:
+        lines, k, ox, oy = LINES_16, size / 16.0, 0.0, 0.0
+    else:
+        vx, vy, vw, vh = VB
+        k = size * (1 - 2 * pad) / vw
+        lines, ox, oy = LINES, size * pad - vx * k, (size - vh * k) / 2.0 - vy * k
+    r = stroke * k / 2.0
     for (x1, y1, x2, y2) in lines:
-        a, b = P(x1, y1), P(x2, y2)
-        d.line([a, b], fill=255, width=max(1, int(round(w))))
-        for (cx, cy) in (a, b):
-            d.ellipse([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=255)
-    return m
+        ax, ay, bx, by = ox + x1 * k, oy + y1 * k, ox + x2 * k, oy + y2 * k
+        n = math.hypot(bx - ax, by - ay)
+        dx, dy = (bx - ax) / n, (by - ay) / n
+        m = Image.new("L", tile.size, 0)
+        d = ImageDraw.Draw(m)
+        d.polygon([(ax - dy * r, ay + dx * r), (bx - dy * r, by + dx * r),
+                   (bx + dy * r, by - dx * r), (ax + dy * r, ay - dx * r)], fill=255)
+        for (cx, cy) in ((ax, ay), (bx, by)):
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+        g = Image.new("RGB", (128, 128))
+        px, q = g.load(), size / 128.0
+        for y in range(128):
+            for x in range(128):
+                px[x, y] = grad_rgb((((x + .5) * q - ax) * dx + ((y + .5) * q - ay) * dy) / n, stops)
+        tile.paste(g.resize(tile.size, Image.BICUBIC), (0, 0), m)
 
 
 def tile_mask(size):
@@ -108,11 +108,9 @@ def tile_mask(size):
 
 def frame(target):
     """One icon at `target` px, drawn big from its own plan and downsampled."""
-    bars, stroke, pad, stops = PLAN[target]
     S = target * X
     tile = Image.new("RGB", (S, S), BG)
-    tile.paste(gradient_image(S, stops), (0, 0),
-               wing_mask(S, LINES[:bars], stroke, pad))
+    draw_mark(tile, target)
     big = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     big.paste(tile, (0, 0), tile_mask(S))
     return big.resize((target, target), Image.LANCZOS)

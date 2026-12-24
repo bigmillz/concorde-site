@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://flyconcordefly.com/">
 <!-- ?v= is the cache-buster: browsers keep favicons in a separate store they
      never refetch on reload, so a changed icon needs a changed URL. -->
-<link rel="icon" href="/favicon.ico?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=3">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <meta name="theme-color" content="#101013">
 
 <!-- Link previews. og:image must be absolute; regenerate the card with
@@ -22,11 +22,11 @@
 <meta property="og:site_name" content="Concorde">
 <meta property="og:title" content="Concorde: Zoar Video, ConcordeGo and ConcordeVPN">
 <meta property="og:description" content="Zoar Video: the freedom to make video your way. ConcordeGo: meet people at the airport. ConcordeVPN: a menu-bar VPN for your own server.">
-<meta property="og:image" content="https://flyconcordefly.com/og.png?v=5">
+<meta property="og:image" content="https://flyconcordefly.com/og.png?v=6">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Concorde delta wing above the CONCORDE wordmark and the line Fly Concorde, Fly., with Zoar Video, ConcordeGo, ConcordeVPN and ConcordeAI beneath.">
+<meta property="og:image:alt" content="The Concorde mark, four rising strokes, above the CONCORDE wordmark and the line Fly Concorde, Fly., with Zoar Video, ConcordeGo, ConcordeVPN and ConcordeAI beneath.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- What search engines read about the site: its name, and one entry per app.
      Plain facts only; keep it true to the page. -->
@@ -110,7 +110,11 @@ ul{list-style:none;padding:0}
 }
 .lockup .tld{font-weight:800;-webkit-text-stroke:.55px currentColor}
 .wing{display:block;overflow:visible}
-.wing line{stroke:url(#wgrad);stroke-linecap:round;fill:none}
+.wing line{stroke-width:2;stroke-linecap:round;fill:none}
+.wing line:nth-child(1){stroke:url(#wl1)}
+.wing line:nth-child(2){stroke:url(#wl2)}
+.wing line:nth-child(3){stroke:url(#wl3)}
+.wing line:nth-child(4){stroke:url(#wl4)}
 
 /* Brand line: Michroma small + wide tracking, the apps' own #brand treatment */
 .slogan{
@@ -130,8 +134,7 @@ ul{list-style:none;padding:0}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:58px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;opacity:.72}
 .brand:hover{opacity:1}
-.brand .wing{width:26px}
-.brand .wing line{stroke-width:2.4}
+.brand .wing{width:32px}
 .brand .lockup{font-size:12.5px}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}
 .nav a{
@@ -178,10 +181,15 @@ html.hdrmarks .card-head .mark-txt{
 }
 html.hdrmarks .mark-hdr{display:block}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
-.hero-wing{width:clamp(104px,13vw,164px);margin-bottom:clamp(24px,3.5vw,38px)}
-/* 1.6: between the app's 2.4 (reads blobby blown up — the inter-line gaps
-   are only ~44% of the spacing) and a hairline. Distinct lines, real weight. */
-.hero-wing line{stroke-width:1.6}
+.hero-wing{width:clamp(180px,20vw,282px);margin-bottom:clamp(24px,3.5vw,38px)}
+.hero-wing line:nth-child(1){stroke:url(#ws1)}
+.hero-wing line:nth-child(2){stroke:url(#ws2)}
+.hero-wing line:nth-child(3){stroke:url(#ws3)}
+.hero-wing line:nth-child(4){stroke:url(#ws4)}
+.trails path{fill:none;stroke-width:2;stroke-linecap:round}
+.trails path:nth-child(1){stroke:url(#wt1)}
+.trails path:nth-child(2){stroke:url(#wt2)}
+.trails path:nth-child(3){stroke:url(#wt3)}
 
 .hero-mark{
   font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:1;
@@ -229,11 +237,13 @@ html.hdrmarks .mark-hdr{display:block}
 
 /* wing draw-in */
 .hero-wing line{animation:draw 1.5s cubic-bezier(.3,.75,.25,1) both}
-.hero-wing line:nth-child(1){stroke-dasharray:22.3;stroke-dashoffset:22.3;animation-delay:.05s}
-.hero-wing line:nth-child(2){stroke-dasharray:16.7;stroke-dashoffset:16.7;animation-delay:.17s}
-.hero-wing line:nth-child(3){stroke-dasharray:11.2;stroke-dashoffset:11.2;animation-delay:.29s}
-.hero-wing line:nth-child(4){stroke-dasharray:5.6;stroke-dashoffset:5.6;animation-delay:.41s}
-.hero-wing line:nth-child(5){stroke-dasharray:1.5;stroke-dashoffset:1.5;animation-delay:.53s}
+.hero-wing line:nth-child(1){stroke-dasharray:4.3 30;stroke-dashoffset:4.3;animation-delay:.05s}
+.hero-wing line:nth-child(2){stroke-dasharray:8.2 30;stroke-dashoffset:8.2;animation-delay:.17s}
+.hero-wing line:nth-child(3){stroke-dasharray:12.6 30;stroke-dashoffset:12.6;animation-delay:.29s}
+.hero-wing line:nth-child(4){stroke-dasharray:17.5 30;stroke-dashoffset:17.5;animation-delay:.41s}
+/* the trails follow once the strokes have landed */
+.trails{animation:trails .9s ease-out 1.25s both}
+@keyframes trails{from{opacity:0}}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 /* ---------- section furniture (from A) ---------- */
@@ -315,8 +325,7 @@ main .section:last-child{padding-bottom:76px}
 .card-main{display:flex;flex-direction:column;min-width:0}
 .card-head{padding:26px 26px 22px;border-bottom:1px solid var(--line-soft)}
 .card-head .row{display:flex;align-items:center;gap:11px}
-.card-head .wing{width:22px;height:18px;flex:0 0 auto}
-.card-head .wing line{stroke-width:2.4}
+.card-head .wing{width:30px;height:13px;flex:0 0 auto}
 .card-head .lockup{font-size:15px}
 /* Optical centring: the row centres boxes, but the letters sit low in them
    (Michroma's caps by 1px; the HDR nameplates carry their letters 6 of 46
@@ -687,7 +696,7 @@ dialog.zoom:focus{outline:none}
 footer{border-top:1px solid var(--line-soft);padding:34px 0 46px}
 footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 footer .brand{opacity:.72}
-footer .brand .wing{width:18px}
+footer .brand .wing{width:24px}
 footer .brand .lockup{font-size:11px}
 footer .slogan{margin:0;padding-left:16px;border-left:1px solid var(--line)}
 footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
@@ -790,7 +799,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
    instead of losing its extension. At 360 all three still just fit. */
 @media (max-width:359px){
   .card-head .row{flex-wrap:wrap;row-gap:10px}
-  .card-head .chip{margin:0 0 0 33px}   /* under the name: the wing's 22px and the row's 11px gap */
+  .card-head .chip{margin:0 0 0 41px}   /* under the name: the mark's 30px and the row's 11px gap */
   .seg span{letter-spacing:.06em;padding:6px 4px}
   .btn{flex-wrap:wrap;row-gap:5px}
   .btn .arw{order:2;margin-left:auto}
@@ -822,11 +831,21 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="wgrad" x1="0" y1="1" x2="1" y2="0">
-    <stop offset="0" stop-color="#787e89"/>
-    <stop offset=".55" stop-color="#b7bcc6"/>
-    <stop offset="1" stop-color="#f4f5f8"/>
-  </linearGradient>
+  <!-- The mark: four strokes that fan open as they rise. Small, each is
+       dark at its foot and white at its tip (wl); the hero's fade in from
+       nothing (ws) with a trail past each short one (wt). Same shape as
+       tools-make-favicon.py and tools-make-og.py. -->
+  <linearGradient id="wl1" gradientUnits="userSpaceOnUse" x1="2" y1="15" x2="5" y2="12"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="wl2" gradientUnits="userSpaceOnUse" x1="6.096" y1="15" x2="12.134" y2="9.5"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="wl3" gradientUnits="userSpaceOnUse" x1="10.408" y1="15" x2="20.055" y2="7"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="wl4" gradientUnits="userSpaceOnUse" x1="14.968" y1="15" x2="28.902" y2="4.5"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="ws1" gradientUnits="userSpaceOnUse" x1="2" y1="15" x2="5" y2="12"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="ws2" gradientUnits="userSpaceOnUse" x1="6.096" y1="15" x2="12.134" y2="9.5"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="ws3" gradientUnits="userSpaceOnUse" x1="10.408" y1="15" x2="20.055" y2="7"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="ws4" gradientUnits="userSpaceOnUse" x1="14.968" y1="15" x2="28.902" y2="4.5"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="wt1" gradientUnits="userSpaceOnUse" x1="5" y1="12" x2="12.5" y2="4.5"><stop offset="0" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#b7bcc6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="wt2" gradientUnits="userSpaceOnUse" x1="12.134" y1="9.5" x2="17.624" y2="4.5"><stop offset="0" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#b7bcc6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="wt3" gradientUnits="userSpaceOnUse" x1="20.055" y1="7" x2="23.914" y2="4.5"><stop offset="0" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#b7bcc6" stop-opacity="0"/></linearGradient>
 </defs></svg>
 
 <canvas class="stars" id="starfield" aria-hidden="true"></canvas>
@@ -836,12 +855,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Concorde — top of page">
-      <svg class="wing" viewBox="2 2.3 19.6 16.4" aria-hidden="true" focusable="false"><g>
-        <line x1="3.2" y1="17.5" x2="20.4" y2="3.5"/>
-        <line x1="7.5" y1="17.5" x2="20.4" y2="7"/>
-        <line x1="11.8" y1="17.5" x2="20.4" y2="10.5"/>
-        <line x1="16.1" y1="17.5" x2="20.4" y2="14"/>
-        <line x1="19.3" y1="17.5" x2="20.4" y2="16.6"/></g></svg>
+      <svg class="wing" viewBox="1 3.5 28.9 12.5" aria-hidden="true" focusable="false"><g><line x1="2" y1="15" x2="5" y2="12"/><line x1="6.096" y1="15" x2="12.134" y2="9.5"/><line x1="10.408" y1="15" x2="20.055" y2="7"/><line x1="14.968" y1="15" x2="28.902" y2="4.5"/></g></svg>
       <span class="lockup">Concorde</span>
     </a>
     <nav class="nav" aria-label="Primary">
@@ -859,13 +873,13 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
   <section class="hero" id="top">
     <video class="hdr-boost" id="hdrboost" muted playsinline loop preload="none" aria-hidden="true"></video>
     <div class="wrap">
-      <svg class="wing hero-wing" viewBox="2 2.3 19.6 16.4" role="img" aria-label="Concorde delta wing mark" focusable="false">
+      <svg class="wing hero-wing" viewBox="1 3.5 28.9 12.5" role="img" aria-label="Concorde mark: four rising strokes" focusable="false">
+        <g class="trails"><path d="M5 12L12.5 4.5"/><path d="M12.134 9.5L17.624 4.5"/><path d="M20.055 7L23.914 4.5"/></g>
         <g>
-          <line x1="3.2" y1="17.5" x2="20.4" y2="3.5"/>
-          <line x1="7.5" y1="17.5" x2="20.4" y2="7"/>
-          <line x1="11.8" y1="17.5" x2="20.4" y2="10.5"/>
-          <line x1="16.1" y1="17.5" x2="20.4" y2="14"/>
-          <line x1="19.3" y1="17.5" x2="20.4" y2="16.6"/>
+          <line x1="2" y1="15" x2="5" y2="12"/>
+          <line x1="6.096" y1="15" x2="12.134" y2="9.5"/>
+          <line x1="10.408" y1="15" x2="20.055" y2="7"/>
+          <line x1="14.968" y1="15" x2="28.902" y2="4.5"/>
         </g>
       </svg>
       <h1 class="hero-mark">Concorde</h1>
@@ -1050,12 +1064,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
           <div class="card-main">
             <div class="card-head">
               <div class="row">
-                <svg class="wing" viewBox="2 2.3 19.6 16.4" aria-hidden="true" focusable="false"><g>
-                  <line x1="3.2" y1="17.5" x2="20.4" y2="3.5"/>
-                  <line x1="7.5" y1="17.5" x2="20.4" y2="7"/>
-                  <line x1="11.8" y1="17.5" x2="20.4" y2="10.5"/>
-                  <line x1="16.1" y1="17.5" x2="20.4" y2="14"/>
-                  <line x1="19.3" y1="17.5" x2="20.4" y2="16.6"/></g></svg>
+                <svg class="wing" viewBox="1 3.5 28.9 12.5" aria-hidden="true" focusable="false"><g><line x1="2" y1="15" x2="5" y2="12"/><line x1="6.096" y1="15" x2="12.134" y2="9.5"/><line x1="10.408" y1="15" x2="20.055" y2="7"/><line x1="14.968" y1="15" x2="28.902" y2="4.5"/></g></svg>
                 <h3 id="go-name" class="lockup"><span class="mark-txt">Concorde<span class="tld">Go</span></span><video class="mark-hdr" data-mark="go" muted playsinline loop preload="none" aria-hidden="true"></video></h3>
                 <span class="chip label">Beta</span>
               </div>
@@ -1138,12 +1147,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
           <div class="card-main">
             <div class="card-head">
               <div class="row">
-                <svg class="wing" viewBox="2 2.3 19.6 16.4" aria-hidden="true" focusable="false"><g>
-                  <line x1="3.2" y1="17.5" x2="20.4" y2="3.5"/>
-                  <line x1="7.5" y1="17.5" x2="20.4" y2="7"/>
-                  <line x1="11.8" y1="17.5" x2="20.4" y2="10.5"/>
-                  <line x1="16.1" y1="17.5" x2="20.4" y2="14"/>
-                  <line x1="19.3" y1="17.5" x2="20.4" y2="16.6"/></g></svg>
+                <svg class="wing" viewBox="1 3.5 28.9 12.5" aria-hidden="true" focusable="false"><g><line x1="2" y1="15" x2="5" y2="12"/><line x1="6.096" y1="15" x2="12.134" y2="9.5"/><line x1="10.408" y1="15" x2="20.055" y2="7"/><line x1="14.968" y1="15" x2="28.902" y2="4.5"/></g></svg>
                 <h3 id="vpn-name" class="lockup"><span class="mark-txt">Concorde<span class="tld">VPN</span></span><video class="mark-hdr" data-mark="vpn" muted playsinline loop preload="none" aria-hidden="true"></video></h3>
               </div>
               <p class="desc">A menu-bar VPN client for your own exit node. Bring your own server — the one-command installer is included.</p>
@@ -1360,12 +1364,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
           <div class="card-main">
             <div class="card-head">
               <div class="row">
-                <svg class="wing" viewBox="2 2.3 19.6 16.4" aria-hidden="true" focusable="false"><g>
-                  <line x1="3.2" y1="17.5" x2="20.4" y2="3.5"/>
-                  <line x1="7.5" y1="17.5" x2="20.4" y2="7"/>
-                  <line x1="11.8" y1="17.5" x2="20.4" y2="10.5"/>
-                  <line x1="16.1" y1="17.5" x2="20.4" y2="14"/>
-                  <line x1="19.3" y1="17.5" x2="20.4" y2="16.6"/></g></svg>
+                <svg class="wing" viewBox="1 3.5 28.9 12.5" aria-hidden="true" focusable="false"><g><line x1="2" y1="15" x2="5" y2="12"/><line x1="6.096" y1="15" x2="12.134" y2="9.5"/><line x1="10.408" y1="15" x2="20.055" y2="7"/><line x1="14.968" y1="15" x2="28.902" y2="4.5"/></g></svg>
                 <h3 id="lite-name" class="lockup"><span class="mark-txt">Concorde<span class="tld">Go</span></span><video class="mark-hdr" data-mark="go" muted playsinline loop preload="none" aria-hidden="true"></video><span class="visually-hidden"> Lite</span></h3>
                 <span class="lite-tag" aria-hidden="true">Lite</span>
                 <span class="row-brk" aria-hidden="true"></span>
@@ -1436,12 +1435,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
           <div class="card-main">
             <div class="card-head">
               <div class="row">
-                <svg class="wing" viewBox="2 2.3 19.6 16.4" aria-hidden="true" focusable="false"><g>
-                  <line x1="3.2" y1="17.5" x2="20.4" y2="3.5"/>
-                  <line x1="7.5" y1="17.5" x2="20.4" y2="7"/>
-                  <line x1="11.8" y1="17.5" x2="20.4" y2="10.5"/>
-                  <line x1="16.1" y1="17.5" x2="20.4" y2="14"/>
-                  <line x1="19.3" y1="17.5" x2="20.4" y2="16.6"/></g></svg>
+                <svg class="wing" viewBox="1 3.5 28.9 12.5" aria-hidden="true" focusable="false"><g><line x1="2" y1="15" x2="5" y2="12"/><line x1="6.096" y1="15" x2="12.134" y2="9.5"/><line x1="10.408" y1="15" x2="20.055" y2="7"/><line x1="14.968" y1="15" x2="28.902" y2="4.5"/></g></svg>
                 <h3 id="ai-name" class="lockup"><span class="mark-txt">Concorde<span class="tld">AI</span></span><video class="mark-hdr" data-mark="ai" muted playsinline loop preload="none" aria-hidden="true"></video></h3>
               </div>
               <p class="desc">An AI app that runs on your own machines. Private by default, with the cloud only if you turn it on.</p>
@@ -1728,12 +1722,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Concorde — top of page">
-      <svg class="wing" viewBox="2 2.3 19.6 16.4" aria-hidden="true" focusable="false"><g>
-        <line x1="3.2" y1="17.5" x2="20.4" y2="3.5"/>
-        <line x1="7.5" y1="17.5" x2="20.4" y2="7"/>
-        <line x1="11.8" y1="17.5" x2="20.4" y2="10.5"/>
-        <line x1="16.1" y1="17.5" x2="20.4" y2="14"/>
-        <line x1="19.3" y1="17.5" x2="20.4" y2="16.6"/></g></svg>
+      <svg class="wing" viewBox="1 3.5 28.9 12.5" aria-hidden="true" focusable="false"><g><line x1="2" y1="15" x2="5" y2="12"/><line x1="6.096" y1="15" x2="12.134" y2="9.5"/><line x1="10.408" y1="15" x2="20.055" y2="7"/><line x1="14.968" y1="15" x2="28.902" y2="4.5"/></g></svg>
       <span class="lockup">Concorde</span>
     </a>
     <span class="slogan">Fly Concorde, Fly.</span>

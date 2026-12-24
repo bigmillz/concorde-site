@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Concorde share card — the 1200x630 og:image.
 
-Same parts as the hero, composed for a small card: the wing, the wordmark
+Same parts as the hero, composed for a small card: the mark, the wordmark
 in Michroma under the silver ramp, the brand line, and a quiet starfield.
 Drawn 2x and downsampled; PIL has no antialiasing of its own.
 
@@ -13,7 +13,7 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "og.png"
 FONT = "/Users/patrickmiller/Code/concorde-vpn/fonts/Michroma-Regular.ttf"
@@ -26,13 +26,18 @@ STOPS = [(0.00, (0x78, 0x7e, 0x89)),
          (0.55, (0xb7, 0xbc, 0xc6)),
          (1.00, (0xf4, 0xf5, 0xf8))]
 
-VB = (2.0, 2.3, 19.6, 16.4)
-LINES = [(3.2, 17.5, 20.4, 3.5),
-         (7.5, 17.5, 20.4, 7.0),
-         (11.8, 17.5, 20.4, 10.5),
-         (16.1, 17.5, 20.4, 14.0),
-         (19.3, 17.5, 20.4, 16.6)]
-STROKE = 1.6          # the hero's weight, not the app's 2.4
+# The mark (2026-12-23): four strokes that fan open a little as they rise.
+# The same numbers as index.html and the three apps' icon generators.
+VB = (1.0, 3.5, 28.9, 12.5)
+LINES = [(2, 15, 5, 12), (6.096, 15, 12.134, 9.5),
+         (10.408, 15, 20.055, 7), (14.968, 15, 28.902, 4.5)]
+# past the tip of each short stroke, the trail that carries it to full height
+TRAILS = [(5, 12, 12.5, 4.5), (12.134, 9.5, 17.624, 4.5), (20.055, 7, 23.914, 4.5)]
+STROKE = 2.0
+# colour and strength along a stroke, as the hero's ws and wt gradients
+STREAK = [(0.00, (0xae, 0xb4, 0xbf), 0.0), (0.35, (0xb7, 0xbc, 0xc6), .45),
+          (1.00, (0xff, 0xff, 0xff), 1.0)]
+TRAIL = [(0.00, (0xb7, 0xbc, 0xc6), .45), (1.00, (0xb7, 0xbc, 0xc6), 0.0)]
 
 
 def grad_rgb(t):
@@ -55,14 +60,13 @@ def ramp(w, h):
     return img
 
 
-def diag_ramp(w, h):
-    """Bottom-left steel to top-right silver, as the wing's wgrad."""
-    img = Image.new("RGB", (w, h))
-    px = img.load()
-    for y in range(h):
-        for x in range(w):
-            px[x, y] = grad_rgb((x / w + (1.0 - y / h)) / 2.0)
-    return img
+def fade_rgba(t, stops):
+    t = max(0.0, min(1.0, t))
+    for (t0, c0, a0), (t1, c1, a1) in zip(stops, stops[1:]):
+        if t <= t1:
+            f = (t - t0) / (t1 - t0)
+            return tuple(int(p + (q - p) * f) for p, q in zip(c0, c1)) + (int(255 * (a0 + (a1 - a0) * f)),)
+    return stops[-1][1] + (int(255 * stops[-1][2]),)
 
 
 def starfield(img):
@@ -93,25 +97,32 @@ def center_glow(img):
     return img
 
 
-def wing(size):
-    m = Image.new("L", (size, size), 0)
-    d = ImageDraw.Draw(m)
+def mark(width):
+    """The hero's mark, `width` wide: strokes that fade in from nothing, and
+    the trails past the short ones."""
     vx, vy, vw, vh = VB
-    k = size / max(vw, vh)
-    ox = (size - vw * k) / 2.0
-    oy = (size - vh * k) / 2.0
-
-    def P(a, b):
-        return (ox + (a - vx) * k, oy + (b - vy) * k)
-
-    w = STROKE * k
-    for (x1, y1, x2, y2) in LINES:
-        a, b = P(x1, y1), P(x2, y2)
-        d.line([a, b], fill=255, width=max(1, int(round(w))))
-        for (cx, cy) in (a, b):
-            d.ellipse([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=255)
-    layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    layer.paste(diag_ramp(size, size), (0, 0), m)
+    k = width / vw
+    size = (width, int(round(vh * k)))
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    r = STROKE * k / 2.0
+    for lines, stops in ((TRAILS, TRAIL), (LINES, STREAK)):
+        for (x1, y1, x2, y2) in lines:
+            ax, ay, bx, by = (x1 - vx) * k, (y1 - vy) * k, (x2 - vx) * k, (y2 - vy) * k
+            n = math.hypot(bx - ax, by - ay)
+            dx, dy = (bx - ax) / n, (by - ay) / n
+            m = Image.new("L", size, 0)
+            d = ImageDraw.Draw(m)
+            d.polygon([(ax - dy * r, ay + dx * r), (bx - dy * r, by + dx * r),
+                       (bx + dy * r, by - dx * r), (ax + dy * r, ay - dx * r)], fill=255)
+            for (cx, cy) in ((ax, ay), (bx, by)):
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+            g = Image.new("RGBA", size)
+            px = g.load()
+            for y in range(size[1]):
+                for x in range(size[0]):
+                    px[x, y] = fade_rgba(((x + .5 - ax) * dx + (y + .5 - ay) * dy) / n, stops)
+            g.putalpha(ImageChops.multiply(g.getchannel("A"), m))
+            layer = Image.alpha_composite(layer, g)
     return layer
 
 
@@ -169,9 +180,9 @@ def main():
     center_glow(img)
     starfield(img)
 
-    # wing
-    ws = int(150 * X)
-    img.paste(wing(ws), (int((W - ws) / 2), int(96 * X)), wing(ws))
+    # the mark
+    w = mark(int(250 * X))
+    img.paste(w, (int((W - w.width) / 2), int(118 * X)), w)
 
     # wordmark, under the silver ramp
     f_mark = ImageFont.truetype(FONT, int(76 * X))
