@@ -28,14 +28,14 @@ X = 8                      # supersample factor
 
 BG = (16, 16, 19)          # --bg #101013
 
-# along each stroke, foot to tip
-STOPS_TRUE = [(0.00, (0x55, 0x5a, 0x65)),
-              (0.50, (0xa4, 0xaa, 0xb5)),
+# one light across all the strokes, back to front
+STOPS_TRUE = [(0.00, (0x7f, 0x86, 0x93)),
+              (0.45, (0xb9, 0xbe, 0xc8)),
               (1.00, (0xff, 0xff, 0xff))]
 # Lifted ramp for small frames: the true ramp's dark end is invisible on a
 # tile this size.
-STOPS_LIFT = [(0.00, (0x8e, 0x94, 0xa0)),
-              (0.50, (0xd6, 0xd9, 0xe0)),
+STOPS_LIFT = [(0.00, (0x9a, 0xa0, 0xad)),
+              (0.45, (0xcc, 0xd0, 0xd8)),
               (1.00, (0xff, 0xff, 0xff))]
 
 # The mark (2026-12-23): four strokes that fan open a little as they rise.
@@ -71,7 +71,7 @@ def grad_rgb(t, stops):
 
 
 def draw_mark(tile, target):
-    """The strokes, each with the ramp running along it, onto `tile`."""
+    """The strokes under one light, onto `tile`."""
     stroke, pad, stops = PLAN[target]
     size = tile.size[0]
     if target == 16:
@@ -81,22 +81,26 @@ def draw_mark(tile, target):
         k = size * (1 - 2 * pad) / vw
         lines, ox, oy = LINES, size * pad - vx * k, (size - vh * k) / 2.0 - vy * k
     r = stroke * k / 2.0
+    m = Image.new("L", tile.size, 0)
+    d = ImageDraw.Draw(m)
     for (x1, y1, x2, y2) in lines:
         ax, ay, bx, by = ox + x1 * k, oy + y1 * k, ox + x2 * k, oy + y2 * k
         n = math.hypot(bx - ax, by - ay)
         dx, dy = (bx - ax) / n, (by - ay) / n
-        m = Image.new("L", tile.size, 0)
-        d = ImageDraw.Draw(m)
         d.polygon([(ax - dy * r, ay + dx * r), (bx - dy * r, by + dx * r),
                    (bx + dy * r, by - dx * r), (ax + dy * r, ay - dx * r)], fill=255)
         for (cx, cy) in ((ax, ay), (bx, by)):
             d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
-        g = Image.new("RGB", (128, 128))
-        px, q = g.load(), size / 128.0
-        for y in range(128):
-            for x in range(128):
-                px[x, y] = grad_rgb((((x + .5) * q - ax) * dx + ((y + .5) * q - ay) * dy) / n, stops)
-        tile.paste(g.resize(tile.size, Image.BICUBIC), (0, 0), m)
+    # the light runs corner to corner of the strokes' own box
+    x0, y1, x1, y0 = m.getbbox()
+    gx, gy = min(x1, size) - x0, y1 - y0
+    g = Image.new("RGB", (128, 128))
+    px, q = g.load(), size / 128.0
+    for y in range(128):
+        for x in range(128):
+            u, v = (x + .5) * q - x0, (y + .5) * q - y0
+            px[x, y] = grad_rgb((u * gx + v * gy) / (gx * gx + gy * gy), stops)
+    tile.paste(g.resize(tile.size, Image.BICUBIC), (0, 0), m)
 
 
 def tile_mask(size):
