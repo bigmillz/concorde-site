@@ -2,6 +2,24 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "902b94e",
+   "version": "0.6.10093",
+   "date": "2026-12-24",
+   "summary": "Fixes to signing in and out on a shared computer"
+  },
+  {
+   "commit": "c378163",
+   "version": "0.6.10084",
+   "date": "2026-12-24",
+   "summary": "The logo is one solid shape leaning forward, with one light across it, on the opening screen, the app icons and every page"
+  },
+  {
+   "commit": "572d3ca",
+   "version": "0.6.10041",
+   "date": "2026-12-23",
+   "summary": "A new logo: four strokes that fan open as they rise, on the opening screen, the app icons and every page"
+  },
+  {
    "commit": "92040de",
    "version": "0.6.9969",
    "date": "2026-12-23",
