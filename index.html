@@ -182,14 +182,7 @@ html.hdrmarks .card-head .mark-txt{
 html.hdrmarks .mark-hdr{display:block}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
 .hero-wing{width:clamp(180px,20vw,282px);margin-bottom:clamp(24px,3.5vw,38px)}
-.hero-wing line:nth-child(1){stroke:url(#ws1)}
-.hero-wing line:nth-child(2){stroke:url(#ws2)}
-.hero-wing line:nth-child(3){stroke:url(#ws3)}
-.hero-wing line:nth-child(4){stroke:url(#ws4)}
-.trails path{fill:none;stroke-width:2;stroke-linecap:round}
-.trails path:nth-child(1){stroke:url(#wt1)}
-.trails path:nth-child(2){stroke:url(#wt2)}
-.trails path:nth-child(3){stroke:url(#wt3)}
+.hero-wing line:nth-child(n){stroke:url(#wh)}
 
 .hero-mark{
   font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:1;
@@ -241,9 +234,6 @@ html.hdrmarks .mark-hdr{display:block}
 .hero-wing line:nth-child(2){stroke-dasharray:8.2 30;stroke-dashoffset:8.2;animation-delay:.17s}
 .hero-wing line:nth-child(3){stroke-dasharray:12.6 30;stroke-dashoffset:12.6;animation-delay:.29s}
 .hero-wing line:nth-child(4){stroke-dasharray:17.5 30;stroke-dashoffset:17.5;animation-delay:.41s}
-/* the trails follow once the strokes have landed */
-.trails{animation:trails .9s ease-out 1.25s both}
-@keyframes trails{from{opacity:0}}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 /* ---------- section furniture (from A) ---------- */
@@ -832,20 +822,15 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <!-- The mark: four strokes that fan open as they rise. Small, each is
-       dark at its foot and white at its tip (wl); the hero's fade in from
-       nothing (ws) with a trail past each short one (wt). Same shape as
+       dark at its foot and white at its tip (wl); the hero's are solid, with
+       one light running across all four (wh), dark at the back and white
+       at the front, so it leans forward as one shape. Same shape as
        tools-make-favicon.py and tools-make-og.py. -->
   <linearGradient id="wl1" gradientUnits="userSpaceOnUse" x1="2" y1="15" x2="5" y2="12"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <linearGradient id="wl2" gradientUnits="userSpaceOnUse" x1="6.096" y1="15" x2="12.134" y2="9.5"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <linearGradient id="wl3" gradientUnits="userSpaceOnUse" x1="10.408" y1="15" x2="20.055" y2="7"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <linearGradient id="wl4" gradientUnits="userSpaceOnUse" x1="14.968" y1="15" x2="28.902" y2="4.5"><stop offset="0" stop-color="#555a65"/><stop offset=".5" stop-color="#a4aab5"/><stop offset="1" stop-color="#fff"/></linearGradient>
-  <linearGradient id="ws1" gradientUnits="userSpaceOnUse" x1="2" y1="15" x2="5" y2="12"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
-  <linearGradient id="ws2" gradientUnits="userSpaceOnUse" x1="6.096" y1="15" x2="12.134" y2="9.5"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
-  <linearGradient id="ws3" gradientUnits="userSpaceOnUse" x1="10.408" y1="15" x2="20.055" y2="7"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
-  <linearGradient id="ws4" gradientUnits="userSpaceOnUse" x1="14.968" y1="15" x2="28.902" y2="4.5"><stop offset="0" stop-color="#aeb4bf" stop-opacity="0"/><stop offset=".35" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#fff"/></linearGradient>
-  <linearGradient id="wt1" gradientUnits="userSpaceOnUse" x1="5" y1="12" x2="12.5" y2="4.5"><stop offset="0" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#b7bcc6" stop-opacity="0"/></linearGradient>
-  <linearGradient id="wt2" gradientUnits="userSpaceOnUse" x1="12.134" y1="9.5" x2="17.624" y2="4.5"><stop offset="0" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#b7bcc6" stop-opacity="0"/></linearGradient>
-  <linearGradient id="wt3" gradientUnits="userSpaceOnUse" x1="20.055" y1="7" x2="23.914" y2="4.5"><stop offset="0" stop-color="#b7bcc6" stop-opacity=".45"/><stop offset="1" stop-color="#b7bcc6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="wh" gradientUnits="userSpaceOnUse" x1="1" y1="16" x2="28.9" y2="4"><stop offset="0" stop-color="#7f8693"/><stop offset=".45" stop-color="#b9bec8"/><stop offset="1" stop-color="#fff"/></linearGradient>
 </defs></svg>
 
 <canvas class="stars" id="starfield" aria-hidden="true"></canvas>
@@ -874,7 +859,6 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
     <video class="hdr-boost" id="hdrboost" muted playsinline loop preload="none" aria-hidden="true"></video>
     <div class="wrap">
       <svg class="wing hero-wing" viewBox="1 3.5 28.9 12.5" role="img" aria-label="Concorde mark: four rising strokes" focusable="false">
-        <g class="trails"><path d="M5 12L12.5 4.5"/><path d="M12.134 9.5L17.624 4.5"/><path d="M20.055 7L23.914 4.5"/></g>
         <g>
           <line x1="2" y1="15" x2="5" y2="12"/>
           <line x1="6.096" y1="15" x2="12.134" y2="9.5"/>

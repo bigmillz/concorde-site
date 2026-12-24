@@ -13,7 +13,7 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "og.png"
 FONT = "/Users/patrickmiller/Code/concorde-vpn/fonts/Michroma-Regular.ttf"
@@ -31,13 +31,12 @@ STOPS = [(0.00, (0x78, 0x7e, 0x89)),
 VB = (1.0, 3.5, 28.9, 12.5)
 LINES = [(2, 15, 5, 12), (6.096, 15, 12.134, 9.5),
          (10.408, 15, 20.055, 7), (14.968, 15, 28.902, 4.5)]
-# past the tip of each short stroke, the trail that carries it to full height
-TRAILS = [(5, 12, 12.5, 4.5), (12.134, 9.5, 17.624, 4.5), (20.055, 7, 23.914, 4.5)]
 STROKE = 2.0
-# colour and strength along a stroke, as the hero's ws and wt gradients
-STREAK = [(0.00, (0xae, 0xb4, 0xbf), 0.0), (0.35, (0xb7, 0xbc, 0xc6), .45),
-          (1.00, (0xff, 0xff, 0xff), 1.0)]
-TRAIL = [(0.00, (0xb7, 0xbc, 0xc6), .45), (1.00, (0xb7, 0xbc, 0xc6), 0.0)]
+# the hero's light (its wh gradient): one run across the whole mark, dark at
+# the back and white at the front
+LIGHT_FROM, LIGHT_TO = (1, 16), (28.9, 4)
+LIGHT = [(0.00, (0x7f, 0x86, 0x93)), (0.45, (0xb9, 0xbe, 0xc8)),
+         (1.00, (0xff, 0xff, 0xff))]
 
 
 def grad_rgb(t):
@@ -60,13 +59,13 @@ def ramp(w, h):
     return img
 
 
-def fade_rgba(t, stops):
+def light_rgb(t):
     t = max(0.0, min(1.0, t))
-    for (t0, c0, a0), (t1, c1, a1) in zip(stops, stops[1:]):
+    for (t0, c0), (t1, c1) in zip(LIGHT, LIGHT[1:]):
         if t <= t1:
             f = (t - t0) / (t1 - t0)
-            return tuple(int(p + (q - p) * f) for p, q in zip(c0, c1)) + (int(255 * (a0 + (a1 - a0) * f)),)
-    return stops[-1][1] + (int(255 * stops[-1][2]),)
+            return tuple(int(p + (q - p) * f) for p, q in zip(c0, c1))
+    return LIGHT[-1][1]
 
 
 def starfield(img):
@@ -98,31 +97,30 @@ def center_glow(img):
 
 
 def mark(width):
-    """The hero's mark, `width` wide: strokes that fade in from nothing, and
-    the trails past the short ones."""
+    """The hero's mark, `width` wide: solid strokes under one light."""
     vx, vy, vw, vh = VB
     k = width / vw
     size = (width, int(round(vh * k)))
-    layer = Image.new("RGBA", size, (0, 0, 0, 0))
     r = STROKE * k / 2.0
-    for lines, stops in ((TRAILS, TRAIL), (LINES, STREAK)):
-        for (x1, y1, x2, y2) in lines:
-            ax, ay, bx, by = (x1 - vx) * k, (y1 - vy) * k, (x2 - vx) * k, (y2 - vy) * k
-            n = math.hypot(bx - ax, by - ay)
-            dx, dy = (bx - ax) / n, (by - ay) / n
-            m = Image.new("L", size, 0)
-            d = ImageDraw.Draw(m)
-            d.polygon([(ax - dy * r, ay + dx * r), (bx - dy * r, by + dx * r),
-                       (bx + dy * r, by - dx * r), (ax + dy * r, ay - dx * r)], fill=255)
-            for (cx, cy) in ((ax, ay), (bx, by)):
-                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
-            g = Image.new("RGBA", size)
-            px = g.load()
-            for y in range(size[1]):
-                for x in range(size[0]):
-                    px[x, y] = fade_rgba(((x + .5 - ax) * dx + (y + .5 - ay) * dy) / n, stops)
-            g.putalpha(ImageChops.multiply(g.getchannel("A"), m))
-            layer = Image.alpha_composite(layer, g)
+    m = Image.new("L", size, 0)
+    d = ImageDraw.Draw(m)
+    for (x1, y1, x2, y2) in LINES:
+        ax, ay, bx, by = (x1 - vx) * k, (y1 - vy) * k, (x2 - vx) * k, (y2 - vy) * k
+        n = math.hypot(bx - ax, by - ay)
+        dx, dy = (bx - ax) / n, (by - ay) / n
+        d.polygon([(ax - dy * r, ay + dx * r), (bx - dy * r, by + dx * r),
+                   (bx + dy * r, by - dx * r), (ax + dy * r, ay - dx * r)], fill=255)
+        for (cx, cy) in ((ax, ay), (bx, by)):
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+    (fx, fy), (tx, ty) = LIGHT_FROM, LIGHT_TO
+    gx, gy = tx - fx, ty - fy
+    layer = Image.new("RGB", size)
+    px = layer.load()
+    for y in range(size[1]):
+        for x in range(size[0]):
+            u, v = (x + .5) / k + vx - fx, (y + .5) / k + vy - fy
+            px[x, y] = light_rgb((u * gx + v * gy) / (gx * gx + gy * gy))
+    layer.putalpha(m)
     return layer
 
 
