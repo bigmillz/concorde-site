@@ -354,7 +354,7 @@ page as a faint line). The script refuses a capture whose shadow runs off
 the edge, so if it complains, enlarge that entry's size in `SOURCES`. Both
 `.png` and `.webp` are written to `assets/`; set the `width`/`height`
 attributes in `index.html` to the printed dimensions if they change (today
-1458x1532 for AI, Go and Lite, 1246x1532 for VPN) — they are what reserves each
+1458x1532 for AI, Go and Lite, 1248x1532 for VPN) — they are what reserves each
 image's box before it loads.
 
 **`--virtual-time-budget` is not optional** (the script passes it). Without
@@ -378,6 +378,8 @@ use only frames where nobody can be recognised.
 
 ConcordeAI's window (back on 2026-11-30) is a 2x capture of the app's real
 Horizon home from its own dev copy, Max mode at Ultra effort, at 1180x780.
+(On 2026-12-24 only its small logo was redrawn, to the new mark at the app's
+own size; the rest is the 2026-11-30 capture.)
 Start the dev copy as before (MILLENAI_DEV=1, an empty MILLENAI_HOME,
 MILLENAI_NOWINDOW=1, MILLENAI_PORT=9931; its key in run/instance.json). The
 water is NOT Apple's aerial footage, which never goes on the site: it is the
@@ -393,48 +395,23 @@ shows under it. The violet aurora in the real app did not draw headless.
 
 ### Retaking `windows/vpn-capture.png`
 
-The VPN window is a 2x capture (920x1180 px) of the app's own page, so it
-changes whenever the app's main window does: retake it after a release that
-touches the main window. Nothing here uses the real app, a real server or a
-real address. Run the app's own code (its HTTP server and page) from the
-ConcordeVPN repo with a throwaway HOME, the way its `tests/` do (`import
-_env` first), and replace `state_payload` with a fake healthy state:
+The VPN window is the 2.0 app's own drawing of itself, off screen at 2x
+(864x1106 px, 432x553 points): retake it after a release that changes the
+main window. No real server or address is used. In a **throwaway copy** of
+the ConcordeVPN repo, edit `cpp/mac/ui/stills.mm`: `kExitIp` and `kIsp` to
+`""` (no address on the page, ever), `kCity` to `New York`, the measurement in
+`still()` to 412.0 / 38.5 taken 600 s ago, and give the samples in `stage()` a
+quiet line with three bursts. Then `make -C cpp app`, and:
 
-    import sys; sys.path.insert(0, "<concorde-vpn>/tests")
-    import _env, time, concordevpn as c
-    real = c.state_payload
-    def fake():
-        s = real(); now = time.time()
-        s.update({"phase": "ready", "tun": True, "route": "NYC", "active": "nyc-vless",
-          "location": "auto", "optimize": "balanced", "exit_city": "New York",
-          "latency": {"nyc-vless": 14}, "connections": 12,
-          "egress": {"ip": "", "city": "New York", "country": "US", "ok": True,
-                     "verified": True, "ts": now, "retries": 0, "checking": False},
-          "protocol": {"labels": ["Reality"]}, "active_label": "New York · Reality",
-          "exit_auto": {"sid": "nyc", "why": "the fastest measured server"},
-          "speeds": [412.0, 38.5], "speeds_ts": now - 600,
-          "traffic": TRAFFIC})        # 90 [t, up, down] samples; the old
-        return s                      # window's, scaled 30x, are in git history
-    c.state_payload = fake; c.start_backend(); print(c.PORT, c.ACCESS_KEY)
+    cpp/tools/dev-engine.sh <tmp>/dev
+    # V23_CITY=New York in <tmp>/dev/home/.concordevpn/env
+    CONCORDE_DEV_ROOT=<tmp>/dev "cpp/build/ConcordeVPN 2.app/Contents/MacOS/ConcordeVPN" \
+      --selftest stills <out> <out>/texts
+    cpp/tools/dev-engine.sh <tmp>/dev stop
 
-`egress.ip` stays empty so the exit IP never reaches the page. Then, with
-`measure.mjs` set to a **desktop** viewport (its `mobile: width < 768` makes
-a 460px window a 980px phone layout; change it to `mobile: false` for this):
-
-    MEASURE_DPR=2 node measure.mjs "http://127.0.0.1:<port>/?key=<key>" 460x590 \
-      '(async () => { await new Promise((r) => setTimeout(r, 6000));
-         return { sub: document.querySelector("#stsub").innerText,
-                  mode: document.querySelector("#modeval").innerText,
-                  bottom: document.querySelector("#route").getBoundingClientRect().bottom };
-       })()' /tmp/vpn.png
-
-`bottom` plus 16 + 2 is the height the app's own `/api/fit` gives the
-window (571 -> 590); if it changes, change the 590 in `vpn-window.html`
-and in `SOURCES` (the capture window, 960). Then crop the screenshot to
-920 x (2 x that height) into `tools/windows/vpn-capture.png`, look at it
-(Mode and Exit filled in, no address anywhere), and run `make-shots.py`.
-The page's top 32px is the app's own empty titlebar strip; the window file
-draws the real chrome over it.
+`<out>/cpp-speed.png` is the capture. Look at it (New York, no address
+anywhere), copy it over `vpn-capture.png`, and run `make-shots.py`. If its size
+changes, change the 432 and 553 in `vpn-window.html`.
 
 ### Retaking `windows/go-capture.png`
 
