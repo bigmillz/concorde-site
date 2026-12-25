@@ -1286,9 +1286,19 @@ install_reality() {
   # json.load, which does NOT — writing the rationale into the file made key
   # recovery throw, which silently rotated the keypair and cut off every
   # client. Keep /usr/local/etc/xray/config.json strict JSON.
+  #
+  # policy uplinkOnly 0: when the far end closes, Xray by default keeps the
+  # client's connection open one more second. A reply that ENDS by closing
+  # (no Content-Length: Pat's IPTV server, every channel) therefore finished
+  # a second late in Stealth - 1.63 s against Balanced's 0.53 (2026-11-17).
+  # At 0 the reply ends when it ends. Proved whole first: tools/uplink-lab.py,
+  # this Xray version, 5,000 close-ended transfers of 1 byte to 3 MB, none
+  # short or wrong, 1.002 s down to 0.016 (2026-12-25). downlinkOnly is left
+  # alone.
   cat > /usr/local/etc/xray/config.json <<XRCFG
 {
   "log": { "access": "none", "loglevel": "warning", "dnsLog": false },
+  "policy": { "levels": { "0": { "uplinkOnly": 0 } } },
   "inbounds": [
     {
       "tag": "vless-reality",
