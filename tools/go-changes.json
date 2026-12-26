@@ -2,6 +2,240 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "3432d44",
+   "version": "0.6.11584",
+   "date": "2026-12-25",
+   "summary": "A notice about your own tap shows at once, never behind news that is waiting its turn"
+  },
+  {
+   "commit": "54cb555",
+   "version": "0.6.11580",
+   "date": "2026-12-25",
+   "summary": "A notice closed with a double click no longer hides the next one, and a meet-up with < or > in its name is never planned twice"
+  },
+  {
+   "commit": "4145782",
+   "version": "0.6.11568",
+   "date": "2026-12-25",
+   "summary": "Plan it comes back when the connection hangs, a notice closed at once stays closed, and Home says \"find friends\" once"
+  },
+  {
+   "commit": "a39ec5e",
+   "version": "0.6.11546",
+   "date": "2026-12-25",
+   "summary": "People you met: nobody is listed twice, a friend you removed is not offered again, and a list that did not load says so"
+  },
+  {
+   "commit": "d6d36e3",
+   "version": "0.6.11529",
+   "date": "2026-12-25",
+   "summary": "People you may know now lists friends of your friends, and the people you met at an airport or a meet-up"
+  },
+  {
+   "commit": "d4056f5",
+   "version": "0.6.11483",
+   "date": "2026-12-25",
+   "summary": "Flight status on the day you fly is asked once each time the page opens, so the day's checks last longer"
+  },
+  {
+   "commit": "ec10815",
+   "version": "0.6.11468",
+   "date": "2026-12-25",
+   "summary": "On the day you fly, flight status keeps updating: its checks have their own 12 a day, apart from your 6 flight look-ups"
+  },
+  {
+   "commit": "177209a",
+   "version": "0.6.11459",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: three checks follow Home's new Find friends card and the pictures kept on the device"
+  },
+  {
+   "commit": "78d470a",
+   "version": "0.6.11455",
+   "date": "2026-12-25",
+   "summary": "With no invitations left, Invite on the Find friends screen shows the ways to share your link"
+  },
+  {
+   "commit": "b9cc479",
+   "version": "0.6.11450",
+   "date": "2026-12-25",
+   "summary": "Find friends after sign-up and on Home, share your link from the phone's share sheet, and a friend who joins from your link is your friend at once"
+  },
+  {
+   "commit": "f966d65",
+   "version": "0.6.11396",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: private totals of visits and sign-ups, and the privacy page says so"
+  },
+  {
+   "commit": "0b3557a",
+   "version": "0.6.11369",
+   "date": "2026-12-25",
+   "summary": "Two reminders due at the same time are both shown, one after the other"
+  },
+  {
+   "commit": "4ef2046",
+   "version": "0.6.11360",
+   "date": "2026-12-25",
+   "summary": "Notices wait their turn, a delayed flight shows both times on a phone, and a group's notice opens the group"
+  },
+  {
+   "commit": "5cb6f6b",
+   "version": "0.6.11330",
+   "date": "2026-12-25",
+   "summary": "An open meet-up's chat starts when you join, a paused account sees no travelers, and hosts hear when someone comes back"
+  },
+  {
+   "commit": "ed49418",
+   "version": "0.6.11293",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: members can still sign in while the invitation switch is unreadable, and chat lists nobody is asking for are let go"
+  },
+  {
+   "commit": "e0970cb",
+   "version": "0.6.11280",
+   "date": "2026-12-25",
+   "summary": "The page is a little lighter to load"
+  },
+  {
+   "commit": "e8e20a2",
+   "version": "0.6.11274",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: the app's five-second checks for new messages cost the server far less"
+  },
+  {
+   "commit": "6073b39",
+   "version": "0.6.11263",
+   "date": "2026-12-25",
+   "summary": "Friends' pictures load once and are kept on the device, so the app opens with far less to download"
+  },
+  {
+   "commit": "25c9533",
+   "version": "0.6.11239",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: sending a message saves the accounts file once, not twice"
+  },
+  {
+   "commit": "e1588b6",
+   "version": "0.6.11231",
+   "date": "2026-12-25",
+   "summary": "Many people opening the app at the same instant are no longer turned away"
+  },
+  {
+   "commit": "32db77f",
+   "version": "0.6.11229",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: a file the server cannot read for a moment no longer stops chats, opens the door or loses sign-in codes"
+  },
+  {
+   "commit": "5abe80c",
+   "version": "0.6.11193",
+   "date": "2026-12-25",
+   "summary": "The same message sent twice with the first never leaving: the first still says Not sent"
+  },
+  {
+   "commit": "7582632",
+   "version": "0.6.11184",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: three checks no longer depend on a fast computer"
+  },
+  {
+   "commit": "aeeac8c",
+   "version": "0.6.11179",
+   "date": "2026-12-25",
+   "summary": "A message whose answer was lost is no longer sent twice, and Back works after a chat ends under its Block dialog"
+  },
+  {
+   "commit": "6594b92",
+   "version": "0.6.11170",
+   "date": "2026-12-25",
+   "summary": "Behind the scenes: the boarding pass check keeps pace with the sheet's new easing"
+  },
+  {
+   "commit": "e1e2904",
+   "version": "0.6.11169",
+   "date": "2026-12-25",
+   "summary": "Privacy names the airport pass's button by its new words, and the demo says strangers show a first name and initial"
+  },
+  {
+   "commit": "56e5b35",
+   "version": "0.6.11166",
+   "date": "2026-12-25",
+   "summary": "On a phone Back goes Home, then leaves; on a laptop Home's cards fit under a shorter pass; a friend's page no longer covers the list or the footer"
+  },
+  {
+   "commit": "0c6c2fa",
+   "version": "0.6.11123",
+   "date": "2026-12-25",
+   "summary": "Emails read as plain statements, the word beta is gone from them and from the link preview, and Support names the Android app"
+  },
+  {
+   "commit": "a728428",
+   "version": "0.6.11102",
+   "date": "2026-12-25",
+   "summary": "On a phone: tabs no longer scroll into empty space, the sheet eases between screens, the name keeps one size and place, and the menu has line icons"
+  },
+  {
+   "commit": "060a9c3",
+   "version": "0.6.11090",
+   "date": "2026-12-24",
+   "summary": "Trips: each place is asked once, a flight in the air says so, small links are easier to tap, and signed-out trips keep a way back"
+  },
+  {
+   "commit": "38564dd",
+   "version": "0.6.11062",
+   "date": "2026-12-24",
+   "summary": "Flight look-ups are counted per person, six a day, so people on one Wi-Fi no longer share an allowance"
+  },
+  {
+   "commit": "8bea7ce",
+   "version": "0.6.11057",
+   "date": "2026-12-24",
+   "summary": "The Share sheet fits a tablet and a wide phone too"
+  },
+  {
+   "commit": "caa49bf",
+   "version": "0.6.11053",
+   "date": "2026-12-24",
+   "summary": "Add a trip leads with the flight number on phones and keeps unsaved flights, and Back closes the calendar, Share and boarding pass"
+  },
+  {
+   "commit": "4e796f8",
+   "version": "0.6.11007",
+   "date": "2026-12-24",
+   "summary": "Meet-ups: a cancelled one leaves an airport's page too, and the list stays clear of an open chat"
+  },
+  {
+   "commit": "75ef71e",
+   "version": "0.6.11001",
+   "date": "2026-12-24",
+   "summary": "Meet opens on your meet-ups, and each one says when its reminder comes"
+  },
+  {
+   "commit": "e62ad56",
+   "version": "0.6.10972",
+   "date": "2026-12-24",
+   "summary": "Meet-ups and group trips: a cancelled meet-up is no longer announced, and trip dates read 1 to 5 Jan"
+  },
+  {
+   "commit": "e57925e",
+   "version": "0.6.10949",
+   "date": "2026-12-24",
+   "summary": "Meet-ups: a trip's row says Going once you join, and the form keeps its length and seats"
+  },
+  {
+   "commit": "88cab27",
+   "version": "0.6.10935",
+   "date": "2026-12-24",
+   "summary": "Meet-ups and groups: errors at the field, drafts are kept, and Join opens the meet-up"
+  },
+  {
+   "commit": "ee8a092",
+   "version": "0.6.10891",
+   "date": "2026-12-24",
+   "summary": "Hosts hear when someone can't make it, and new hosts and co-hosts are told"
+  },
+  {
    "commit": "902b94e",
    "version": "0.6.10093",
    "date": "2026-12-24",
