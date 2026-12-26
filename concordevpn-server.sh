@@ -208,6 +208,7 @@ else; 'off' takes it away again):
 Let an existing server's Trojan carry many connections in one (touches
 nothing else; plain clients keep working; 'off' takes it away again):
   ./concordevpn-server.sh trojan-mux         (or: trojan-mux off)
+  ./concordevpn-server.sh anytls             (or: anytls off)
 
 Bring an existing server's UDP buffer settings up to this version's (the
 kernel file 99-v23-quic.conf only; nothing restarts, no key changes):
@@ -243,6 +244,8 @@ case "$ACTION" in
   install|uninstall|reality|upgrade) shift || true ;;
   trojan-mux) shift || true
               TROJAN_MUX_ON=1; if [[ "${1:-}" == off ]]; then TROJAN_MUX_ON=0; shift; fi ;;
+  anytls)     shift || true
+              ANYTLS_ON=1; if [[ "${1:-}" == off ]]; then ANYTLS_ON=0; shift; fi ;;
   zoom-port)  shift || true
               if [[ "${1:-}" == off ]]; then ALT_ENABLED=0; shift; fi ;;
   tune-net)   shift || true ;;
@@ -597,25 +600,15 @@ do_zoom_port() {
 # QUIC runs in userspace, so throughput is gated by UDP socket buffers and how
 # fast the kernel can hand packets up. Stock buffers (~208 KB) are a hard wall.
 #
-# What the senders ask for (2026-10-24): quic-go - Hysteria's QUIC - sets 7 MB
-# on its socket in each direction (protocol.DesiredReceiveBufferSize and
-# DesiredSendBufferSize; Salamander's wrapper passes the calls through to the
-# UDP socket, extras/obfs/conn.go) and its wiki asks for rmem_max/wmem_max of
-# at least 7500000; Hysteria's own Performance page says 16 MB. Without
-# CAP_NET_ADMIN (the units grant only CAP_NET_BIND_SERVICE) it gets no more
-# than the max allows, so 32 MB already leaves room over both. Every hop port
-# and 3478 are redirected to the ONE listening socket, so that one buffer
-# takes all clients: 7 MB is about 55 ms of a 1 Gbps line. rmem_default and
-# wmem_default are for sockets that ask for nothing - the relays carrying
-# clients' own UDP (calls, QUIC to sites) - where 208 KB is 3 ms at 500 Mbps.
+# quic-go (Hysteria) asks for 7 MB each way and Hysteria's own page says
+# 16 MB; without CAP_NET_ADMIN it gets no more than the max, so 32 MB leaves
+# room (2026-10-24). All hop ports and 3478 share ONE listening socket. The
+# defaults are for the relays carrying clients' own UDP.
 #
 # udp_mem is the ceiling on ALL UDP queues together, in PAGES (the kernel's
-# ip-sysctl.rst). It read "786432 1048576 26777216" until 2026-10-24 - numbers
-# far too big for a pages field: pressure at 4 GB and the limit at ~102 GB, on
-# a 1 GB droplet. A UDP backlog was never trimmed and could grow until the
-# box ran out of memory. Now it is the kernel's own boot-time formula (min
-# 3/32, pressure 1/8, max 3/16 of the memory it can buffer in - net/ipv4/
-# udp.c) taken from this box's RAM and doubled: pressure at a quarter of RAM,
+# ip-sysctl.rst). The figures before 2026-10-24 were ~102 GB on a 1 GB droplet:
+# a UDP backlog could eat all its memory. Now the kernel's own boot-time
+# formula (net/ipv4/udp.c) from this box's RAM, doubled: pressure at a quarter,
 # three-eighths at most. Room for the listening socket's 14 MB (the kernel
 # counts twice the 7 MB) many times over, and never the memory the three
 # servers themselves run in.
@@ -865,14 +858,8 @@ do_nextdns() {
 #
 # PORT: 443/tcp is already Trojan's and a TCP port cannot be shared, so
 # REALITY listens on ${REALITY_PORT}. That is the one thing weaker than a
-# textbook REALITY deployment (real HTTPS lives on 443), and xray says so
-# itself at startup: "REALITY: Listening on non-443 ports may get your IP
-# blocked by the GFW" (seen live on v26.3.27 — it is a warning, config is
-# still OK). That warning is about CHINA specifically; for the US, Japan
-# and Korea it does not apply, which is why 8443 is the right trade here —
-# Trojan is the proven everyday line and moving it would cut off every
-# client already in the field. If you ever need REALITY on 443 (travelling
-# into China), reinstall with:  --port 8443 --reality-port 443
+# textbook REALITY deployment (xray warns so at startup; it matters in
+# China). For REALITY on 443, reinstall with --port 8443 --reality-port 443,
 # which swaps them, and re-copy the client config because Trojan moves.
 # Validate the REALITY port before anything is written. Called from BOTH the
 # preflight and the standalone `reality` path — which exits long before
@@ -1169,27 +1156,49 @@ do_upgrade() {
 # with a 50 ms round trip: 134 ms -> 55 ms a request). Plain Trojan clients
 # keep working; nothing else is touched. The Mac multiplexes only once this
 # server's V23_TROJAN_MUX reads on (concordevpn show).
-do_trojan_mux() {
+#
+# `anytls [off]` (raced 2026-12-26): AnyTLS beside Trojan, same sing-box and
+# certificate, its own TCP port and password (made once, kept over a second
+# run). It reuses its TLS connections: through a busy line a new connection
+# took 41-90 ms where Trojan's took 300-358. The Mac gets the line once the
+# two V23_ANYTLS keys are in its server keys.
+ANYTLS_PORT=8444
+do_sb_edit() {   # $1 trojan-mux | anytls, $2 on | off
   [[ $EUID -eq 0 ]] || die "must run as root (sudo)"
   [[ -r "$META_FILE" ]] || die "no ConcordeVPN server here (${META_FILE} is missing)"
-  local cfg=/etc/sing-box/config.json want tmp
+  local cfg=/etc/sing-box/config.json tmp pw="" keys="V23_TROJAN_MUX=$2" cli=/usr/local/bin/concordevpn
   [[ -f "$cfg" ]] || die "no Trojan on this server (${cfg} is missing)"
-  want=$([[ ${TROJAN_MUX_ON:-1} -eq 1 ]] && echo on || echo off)
+  if [[ $1 == anytls ]]; then
+    keys=""
+    if [[ $2 == on ]]; then
+      pw="$(sed -n 's/^V23_ANYTLS_PW=//p' "$META_FILE")"
+      [[ -n "$pw" ]] || pw="$(head -c 24 /dev/urandom | base64 | tr -d '/+=' | head -c 32)"
+      [[ -z "$(ss -H -lntp "sport = :$ANYTLS_PORT" 2>/dev/null | grep -v sing-box)" ]] \
+        || die "TCP $ANYTLS_PORT is taken by another program; nothing changed"
+      keys="V23_ANYTLS_PW=$pw"$'\n'"V23_ANYTLS_PORT=$ANYTLS_PORT"
+    fi
+  fi
   tmp="$(mktemp)"
-  V23_WANT="$want" python3 - "$cfg" "$tmp" <<'PYMUX' || { rm -f "$tmp"; die "could not edit ${cfg}"; }
+  V23_WANT="$1 $2" V23_APW="$pw" python3 - "$cfg" "$tmp" "$ANYTLS_PORT" <<'PYMUX' || { rm -f "$tmp"; die "could not edit ${cfg}"; }
 import json, os, sys
-src, dst = sys.argv[1], sys.argv[2]
+src, dst, port = sys.argv[1:]
 c = json.load(open(src))
-n = 0
-for ib in c.get("inbounds", []):
-    if ib.get("type") == "trojan":
-        n += 1
-        if os.environ["V23_WANT"] == "on":
+what, want = os.environ["V23_WANT"].split()
+ibs = c.get("inbounds", [])
+trojan = [ib for ib in ibs if ib.get("type") == "trojan"]
+if not trojan:
+    sys.exit("no trojan inbound")
+if what == "anytls":
+    c["inbounds"] = [ib for ib in ibs if ib.get("tag") != "anytls-in"]
+    if want == "on":
+        c["inbounds"].append({"type": "anytls", "tag": "anytls-in", "listen": "::", "listen_port": int(port),
+                              "users": [{"name": "v23", "password": os.environ["V23_APW"]}], "tls": trojan[0]["tls"]})
+else:
+    for ib in trojan:
+        if want == "on":
             ib["multiplex"] = {"enabled": True}
         else:
             ib.pop("multiplex", None)
-if not n:
-    sys.exit("no trojan inbound")
 json.dump(c, open(dst, "w"), indent=2)
 PYMUX
   /usr/local/bin/sing-box check -c "$tmp" || { rm -f "$tmp"; die "sing-box refused the edited config; nothing changed"; }
@@ -1198,20 +1207,40 @@ PYMUX
   # recorded BEFORE the restart: a session riding Trojan ends there, and
   # `show` then said off for a server that multiplexed
   tmp="$(mktemp)"
-  grep -v '^V23_TROJAN_MUX=' "$META_FILE" > "$tmp" 2>/dev/null || true
-  echo "V23_TROJAN_MUX=${want}" >> "$tmp"
+  if [[ $1 == anytls ]]; then
+    grep -v '^V23_ANYTLS_' "$META_FILE" > "$tmp" || true
+    if command -v ufw >/dev/null 2>&1; then
+      if [[ $2 == off ]]; then ufw delete allow "$ANYTLS_PORT/tcp" >/dev/null 2>&1 || true
+      elif ufw status 2>/dev/null | grep -q "^Status: active"; then
+        ufw allow "$ANYTLS_PORT/tcp" >/dev/null 2>&1 || warn "ufw: could not open TCP $ANYTLS_PORT"
+      fi
+    fi
+    # an older `concordevpn show` learns to print the two keys
+    if [[ -f $cli ]] && ! grep -q V23_ANYTLS_PW $cli; then
+      sed -i 's|^V23_TROJAN_MUX=${V23_TROJAN_MUX:-off}$|&\n${V23_ANYTLS_PW:+V23_ANYTLS_PW=${V23_ANYTLS_PW}}\n${V23_ANYTLS_PW:+V23_ANYTLS_PORT=${V23_ANYTLS_PORT:-8444}}|' $cli
+    fi
+  else
+    grep -v '^V23_TROJAN_MUX=' "$META_FILE" > "$tmp" || true
+  fi
+  [[ -z "$keys" ]] || echo "$keys" >> "$tmp"
   install -m 0600 "$tmp" "$META_FILE"
   rm -f "$tmp"
   trap '' HUP PIPE
   systemctl restart sing-box.service >/dev/null 2>&1 || true
   sleep 2
   systemctl is-active --quiet sing-box.service || { journalctl -u sing-box.service -n 20 --no-pager || true; die "sing-box did not come back (log above)"; }
-  ok "Trojan multiplexing ${want}"
-  echo "V23_TROJAN_MUX=${want}"
-  echo "Add that line to the Mac's server keys (suffixed for a second exit), then Reinstall."
+  if [[ $1 == anytls ]]; then
+    ok "AnyTLS $2 (TCP $ANYTLS_PORT; open it in a cloud firewall or router too, if one guards this server)"
+    echo "The Mac's server keys need this server's V23_ANYTLS lines (concordevpn show), then Reinstall."
+  else
+    ok "Trojan multiplexing $2"
+    echo "$keys"
+    echo "Add that line to the Mac's server keys (suffixed for a second exit), then Reinstall."
+  fi
   exit 0
 }
-[[ "$ACTION" == "trojan-mux" ]] && do_trojan_mux
+[[ "$ACTION" == "trojan-mux" ]] && do_sb_edit trojan-mux "$([[ ${TROJAN_MUX_ON:-1} -eq 1 ]] && echo on || echo off)"
+[[ "$ACTION" == "anytls" ]] && do_sb_edit anytls "$([[ ${ANYTLS_ON:-1} -eq 1 ]] && echo on || echo off)"
 
 install_reality() {
   say "Installing Xray-core ${XRAY_VER} (VLESS/REALITY TCP ${REALITY_PORT})"
@@ -1289,12 +1318,9 @@ install_reality() {
   #
   # policy uplinkOnly 0: when the far end closes, Xray by default keeps the
   # client's connection open one more second. A reply that ENDS by closing
-  # (no Content-Length: Pat's IPTV server, every channel) therefore finished
-  # a second late in Stealth - 1.63 s against Balanced's 0.53 (2026-11-17).
-  # At 0 the reply ends when it ends. Proved whole first: tools/uplink-lab.py,
-  # this Xray version, 5,000 close-ended transfers of 1 byte to 3 MB, none
-  # short or wrong, 1.002 s down to 0.016 (2026-12-25). downlinkOnly is left
-  # alone.
+  # (no Content-Length: IPTV) therefore finished a second late (2026-11-17).
+  # At 0 it ends when it ends: tools/uplink-lab.py, 5,000 such transfers,
+  # none short or wrong (2026-12-25). downlinkOnly is left alone.
   cat > /usr/local/etc/xray/config.json <<XRCFG
 {
   "log": { "access": "none", "loglevel": "warning", "dnsLog": false },
@@ -1983,6 +2009,8 @@ V23_REALITY_SNI=${V23_REALITY_SNI}
 V23_REALITY_PORT=${V23_REALITY_PORT}
 V23_HOP_PORTS=$([[ "${V23_HOP:-0}" == "1" ]] && echo "${V23_HOP_START}-${V23_HOP_END}" || echo off)
 V23_TROJAN_MUX=${V23_TROJAN_MUX:-off}
+${V23_ANYTLS_PW:+V23_ANYTLS_PW=${V23_ANYTLS_PW}}
+${V23_ANYTLS_PW:+V23_ANYTLS_PORT=${V23_ANYTLS_PORT:-8444}}
 S
     echo "(V23_NEXTDNS_ID stays empty here: NextDNS is set once in the app, for every" >&2
     echo " server - Settings > Network > NextDNS, or the first-run screen.)" >&2
