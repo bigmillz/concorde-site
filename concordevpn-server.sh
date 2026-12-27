@@ -88,13 +88,9 @@ OBFS_REQUESTED=0
 TROJAN_ENABLED=1      # sing-box Trojan/TLS on tcp/PORT — the client's PRIMARY
 TROJAN_PW=""          # generated at install like the hysteria password
 SB_VER="1.13.16"      # pinned; matches the first droplet
-# VLESS + XTLS-Vision + REALITY (Xray-core), the THIRD transport. Added
-# 2026-08-22 for the Japan/Korea trip. Trojan and REALITY are both TLS on
-# TCP, but they fail differently: Trojan is a real TLS server with a
-# self-signed cert and no website behind it, which an active prober can
-# confirm in one connection; REALITY borrows a genuine third-party
-# certificate and hands unauthenticated probers the real site, so there is
-# nothing to confirm. That is its whole reason to exist here — see
+# VLESS + XTLS-Vision + REALITY (Xray-core), the THIRD transport, added
+# 2026-08-22 for the Japan/Korea trip. What it does that Trojan cannot is
+# said where it is installed ("vless + reality (TCP)" below); see also
 # docs/PLAN.md and the protocol-choice note.
 REALITY_ENABLED=1
 REALITY_PORT=8443    # 443/tcp belongs to Trojan; see the port note below
@@ -110,7 +106,8 @@ REALITY_SNI_ARG=""
 # and addons.mozilla.org both work. The self-test at the end of
 # install_reality is what stops a bad dest reaching a client again.
 REALITY_SNI="dl.google.com"
-XRAY_VER="26.3.27"   # pinned like the others; newest at time of writing
+XRAY_VER="26.3.27"   # pinned like the others; from 26.9.8 it refuses every
+# client without V23_REALITY_MLKEM=on (tests/verify_serverscripts.py, 23)
 VLESS_UUID=""
 REALITY_PRIV=""
 REALITY_PUB=""
@@ -859,8 +856,7 @@ do_nextdns() {
 # PORT: 443/tcp is already Trojan's and a TCP port cannot be shared, so
 # REALITY listens on ${REALITY_PORT}. That is the one thing weaker than a
 # textbook REALITY deployment (xray warns so at startup; it matters in
-# China). For REALITY on 443, reinstall with --port 8443 --reality-port 443,
-# which swaps them, and re-copy the client config because Trojan moves.
+# China). reality-443.sh gives it 443 on a server that is set up.
 # Validate the REALITY port before anything is written. Called from BOTH the
 # preflight and the standalone `reality` path — which exits long before
 # preflight runs, and is the path most likely to be handed 443, since it is
@@ -872,9 +868,7 @@ validate_reality_port() {
     || die "--reality-port must be a port number, got '${REALITY_PORT}'"
   if [[ -n "$busy" ]] && (( REALITY_PORT == busy )); then
     die "--reality-port ${REALITY_PORT} collides with tcp/${busy}, which trojan
-   already holds. To put reality on 443, move the others first:
-     ./concordevpn-server.sh install --port 8443 --reality-port 443
-   (that is a full reinstall — it rotates every password, so re-copy configs)"
+   already holds. To put reality on 443: reality-443.sh, which changes no key"
   fi
 }
 
@@ -1552,6 +1546,7 @@ PYX
   # An explicit --reality-port wins over whatever the old config said; without
   # one, the recovered value stands. Validate whichever we end up with: this
   # path never reaches the preflight checks.
+  ! grep -qE '^V23_REALITY_443=(both|only)' "$META_FILE" || die "REALITY was moved to 443 here. First: reality-443.sh off"
   (( REALITY_PORT_SET == 1 )) && REALITY_PORT="$REALITY_PORT_ARG"
   (( REALITY_SNI_SET == 1 )) && REALITY_SNI="$REALITY_SNI_ARG"
   validate_reality_port "$(sed -n 's/^V23_PORT=//p' "$META_FILE" | head -1)"
@@ -1569,6 +1564,7 @@ Add these to ~/.concordevpn/env on the Mac (suffix per site, e.g. _SGP):
   V23_REALITY_SID=${REALITY_SID}
   V23_REALITY_SNI=${REALITY_SNI}
   V23_REALITY_PORT=${REALITY_PORT}
+  V23_REALITY_MLKEM=on
 
 Then in ConcordeVPN: gear ▸ Reinstall / repair, to regenerate the profile.
 Nothing else on this server was touched — hysteria, trojan and every
@@ -2007,6 +2003,8 @@ V23_REALITY_PBK=${V23_REALITY_PBK}
 V23_REALITY_SID=${V23_REALITY_SID}
 V23_REALITY_SNI=${V23_REALITY_SNI}
 V23_REALITY_PORT=${V23_REALITY_PORT}
+${V23_TROJAN_PORT:+V23_TROJAN_PORT=${V23_TROJAN_PORT}}
+V23_REALITY_MLKEM=on
 V23_HOP_PORTS=$([[ "${V23_HOP:-0}" == "1" ]] && echo "${V23_HOP_START}-${V23_HOP_END}" || echo off)
 V23_TROJAN_MUX=${V23_TROJAN_MUX:-off}
 ${V23_ANYTLS_PW:+V23_ANYTLS_PW=${V23_ANYTLS_PW}}
@@ -2046,6 +2044,7 @@ S
     echo "V23_REALITY_SID=${V23_REALITY_SID}"
     echo "V23_REALITY_SNI=${V23_REALITY_SNI}"
     echo "V23_REALITY_PORT=${V23_REALITY_PORT:-8443}"
+    echo V23_REALITY_MLKEM=on
     ;;
   tune)
     # Client-side only; no server restart needed.
@@ -3014,6 +3013,7 @@ $([[ $REALITY_ENABLED -eq 1 ]] && cat <<REAL
     V23_REALITY_SID=${REALITY_SID}
     V23_REALITY_SNI=${REALITY_SNI}
     V23_REALITY_PORT=${REALITY_PORT}
+    V23_REALITY_MLKEM=on
   ConcordeVPN drops the VLESS line from its profile when these are absent, so
   a Mac that has not been given them keeps working on Trojan + Hysteria.
 REAL
