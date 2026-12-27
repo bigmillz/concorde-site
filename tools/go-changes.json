@@ -2,6 +2,474 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "0e0c9b8",
+   "version": "0.6.12644",
+   "date": "2026-12-27",
+   "summary": "The pass says who sees your full name: friends and groups. A group's Invite buttons fit the smallest phones"
+  },
+  {
+   "commit": "994004b",
+   "version": "0.6.12638",
+   "date": "2026-12-27",
+   "summary": "Before you say hello, an airport says nothing about who is there from your groups"
+  },
+  {
+   "commit": "5e0ab9f",
+   "version": "0.6.12573",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: the page is rebuilt with the night's fixes"
+  },
+  {
+   "commit": "3f04e7d",
+   "version": "0.6.12573",
+   "date": "2026-12-27",
+   "summary": "Deleting an account also takes its address out of an email still waiting to go to someone else"
+  },
+  {
+   "commit": "f3ed831",
+   "version": "0.6.12568",
+   "date": "2026-12-27",
+   "summary": "Whoever makes a group is asked their first name, so everyone invited sees who hosts"
+  },
+  {
+   "commit": "e540854",
+   "version": "0.6.12559",
+   "date": "2026-12-27",
+   "summary": "On a computer, Home the day before a flight no longer scrolls by a hair"
+  },
+  {
+   "commit": "d14bae8",
+   "version": "0.6.12556",
+   "date": "2026-12-27",
+   "summary": "In a chat, the arrow on a planned meet-up stays beside its words"
+  },
+  {
+   "commit": "afba66f",
+   "version": "0.6.12553",
+   "date": "2026-12-27",
+   "summary": "A group's poster draws itself as soon as its code is ready"
+  },
+  {
+   "commit": "bd642e1",
+   "version": "0.6.12550",
+   "date": "2026-12-27",
+   "summary": "Joining a group says what went wrong once"
+  },
+  {
+   "commit": "8837386",
+   "version": "0.6.12546",
+   "date": "2026-12-27",
+   "summary": "A full group's code says so right where you typed it"
+  },
+  {
+   "commit": "de4e6b3",
+   "version": "0.6.12556",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: the poster's missing-code check follows the site's own copy of the code maker"
+  },
+  {
+   "commit": "d3e9376",
+   "version": "0.6.12569",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: one check expects a member announced once a day, however often they leave and come back"
+  },
+  {
+   "commit": "86535c1",
+   "version": "0.6.12568",
+   "date": "2026-12-27",
+   "summary": "A paused account gets no notifications and no emails about meet-ups"
+  },
+  {
+   "commit": "46dc191",
+   "version": "0.6.12563",
+   "date": "2026-12-27",
+   "summary": "Deleting an account also takes its address out of the reminders of a meet-up it had left"
+  },
+  {
+   "commit": "3489c5d",
+   "version": "0.6.12560",
+   "date": "2026-12-27",
+   "summary": "A meet-up called off when its host is taken out of the group is emailed even on a busy day"
+  },
+  {
+   "commit": "dd93a7c",
+   "version": "0.6.12556",
+   "date": "2026-12-27",
+   "summary": "Someone taken out of a group no longer reads the new time when its meet-up moves"
+  },
+  {
+   "commit": "7a7a52e",
+   "version": "0.6.12554",
+   "date": "2026-12-27",
+   "summary": "A meet-up moved after its reminder rang reminds everyone's phone again for the new time"
+  },
+  {
+   "commit": "d21f6aa",
+   "version": "0.6.12548",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: an airport's local day is worked out before a hello or a new friend there is saved"
+  },
+  {
+   "commit": "f193489",
+   "version": "0.6.12555",
+   "date": "2026-12-27",
+   "summary": "Early in the morning a tab's title reads clearly on a phone before the picture behind it has loaded"
+  },
+  {
+   "commit": "fa87a46",
+   "version": "0.6.12549",
+   "date": "2026-12-27",
+   "summary": "On a phone the ConcordeGo name shrinks into place as you scroll, instead of vanishing for a moment"
+  },
+  {
+   "commit": "def246c",
+   "version": "0.6.12545",
+   "date": "2026-12-27",
+   "summary": "Saving a picture from the iPhone app asks only to add it, and says why (with the app's next version)"
+  },
+  {
+   "commit": "a06bcd1",
+   "version": "0.6.11803",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: the no-signal check no longer trips over the page moving itself to a new version"
+  },
+  {
+   "commit": "2c8b9ed",
+   "version": "0.6.11802",
+   "date": "2026-12-27",
+   "summary": "An old friend code answers everyone with the same words"
+  },
+  {
+   "commit": "2beb592",
+   "version": "0.6.11859",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: the airport pass's landing check moves both clocks"
+  },
+  {
+   "commit": "e944a54",
+   "version": "0.6.11797",
+   "date": "2026-12-27",
+   "summary": "An invitation you answered in one tab stays answered in the others, and one you closed stays closed"
+  },
+  {
+   "commit": "e92b087",
+   "version": "0.6.11795",
+   "date": "2026-12-27",
+   "summary": "Joining a group with no name yet: a name given a moment ago is not asked for twice, a wrong code is said where it was typed, and Not now means not now"
+  },
+  {
+   "commit": "3723a6c",
+   "version": "0.6.11749",
+   "date": "2026-12-27",
+   "summary": "A new person signing in on a shared browser is offered their own notifications"
+  },
+  {
+   "commit": "b9848a9",
+   "version": "0.6.11691",
+   "date": "2026-12-27",
+   "summary": "A group's poster reads right in every language and never waits for ever, and a group made from the organizer page has room for 50"
+  },
+  {
+   "commit": "7bf5e49",
+   "version": "0.6.11858",
+   "date": "2026-12-27",
+   "summary": "The evening before the flight home, the pass shows that flight, and says when hello opens tonight"
+  },
+  {
+   "commit": "d53fa4d",
+   "version": "0.6.11845",
+   "date": "2026-12-27",
+   "summary": "With a flight already on your pass, the no-airport message asks only for precise location"
+  },
+  {
+   "commit": "b2ce451",
+   "version": "0.6.11841",
+   "date": "2026-12-27",
+   "summary": "Your hello at the airport holds through a flight put off to the next day and a laptop left open at home"
+  },
+  {
+   "commit": "475ea04",
+   "version": "0.6.11834",
+   "date": "2026-12-27",
+   "summary": "The Flight Fixer keeps the times you typed when the airline's last word is an old one"
+  },
+  {
+   "commit": "454be35",
+   "version": "0.6.11832",
+   "date": "2026-12-27",
+   "summary": "A paused account is told how many people are at an airport, never which group they are from"
+  },
+  {
+   "commit": "b0a582c",
+   "version": "0.6.11733",
+   "date": "2026-12-27",
+   "summary": "A meet-up's host no longer hears that someone can't make it when nobody had said they were coming"
+  },
+  {
+   "commit": "d73165f",
+   "version": "0.6.11731",
+   "date": "2026-12-27",
+   "summary": "In a busy group chat, one message no longer reaches the same phone twice"
+  },
+  {
+   "commit": "5ccb393",
+   "version": "0.6.11830",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: the airport pass's own check follows rows that a short computer window hides"
+  },
+  {
+   "commit": "7dee8cd",
+   "version": "0.6.11834",
+   "date": "2026-12-27",
+   "summary": "Changing a meet-up's time never changes how many it holds"
+  },
+  {
+   "commit": "6027a42",
+   "version": "0.6.11780",
+   "date": "2026-12-27",
+   "summary": "Emails that could not be sent while the mail service was out of reach no longer use up the day's emails"
+  },
+  {
+   "commit": "1e4c70d",
+   "version": "0.6.11768",
+   "date": "2026-12-27",
+   "summary": "A reminder that arrives late says how long is really left, and none arrives once the meet-up has begun"
+  },
+  {
+   "commit": "a34b6b1",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: two of the checks finish in half the time"
+  },
+  {
+   "commit": "aca538a",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "QR codes draw on weak airport Wi-Fi, and with no signal at all"
+  },
+  {
+   "commit": "8ace746",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: a group joining on one Wi-Fi is counted right"
+  },
+  {
+   "commit": "fd908f9",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "Your data download leaves out other people's notes about an account"
+  },
+  {
+   "commit": "de524be",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "Someone you remove as a friend has to ask to come back, and your code's page says what friends see"
+  },
+  {
+   "commit": "e12877f",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "Signing in from a link opened inside another app starts with your email"
+  },
+  {
+   "commit": "760dbd3",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "In the apps, an invitation is easier to pick up again: tap the link once more, or scan the code"
+  },
+  {
+   "commit": "404b16b",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "An invitation is one line and one button, and joining a group opens it"
+  },
+  {
+   "commit": "3706327",
+   "version": "0.6.11782",
+   "date": "2026-12-27",
+   "summary": "An invitation stays put: a reload, an update or a cancelled sign-in no longer loses who invited you"
+  },
+  {
+   "commit": "aeff2ca",
+   "version": "0.6.11831",
+   "date": "2026-12-27",
+   "summary": "A meet-up that changes tells everyone once, and a called-off one says so in the group's chat"
+  },
+  {
+   "commit": "09ec644",
+   "version": "0.6.11762",
+   "date": "2026-12-27",
+   "summary": "Groups you have to ask to join: the host hears by email that someone is waiting, you hear by email that you are in, and the host sees your name"
+  },
+  {
+   "commit": "0be1e5c",
+   "version": "0.6.11812",
+   "date": "2026-12-27",
+   "summary": "Blocking someone in a group never confirms an address you only guessed"
+  },
+  {
+   "commit": "6c0d872",
+   "version": "0.6.11806",
+   "date": "2026-12-27",
+   "summary": "Only the people going see who is here or running late, never across a block"
+  },
+  {
+   "commit": "68ae839",
+   "version": "0.6.11667",
+   "date": "2026-12-27",
+   "summary": "A page for whoever runs a group trip: make the group, share one link or its poster, meet at the airport"
+  },
+  {
+   "commit": "3ba9b5c",
+   "version": "0.6.11828",
+   "date": "2026-12-27",
+   "summary": "Your group's full names show at the airport only; everywhere else people who met there are named as before"
+  },
+  {
+   "commit": "131b27f",
+   "version": "0.6.11804",
+   "date": "2026-12-27",
+   "summary": "A meet-up planned in a group shows one notice on a phone, not two"
+  },
+  {
+   "commit": "8cf460e",
+   "version": "0.6.11800",
+   "date": "2026-12-27",
+   "summary": "A group's member options have room, and a returning request reads whole on a phone"
+  },
+  {
+   "commit": "72eea98",
+   "version": "0.6.11820",
+   "date": "2026-12-27",
+   "summary": "Flight status is shared by everyone on a flight, and says when it was last checked"
+  },
+  {
+   "commit": "c2d44f9",
+   "version": "0.6.11723",
+   "date": "2026-12-27",
+   "summary": "A group's chat offers to turn on notifications, and on the web it offers the app"
+  },
+  {
+   "commit": "41f6e8d",
+   "version": "0.6.11794",
+   "date": "2026-12-27",
+   "summary": "The host can change a meet-up's time, place and seats, and a group's chat says when one is planned"
+  },
+  {
+   "commit": "1439705",
+   "version": "0.6.11743",
+   "date": "2026-12-27",
+   "summary": "\"I'm here\" and \"Running late\" show beside each name on the meet-up's page"
+  },
+  {
+   "commit": "d2909ca",
+   "version": "0.6.11733",
+   "date": "2026-12-27",
+   "summary": "A burst of messages from one person can't push out the rest of a chat"
+  },
+  {
+   "commit": "e1f9321",
+   "version": "0.6.11723",
+   "date": "2026-12-27",
+   "summary": "Someone removed from a group comes back only by asking"
+  },
+  {
+   "commit": "7d9fb5f",
+   "version": "0.6.11690",
+   "date": "2026-12-27",
+   "summary": "Block anyone from a group's chat, a meet-up's chat or a group's member list"
+  },
+  {
+   "commit": "08852d7",
+   "version": "0.6.11757",
+   "date": "2026-12-27",
+   "summary": "At an airport, people from your groups come first, with their full name and the group's name"
+  },
+  {
+   "commit": "20772ea",
+   "version": "0.6.11700",
+   "date": "2026-12-27",
+   "summary": "When people join a group, its host and co-hosts get one summary instead of a notification each, and a tap opens the group"
+  },
+  {
+   "commit": "fa07439",
+   "version": "0.6.11639",
+   "date": "2026-12-27",
+   "summary": "A group has a poster to print or drop in a chat, and a message ready to send with its link"
+  },
+  {
+   "commit": "c1e3fa5",
+   "version": "0.6.11671",
+   "date": "2026-12-27",
+   "summary": "Only a group's host and co-hosts can replace its link"
+  },
+  {
+   "commit": "46d899b",
+   "version": "0.6.11660",
+   "date": "2026-12-27",
+   "summary": "Groups can be any size up to the largest, and the host can change it"
+  },
+  {
+   "commit": "5cec247",
+   "version": "0.6.11727",
+   "date": "2026-12-27",
+   "summary": "A late flight keeps you in the airport's chat, and the pass moves on when you land"
+  },
+  {
+   "commit": "7396726",
+   "version": "0.6.11720",
+   "date": "2026-12-27",
+   "summary": "Meet-up reminders also come as a phone notification, and a reminder or a cancellation is sent again if it did not go the first time"
+  },
+  {
+   "commit": "33d6266",
+   "version": "0.6.11670",
+   "date": "2026-12-27",
+   "summary": "The evening before a flight the pass says \"JFK tomorrow\", and everyone at an airport shares one chat whatever the date"
+  },
+  {
+   "commit": "12c39f9",
+   "version": "0.6.11684",
+   "date": "2026-12-27",
+   "summary": "Every report is sent on for review at once, whatever else is going on that day"
+  },
+  {
+   "commit": "3aa75e5",
+   "version": "0.6.11675",
+   "date": "2026-12-27",
+   "summary": "Many people on the same wifi can sign up by email one after another"
+  },
+  {
+   "commit": "f235549",
+   "version": "0.6.11660",
+   "date": "2026-12-27",
+   "summary": "A big group can sign up by email on the same day: sign-in codes come first, and a host hears who joined in one summary"
+  },
+  {
+   "commit": "7f267e6",
+   "version": "0.6.11637",
+   "date": "2026-12-27",
+   "summary": "When no airport is found near you, the pass names what to check: precise location, or a flight"
+  },
+  {
+   "commit": "321bf7f",
+   "version": "0.6.11654",
+   "date": "2026-12-27",
+   "summary": "A chat you have open no longer sends you a notification for each message you are already reading"
+  },
+  {
+   "commit": "d4805b5",
+   "version": "0.6.11646",
+   "date": "2026-12-27",
+   "summary": "Every message in a chat reaches your phone: the ones right after the first arrive a minute later as one line with a count"
+  },
+  {
+   "commit": "c675904",
+   "version": "0.6.11629",
+   "date": "2026-12-27",
+   "summary": "Behind the scenes: the tests can run on another computer"
+  },
+  {
    "commit": "60d1364",
    "version": "0.6.11628",
    "date": "2026-12-26",
