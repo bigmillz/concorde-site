@@ -47,24 +47,6 @@
       ],
       "fold": true,
       "model": "claude-opus-5-5"
-    },
-    "b515494c7f25e1a5": {
-      "channel": "prerelease 2.0 beta 12",
-      "source_tags": [
-        "v69",
-        "v70",
-        "v71",
-        "v72"
-      ],
-      "generated": "2026-12-02",
-      "bullets": [
-        "**ConcordeVPN 2.0** — the native app replaces 1.x in place with your settings and servers; bonding, leak test and NextDNS are back",
-        "**Add a server** — build one at DigitalOcean or Vultr with each location's ping and price, or use the one-line installer",
-        "**Updates** — pick Stable, Pre-release or Nightly in Settings; only versions signed by ConcordeVPN install",
-        "**Safer on its own** — Auto leaves a dead server, your set speed survives network changes, and a DNS drift warning offers Fix"
-      ],
-      "fold": true,
-      "model": "claude-opus-5-5"
     }
   },
   "news": {
