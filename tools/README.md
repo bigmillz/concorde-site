@@ -352,7 +352,8 @@ windows up to about 650 CSS px tall, and the assets stay 2x; `MARGIN` and
 of it fade the shadow to nothing instead of cutting it (a cut shows on the
 page as a faint line). The script refuses a capture whose shadow runs off
 the edge, so if it complains, enlarge that entry's size in `SOURCES`. Both
-`.png` and `.webp` are written to `assets/`; set the `width`/`height`
+`.png` and `.webp` are written to `assets/`, with smaller `-640` and `-1120`
+`.webp` copies that the page's `srcset` offers to phones; set the `width`/`height`
 attributes in `index.html` to the printed dimensions if they change (today
 1458x1532 for AI, Go and Lite, 1248x1532 for VPN) — they are what reserves each
 image's box before it loads.

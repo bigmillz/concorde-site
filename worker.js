@@ -327,7 +327,7 @@ function goStamp(j) {
 // needs no mailbox. The visitor's own address goes in Reply-To, never From,
 // so the message passes the zone's own SPF/DMARC.
 const CONTACT_FROM = "site@flyconcordefly.com";
-const CONTACT_TOPICS = ["ConcordeAI", "ConcordeVPN", "ConcordeGo", "This website", "Something else"];
+const CONTACT_TOPICS = ["Zoar Video", "ConcordeGo", "ConcordeVPN", "Plan 10", "ConcordeGo Lite", "ConcordeAI", "This website", "Something else"];
 const CONTACT_PER_HOUR = 3;          // per visitor IP, per Cloudflare location
 const CONTACT_MAX_BYTES = 20000;     // the JSON body; the message itself is cut at 5000 characters
 

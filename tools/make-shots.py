@@ -120,6 +120,17 @@ def normalise(path):
     return out, (x1 - x0, y1 - y0), reach
 
 
+SMALLER = (640, 1120)     # widths for phones and 1x screens; index.html's srcset lists the same
+
+
+def smaller(out, base):
+    """The .webp again at each SMALLER width that is worth having."""
+    for w in SMALLER:
+        if w < .8 * out.width:
+            im = out.resize((w, round(out.height * w / out.width)), Image.LANCZOS)
+            im.save("%s-%d.webp" % (base, w), quality=88, method=6)
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -130,6 +141,7 @@ def main():
             base = os.path.join(ASSETS, "shot-" + name)
             out.save(base + ".png", optimize=True)
             out.save(base + ".webp", quality=88, method=6)
+            smaller(out, base)
             print("  shot-%-4s %4dx%-4d  raw window %4dx%d  shadow reached %dpx, margin %d (fades over the last %d)"
                   % (name, out.width, out.height, ww, wh, reach, MARGIN, FEATHER))
     print("  window rows %d..%d in every image; update the <img width height> in index.html if the sizes changed"

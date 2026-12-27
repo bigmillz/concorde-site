@@ -32,11 +32,12 @@
      Plain facts only; keep it true to the page. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://flyconcordefly.com/#site","url":"https://flyconcordefly.com/","name":"Concorde","alternateName":["Fly Concorde Fly","flyconcordefly"],"description":"Concorde makes Zoar Video, ConcordeGo, ConcordeVPN and ConcordeAI.","publisher":{"@id":"https://flyconcordefly.com/#org"}},
+ {"@type":"WebSite","@id":"https://flyconcordefly.com/#site","url":"https://flyconcordefly.com/","name":"Concorde","alternateName":["Fly Concorde Fly","flyconcordefly"],"description":"Concorde makes Zoar Video, ConcordeGo, ConcordeVPN, Plan 10 and ConcordeAI.","publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"Organization","@id":"https://flyconcordefly.com/#org","name":"Concorde","url":"https://flyconcordefly.com/","logo":"https://flyconcordefly.com/apple-touch-icon.png","slogan":"Fly Concorde, Fly."},
  {"@type":"WebApplication","name":"Zoar Video","url":"https://zoarvideo.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any browser","description":"The freedom to make video your way. Describe a film and Zoar makes it: story, cast, score and sound. Invite-only beta.","publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"MobileApplication","name":"ConcordeGo","url":"https://go.flyconcordefly.com/","applicationCategory":"SocialNetworkingApplication","operatingSystem":"iOS","availableOnDevice":"iPhone","installUrl":"https://apps.apple.com/us/app/concordego/id6843917827","downloadUrl":"https://apps.apple.com/us/app/concordego/id6843917827","contentRating":"18+","description":"Meet people at the airport. Every airport has a group chat for the day. Say hello to the travelers around you, and see when friends' trips cross yours. On iPhone and in any browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"SoftwareApplication","name":"ConcordeVPN","url":"https://flyconcordefly.com/#concordevpn","applicationCategory":"SecurityApplication","operatingSystem":"macOS","description":"A menu-bar VPN client for your own exit node.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
+ {"@type":"SoftwareApplication","name":"Plan 10","url":"https://flyconcordefly.com/#plan10","applicationCategory":"OperatingSystem","operatingSystem":"VMware Fusion on Apple Silicon Macs","softwareVersion":"0.1.1","downloadUrl":"https://flyconcordefly.com/assets/Plan-10-VMware.zip","description":"A hobby operating system written from scratch in Rust, with Plan 9's ideas and a polished desktop.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"WebApplication","name":"ConcordeGo Lite","url":"https://go.flyconcordefly.com/lite","applicationCategory":"TravelApplication","operatingSystem":"Any browser","description":"Say where you need to be and get the earliest and the cheapest flights you can still make.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}},
  {"@type":"SoftwareApplication","name":"ConcordeAI","url":"https://flyconcordefly.com/#concordeai","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows","description":"An AI chat app that runs on your own Mac or PC.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://flyconcordefly.com/#org"}}
 ]}
@@ -617,6 +618,9 @@ dialog.zoom:focus{outline:none}
 .faq-group > h3 .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
 .faq-group > h3 .sub a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--line)}
 .faq-group > h3 .sub a:hover{color:#fff;border-bottom-color:var(--faint)}
+/* small links take a finger: the hit area grows, the text does not move */
+.faq-group > h3 .sub a,.news-day a,.chan-commit a,details.sum > summary,.sum-body .more a{position:relative}
+.faq-group > h3 .sub a::after,.news-day a::after,.chan-commit a::after,details.sum > summary::after,.sum-body .more a::after{content:"";position:absolute;inset:-6px -4px}
 .faq-group .qs{min-width:0}
 .faq-group details{border-bottom:1px solid var(--line-soft)}
 .faq-group details:last-child{border-bottom:0}
@@ -734,6 +738,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
 @media (max-width:560px){
   .site-head .brand .lockup{display:none}
   .faq-group{grid-template-columns:1fr;gap:10px}
+  .faq-group > h3{gap:12px}
   .contact .pair{grid-template-columns:1fr}
   .chans li{grid-template-columns:1fr;gap:2px}
   .site-head .wrap{height:54px}
@@ -940,7 +945,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             <div class="stage-in">
               <a class="shot" href="assets/shot-zoar.png">
                 <picture>
-                  <source srcset="assets/shot-zoar.webp" type="image/webp">
+                  <source srcset="assets/shot-zoar-640.webp 640w, assets/shot-zoar-1120.webp 1120w, assets/shot-zoar.webp 1713w" sizes="(max-width:1179px) calc(100vw - 42px), 645px" type="image/webp">
                   <img src="assets/shot-zoar.png" width="1713" height="1532" loading="lazy" decoding="async"
                        alt="Frames from four films made with Zoar Video: a helmeted rider thrown over a black car in the rain, two street racers side by side in a neon city, a singer in silhouette before a beach crowd at sunset, and a bicycle chasing spilled oranges through a street market.">
                 </picture>
@@ -1025,7 +1030,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             <div class="stage-in">
               <a class="shot" href="assets/shot-go.png">
                 <picture>
-                  <source srcset="assets/shot-go.webp" type="image/webp">
+                  <source srcset="assets/shot-go-640.webp 640w, assets/shot-go.webp 830w" sizes="(max-width:1179px) calc(100vw - 42px), 415px" type="image/webp">
                   <img src="assets/shot-go.png" width="830" height="1532" loading="lazy" decoding="async"
                        alt="The ConcordeGo app on its Home screen: a boarding-pass card that reads Find friends where you fly, with a Sign in button and a code to scan, over a misty lake and mountains, and tabs for Home, Friends, Meet and Chats.">
                 </picture>
@@ -1060,10 +1065,14 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
               </li>
               <li>
                 <span class="n">03</span>
-                <div><b>Your trips, your call</b><span class="d">Add a flight or forward a booking email. A saved trip sets your airport for the day. You choose who sees it.</span></div>
+                <div><b>Groups and meet-ups</b><span class="d">Make a group for your team or your family. Plan a meet-up at a gate, a lounge or a bar, with its own chat.</span></div>
               </li>
               <li>
                 <span class="n">04</span>
+                <div><b>Your trips, your call</b><span class="d">Add a flight or forward a booking email. A saved trip sets your airport for the day. You choose who sees it.</span></div>
+              </li>
+              <li>
+                <span class="n">05</span>
                 <div><b>First names only</b><span class="d">The airport chat shows first names. Leave or report anytime.</span></div>
               </li>
             </ul>
@@ -1108,13 +1117,13 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             <div class="stage-in">
               <a class="shot" href="assets/shot-vpn.png">
                 <picture>
-                  <source srcset="assets/shot-vpn.webp" type="image/webp">
+                  <source srcset="assets/shot-vpn-640.webp 640w, assets/shot-vpn.webp 1248w" sizes="(max-width:1179px) calc(100vw - 42px), 645px" type="image/webp">
                   <img src="assets/shot-vpn.png" width="1248" height="1532" loading="lazy" decoding="async"
                        alt="The ConcordeVPN window: connected, leaving through New York, with its speed graph and last measurement, the mode set to Balanced and the exit on Auto.">
                 </picture>
                 <span class="visually-hidden">Enlarge</span>
               </a>
-              <p class="how"><span class="label">Downloads</span>macOS.<br>Bring your own server, or let the app set one up on DigitalOcean.</p>
+              <p class="how"><span class="label">Downloads</span>macOS.<br>Bring your own server, or let the app set one up on DigitalOcean, or Vultr in&nbsp;2.0.</p>
             </div>
           </div>
 
@@ -1245,7 +1254,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             <div class="stage-in">
               <a class="shot" href="assets/shot-plan10.png">
                 <picture>
-                  <source srcset="assets/shot-plan10.webp" type="image/webp">
+                  <source srcset="assets/shot-plan10-640.webp 640w, assets/shot-plan10-1120.webp 1120w, assets/shot-plan10.webp 2313w" sizes="(max-width:1179px) calc(100vw - 42px), 645px" type="image/webp">
                   <img src="assets/shot-plan10.png" width="2313" height="1532" loading="lazy" decoding="async"
                        alt="The Plan 10 desktop: a menu bar along the top, a dock of app icons down the left edge, and a welcome window with the Plan 10 logo, a 10 whose zero is a ringed planet, over a starry wallpaper with a planet horizon.">
                 </picture>
@@ -1325,13 +1334,13 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             <div class="stage-in">
               <a class="shot" href="assets/shot-lite.png">
                 <picture>
-                  <source srcset="assets/shot-lite.webp" type="image/webp">
+                  <source srcset="assets/shot-lite-640.webp 640w, assets/shot-lite-1120.webp 1120w, assets/shot-lite.webp 1458w" sizes="(max-width:1179px) calc(100vw - 42px), 645px" type="image/webp">
                   <img src="assets/shot-lite.png" width="1458" height="1532" loading="lazy" decoding="async"
                        alt="ConcordeGo Lite in a browser, as it opens: one box asking Where do you need to be?, today, one way and economy already chosen, and a single Get me there now button.">
                 </picture>
                 <span class="visually-hidden">Enlarge</span>
               </a>
-              <p class="how"><span class="label">In your browser</span>No download, no install.<br>Free: it shares ConcordeGo&rsquo;s 5 searches a day, or 30 with an&nbsp;account.</p>
+              <p class="how"><span class="label">In your browser</span>No download, no install.<br>Free: 5 searches a day, or 30 with a ConcordeGo&nbsp;account.</p>
             </div>
           </div>
 
@@ -1396,7 +1405,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             <div class="stage-in">
               <a class="shot" href="assets/shot-ai.png">
                 <picture>
-                  <source srcset="assets/shot-ai.webp" type="image/webp">
+                  <source srcset="assets/shot-ai-640.webp 640w, assets/shot-ai-1120.webp 1120w, assets/shot-ai.webp 2199w" sizes="(max-width:1179px) calc(100vw - 42px), 645px" type="image/webp">
                   <img src="assets/shot-ai.png" width="2199" height="1532" loading="lazy" decoding="async"
                        alt="ConcordeAI 7.0 as it opens: &ldquo;Up late?&rdquo; glowing over a dark ocean under the night sky, and the message box set to Max mode with the effort slider at Ultra, ringed by a violet glow and sparkles.">
                 </picture>
@@ -1567,7 +1576,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
         <div class="faq-group">
           <h3><span class="lockup">Concorde<span class="tld">Go</span></span><span class="sub">Beta</span><span class="sub"><a href="https://apps.apple.com/us/app/concordego/id6843917827" target="_blank" rel="noopener">App Store&nbsp;&#8599;</a></span><span class="sub"><a href="https://go.flyconcordefly.com/" target="_blank" rel="noopener">go.flyconcordefly.com&nbsp;&#8599;</a></span></h3>
           <div class="qs">
-            <details><summary>What is it?</summary><div class="a"><p>A social app for people who fly. Every airport has a group chat for the day. Say hello to the travelers around you, and see when friends&rsquo; trips cross yours.</p></div></details>
+            <details><summary>What is it?</summary><div class="a"><p>A social app for people who fly. Meet travelers at your airport, see when friends&rsquo; trips cross yours, and plan meet-ups along the way.</p></div></details>
             <details><summary>How does meeting people work?</summary><div class="a"><p>Every airport has a group chat for the day. Say hello to the travelers around you, by first name only. Add friends and you&rsquo;ll see when your trips cross, in the same airport or city. You can leave or report anytime.</p></div></details>
             <details><summary>Who can see my trips?</summary><div class="a"><p>You choose, in Settings: everyone, your friends, or just you.</p></div></details>
             <details><summary>What does it do with my flights?</summary><div class="a"><p>Add a flight or forward a booking email and it becomes a saved trip. A trip says which airport you&rsquo;re at and when friends cross your path. It doesn&rsquo;t search for flights or book them.</p></div></details>
@@ -1577,7 +1586,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
         <div class="faq-group">
           <h3><span class="lockup">Concorde<span class="tld">VPN</span></span></h3>
           <div class="qs">
-            <details><summary>Why do I need my own server?</summary><div class="a"><p>There&rsquo;s no ConcordeVPN network to sign up for. The app connects to a server you own, and can set one up for you on DigitalOcean.</p></div></details>
+            <details><summary>Why do I need my own server?</summary><div class="a"><p>There&rsquo;s no ConcordeVPN network to sign up for. The app connects to a server you own, and can set one up for you on DigitalOcean, or on Vultr <strong class="since inline" data-since="vpn 2.0">(from 2.0, in Prerelease for now)</strong>.</p></div></details>
             <details><summary>Why won&rsquo;t my Mac open it?</summary><div class="a"><p>It isn&rsquo;t notarized by Apple yet, so macOS blocks it the first time. Go to System Settings &rsaquo; Privacy &amp; Security and click <strong>Open Anyway</strong>.</p></div></details>
             <details><summary>What does the slider do?</summary><div class="a"><p>It trades privacy for speed, from Ultra Stealth to Ultra Performance. Turn on Auto optimize and the app tests your network and picks for you.</p></div></details>
             <details><summary>Is there a Windows version?</summary><div class="a"><p>Not right now. It&rsquo;s Mac only.</p></div></details>
@@ -1597,7 +1606,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
           <h3><span class="lockup">Concorde<span class="tld">Go</span></span><span class="sub">Lite</span><span class="sub"><a href="https://go.flyconcordefly.com/lite" target="_blank" rel="noopener">go.flyconcordefly.com/lite&nbsp;&#8599;</a></span></h3>
           <div class="qs">
             <details><summary>What is it?</summary><div class="a"><p>The fastest way to a flight when you need one now. Say where you need to be, and it shows the earliest and the cheapest flights you can still make.</p></div></details>
-            <details><summary>How is it different from ConcordeGo?</summary><div class="a"><p>No account, no friends, no setup: just the flights. It shares ConcordeGo&rsquo;s free searches.</p></div></details>
+            <details><summary>How is it different from ConcordeGo?</summary><div class="a"><p>ConcordeGo is for the people you meet along the way. Go Lite just finds you a flight: no account, no friends, no setup.</p></div></details>
             <details><summary>Can I add it to my phone?</summary><div class="a"><p>Yes. Use &ldquo;Add Go Lite to your home screen&rdquo; on the page, and it opens like an app.</p></div></details>
           </div>
         </div>
@@ -1643,8 +1652,12 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
             </div>
             <label for="contact-product">About
               <select id="contact-product" name="product">
+                <option>Zoar Video</option>
                 <option>ConcordeGo</option>
                 <option>ConcordeVPN</option>
+                <option>Plan 10</option>
+                <option>ConcordeGo Lite</option>
+                <option>ConcordeAI</option>
                 <option>This website</option>
                 <option>Something else</option>
               </select></label>
@@ -1674,7 +1687,7 @@ footer .right{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
         <h3>Why they exist</h3>
         <div class="body">
           <p>I built these to fill gaps: things the apps I already used couldn&rsquo;t do, and tools I needed that didn&rsquo;t exist. Once they worked well enough for me every day, I cleaned them up so other people could use them too.</p>
-          <p>This is a hobby, not a business, and I&rsquo;m adding features all the time. If one of these turns out to be useful to you, keep it up to date. ConcordeAI and ConcordeVPN update themselves; Zoar Video and ConcordeGo are websites, so they are always current.</p>
+          <p>This is a hobby, not a business, and I&rsquo;m adding features all the time. If one of these turns out to be useful to you, keep it up to date. ConcordeAI and ConcordeVPN update themselves, ConcordeGo and Zoar Video stay current on their own, and Plan 10 updates from its Settings.</p>
           <p class="sig">&mdash; Pat</p>
         </div>
 
