@@ -134,6 +134,8 @@ concorde-site → Settings → Secrets and variables → Actions → New reposit
 secret, name `ANTHROPIC_API_KEY`. Until it exists the Action skips the
 summarizer and the page shows the keyword-ranked notes (and the hand-written
 summaries already in `release-notes.auto.json`, while their notes last).
+If the key stops working, the run still syncs the page and then fails, so
+GitHub emails about it.
 
 Then set a monthly **spend limit** on the Anthropic Console workspace that
 owns the key (Console → Settings → Limits; $20 is plenty). Nothing in the

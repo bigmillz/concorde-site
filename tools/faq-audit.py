@@ -98,6 +98,14 @@ def pending(sync, audited):
     return out
 
 
+def flag_rejected_key():
+    """Tell the Action the key itself was refused: it fails the run after the
+    sync, so GitHub sends an email instead of the notes quietly going stale."""
+    path = os.environ.get("CLAUDE_KEY_REJECTED_FLAG")
+    if path:
+        Path(path).write_text("rejected\n", encoding="utf-8")
+
+
 def ask(client, sync, system, faq, key, title, notes):
     import anthropic
     user = ("Release: %s %s\n\n<release_notes>\n%s\n</release_notes>\n\n<faq>\n%s\n</faq>"
@@ -111,6 +119,8 @@ def ask(client, sync, system, faq, key, title, notes):
             output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
         )
     except anthropic.APIError as exc:
+        if isinstance(exc, (anthropic.AuthenticationError, anthropic.PermissionDeniedError)):
+            flag_rejected_key()
         raise RuntimeError("API: %s" % exc) from exc
     if r.stop_reason in ("refusal", "max_tokens"):
         raise RuntimeError("stopped: %s (request %s)" % (r.stop_reason, getattr(r, "_request_id", None)))

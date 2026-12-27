@@ -215,6 +215,14 @@ def tidy(data, cap):
     return out[:cap - (1 if fold else 0)], fold
 
 
+def flag_rejected_key():
+    """Tell the Action the key itself was refused: it fails the run after the
+    sync, so GitHub sends an email instead of the notes quietly going stale."""
+    path = os.environ.get("CLAUDE_KEY_REJECTED_FLAG")
+    if path:
+        Path(path).write_text("rejected\n", encoding="utf-8")
+
+
 def ask(client, sync, system, repo, kind, label, items, cap=None):
     """One summary: (bullets, fold, model that answered). Raises Transient
     or Unusable; the chain runs most specific first."""
@@ -233,7 +241,8 @@ def ask(client, sync, system, repo, kind, label, items, cap=None):
             output_config={"effort": "medium",
                            "format": {"type": "json_schema", "schema": SCHEMA}},
         )
-    except anthropic.AuthenticationError as exc:
+    except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as exc:
+        flag_rejected_key()
         raise StopAll("the API key was rejected (request %s)" % getattr(exc, "request_id", None)) from exc
     except anthropic.RateLimitError as exc:
         raise StopAll("rate limited (request %s)" % getattr(exc, "request_id", None)) from exc

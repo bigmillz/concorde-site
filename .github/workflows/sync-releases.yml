@@ -92,6 +92,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           stash="$RUNNER_TEMP/release-notes-summaries.json"
+          export CLAUDE_KEY_REJECTED_FLAG="$RUNNER_TEMP/claude-key-rejected"
           for attempt in 1 2 3; do
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
@@ -116,3 +117,14 @@ jobs:
             echo "push rejected (attempt $attempt) — regenerating on the new tip"
           done
           echo "could not push after 3 attempts"; exit 1
+
+      # Last on purpose: the page is already synced and pushed, so failing
+      # here costs nothing but turns a refused key into a red run and an email.
+      # It went unnoticed for weeks in December 2026.
+      - name: Fail if the Claude key was rejected
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/claude-key-rejected" ]; then
+            echo "::error::The Claude API rejected ANTHROPIC_API_KEY. Set a new one: gh secret set ANTHROPIC_API_KEY -R $GITHUB_REPOSITORY"
+            exit 1
+          fi
