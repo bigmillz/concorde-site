@@ -80,17 +80,17 @@
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "a134935eac5e7673": {
-      "channel": "nightly 2.0 nightly d94548d",
+    "6925a74b3ce55b6e": {
+      "channel": "nightly 2.0 nightly 333203c",
       "source_tags": [
         "nightly"
       ],
-      "generated": "2026-12-27",
+      "generated": "2026-12-28",
       "bullets": [
-        "**Ultra Performance** — a line that stops answering is dropped in about five seconds; a far server isn't taken for dead",
-        "**Ultra Performance** — manual speed keeps its own line, removed servers are forgotten, and the iPhone stays on TCP",
-        "**Faster than your line** — now describes the mode in use, however it was switched",
-        "**Server setup script** — explains what turning it off or closing port 8445 costs; failed restores recover on the next run"
+        "**Dead line detection** — waits based on how long your line usually takes, so a distant server isn't mistaken for a dead one",
+        "**Ultra Performance** — a line that stops answering is dropped in about five seconds",
+        "**Ultra Performance fixes** — manual speed keeps its own line, removed servers are forgotten, iPhone stays on TCP",
+        "**Faster than your line** — now reflects the mode in use however it was switched; the menu bar gradient moves quicker"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
