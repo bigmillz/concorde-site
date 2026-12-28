@@ -97,20 +97,6 @@
     }
   },
   "news": {
-    "235da0d0da4a17ab": {
-      "channel": "release vpn 1.5.7",
-      "source_tags": [
-        "v68"
-      ],
-      "generated": "2026-11-27",
-      "bullets": [
-        "Per-app choice of VPN or direct connection",
-        "Reach home network devices from anywhere",
-        "NextDNS on your own servers"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
     "5e7159e08d7e9049": {
       "channel": "release vpn 2.0 beta 9",
       "source_tags": [
