@@ -232,8 +232,8 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "593057146f2cca75": {
-      "channel": "go-news ConcordeGo, 30 days to version 0.6.12819, deployed 27 Dec 2026",
+    "1d14ddf33468817e": {
+      "channel": "go-news ConcordeGo, 30 days to version 0.6.13049, deployed 28 Dec 2026",
       "source_tags": [
         "060a9c3",
         "08852d7",
@@ -263,7 +263,6 @@
         "38564dd",
         "3aa75e5",
         "3ba9b5c",
-        "3d041e6",
         "3eaf856",
         "3f04e7d",
         "404b16b",
@@ -315,7 +314,6 @@
         "902b94e",
         "92040de",
         "92a73dd",
-        "9466416",
         "979b201",
         "994004b",
         "9b1ef5f",
@@ -331,6 +329,7 @@
         "afe0915",
         "b0a582c",
         "b2ce451",
+        "b7264cd",
         "b9848a9",
         "b9cc479",
         "bc50cdf",
@@ -355,7 +354,6 @@
         "d6af1ff",
         "d6d36e3",
         "d73165f",
-        "db7fe0f",
         "dd93a7c",
         "de4e6b3",
         "de524be",
@@ -371,12 +369,14 @@
         "e57925e",
         "e62ad56",
         "e6d5c27",
+        "e881ca0",
         "e8e20a2",
         "e92b087",
         "e944a54",
         "e9f5ec6",
         "ec10815",
         "ed49418",
+        "ede28e2",
         "ee8a092",
         "f193489",
         "f235549",
@@ -386,11 +386,11 @@
         "fa87a46",
         "fd908f9"
       ],
-      "generated": "2026-12-27",
+      "generated": "2026-12-28",
       "bullets": [
-        "2026-12-27: A page for group trip organizers",
+        "2026-12-27: Group trips with shareable links and posters",
         "2026-12-25: Find friends and people you may know",
-        "2026-12-24: A new logo"
+        "2026-12-28: A tour on first open"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
@@ -421,17 +421,17 @@
     }
   },
   "concordego": {
-    "f1cec357a7b2faa3": {
-      "channel": "live version 0.6.12819, deployed 27 Dec 2026",
+    "081ae495bfa5bc79": {
+      "channel": "live version 0.6.13049, deployed 28 Dec 2026",
       "source_tags": [
-        "5707077"
+        "b7264cd"
       ],
-      "generated": "2026-12-27",
+      "generated": "2026-12-28",
       "bullets": [
-        "**Group trips** — make a group of up to 100, share a link or poster, and plan meet-ups with reminders and \"I'm here\"",
-        "**Airport pass** — fits one phone screen with your friend code and a QR code; new messages at the airport notify you",
-        "**Find friends** — tick people in your iPhone contacts, share your link, and see friends of friends and people you met",
-        "**New logo**, and a lighter site: friends' pictures are kept on the device, so the app opens with less to download"
+        "**Group trips** — organizers make a group of up to 100, share one link or a printable poster, and meet at the airport",
+        "**Meet-ups** — hosts can change time, place and seats; I'm here and Running late show by each name; reminders reach your phone",
+        "**Airport pass** — after you say hello, new messages there notify you; the evening before, it shows tomorrow's flight",
+        "**Find friends** — tick people in your iPhone contacts or pick from people you may know; also a new logo and a lighter page"
       ],
       "fold": true,
       "model": "claude-opus-5-5"

@@ -2,6 +2,24 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "b7264cd",
+   "version": "0.6.13049",
+   "date": "2026-12-28",
+   "summary": "The first open waits for a sign-in already begun, and Add departure location is easier to tap"
+  },
+  {
+   "commit": "ede28e2",
+   "version": "0.6.13033",
+   "date": "2026-12-28",
+   "summary": "In the iPhone app, the first open tells someone invited to tap their link again"
+  },
+  {
+   "commit": "e881ca0",
+   "version": "0.6.12996",
+   "date": "2026-12-28",
+   "summary": "A tour on the first open, meet-ups from a trip, and Settings on one page"
+  },
+  {
    "commit": "5707077",
    "version": "0.6.12819",
    "date": "2026-12-27",
@@ -1296,12 +1314,6 @@
    "version": "0.5.8509",
    "date": "2026-11-28",
    "summary": "Lounges at your airport, which ones let you in, a QR code to add the person beside you, and notifications on your phone"
-  },
-  {
-   "commit": "74344ea",
-   "version": "0.5.8454",
-   "date": "2026-11-27",
-   "summary": "A cleaner Home on computers: the friends card and your cards side by side, level and in one style"
   }
  ]
 }
