@@ -2,6 +2,30 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "ebe04e6",
+   "version": "0.6.13203",
+   "date": "2026-12-29",
+   "summary": "A meet-up button for a flight that lands the next day keeps its words inside"
+  },
+  {
+   "commit": "798ad06",
+   "version": "0.6.13200",
+   "date": "2026-12-29",
+   "summary": "An invited guest leaves a group's meet-up when the friendship ends, and a long invite list keeps its order"
+  },
+  {
+   "commit": "4f30453",
+   "version": "0.6.13187",
+   "date": "2026-12-29",
+   "summary": "Invite friends to a meet-up as soon as it is planned, and from the Meet tab"
+  },
+  {
+   "commit": "a62e66d",
+   "version": "0.6.13116",
+   "date": "2026-12-29",
+   "summary": "Home opens without stalling on iPhones, addresses with a flat number are found, and every airport has places to meet"
+  },
+  {
    "commit": "b7264cd",
    "version": "0.6.13049",
    "date": "2026-12-28",
@@ -1296,24 +1320,6 @@
    "version": "0.5.8628",
    "date": "2026-12-07",
    "summary": "Security hardening across sign-in, the airport chat, meet-ups, invitations and notifications"
-  },
-  {
-   "commit": "fa4ba9b",
-   "version": "0.5.8521",
-   "date": "2026-11-28",
-   "summary": "A tidier open trip on phones, and the friends pass without the runway dots"
-  },
-  {
-   "commit": "924538f",
-   "version": "0.5.8510",
-   "date": "2026-11-28",
-   "summary": "The pass's long title wraps on a phone instead of running off the edge"
-  },
-  {
-   "commit": "77e4693",
-   "version": "0.5.8509",
-   "date": "2026-11-28",
-   "summary": "Lounges at your airport, which ones let you in, a QR code to add the person beside you, and notifications on your phone"
   }
  ]
 }

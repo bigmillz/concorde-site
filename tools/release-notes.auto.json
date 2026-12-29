@@ -80,17 +80,17 @@
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "6925a74b3ce55b6e": {
-      "channel": "nightly 2.0 nightly 333203c",
+    "b9971f916c9d0759": {
+      "channel": "nightly 2.0 nightly 9938312",
       "source_tags": [
         "nightly"
       ],
-      "generated": "2026-12-28",
+      "generated": "2026-12-29",
       "bullets": [
-        "**Dead line detection** — waits based on how long your line usually takes, so a distant server isn't mistaken for a dead one",
+        "**Hysteria** — a session left unused for two minutes is closed, so the next use starts at full speed",
         "**Ultra Performance** — a line that stops answering is dropped in about five seconds",
-        "**Ultra Performance fixes** — manual speed keeps its own line, removed servers are forgotten, iPhone stays on TCP",
-        "**Faster than your line** — now reflects the mode in use however it was switched; the menu bar gradient moves quicker"
+        "**Dead line switch** — waits as long as the line usually takes, so a far server is no longer mistaken for a dead one",
+        "**NextDNS** — server lookups now use nearby addresses instead of being answered on another continent"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
@@ -218,8 +218,8 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "1d14ddf33468817e": {
-      "channel": "go-news ConcordeGo, 30 days to version 0.6.13049, deployed 28 Dec 2026",
+    "dd6b8bd81a75f506": {
+      "channel": "go-news ConcordeGo, 30 days to version 0.6.13203, deployed 29 Dec 2026",
       "source_tags": [
         "060a9c3",
         "08852d7",
@@ -255,12 +255,12 @@
         "4145782",
         "41f6e8d",
         "454be35",
-        "46bbe24",
         "46d899b",
         "46dc191",
         "475ea04",
         "4e796f8",
         "4ef2046",
+        "4f30453",
         "4f6abf5",
         "54cb555",
         "56e5b35",
@@ -278,13 +278,13 @@
         "6594b92",
         "68ae839",
         "6c0d872",
-        "6d8c9b8",
         "72eea98",
         "7396726",
         "7582632",
         "75ef71e",
         "760dbd3",
         "78d470a",
+        "798ad06",
         "7a7a52e",
         "7bf5e49",
         "7d9fb5f",
@@ -307,6 +307,7 @@
         "a06bcd1",
         "a34b6b1",
         "a39ec5e",
+        "a62e66d",
         "a728428",
         "aca538a",
         "aeeac8c",
@@ -337,7 +338,6 @@
         "d4056f5",
         "d4805b5",
         "d53fa4d",
-        "d6af1ff",
         "d6d36e3",
         "d73165f",
         "dd93a7c",
@@ -350,7 +350,6 @@
         "e1e2904",
         "e1f9321",
         "e26c2fc",
-        "e53b5f3",
         "e540854",
         "e57925e",
         "e62ad56",
@@ -360,6 +359,7 @@
         "e92b087",
         "e944a54",
         "e9f5ec6",
+        "ebe04e6",
         "ec10815",
         "ed49418",
         "ede28e2",
@@ -372,11 +372,11 @@
         "fa87a46",
         "fd908f9"
       ],
-      "generated": "2026-12-28",
+      "generated": "2026-12-29",
       "bullets": [
-        "2026-12-27: Group trips with shareable links and posters",
+        "2026-12-27: Group trip pages with shareable posters",
         "2026-12-25: Find friends and people you may know",
-        "2026-12-28: A tour on first open"
+        "2026-12-29: Invite friends to a meet-up"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
@@ -407,17 +407,17 @@
     }
   },
   "concordego": {
-    "081ae495bfa5bc79": {
-      "channel": "live version 0.6.13049, deployed 28 Dec 2026",
+    "8fb7559bad4cc198": {
+      "channel": "live version 0.6.13203, deployed 29 Dec 2026",
       "source_tags": [
-        "b7264cd"
+        "ebe04e6"
       ],
-      "generated": "2026-12-28",
+      "generated": "2026-12-29",
       "bullets": [
-        "**Group trips** — organizers make a group of up to 100, share one link or a printable poster, and meet at the airport",
-        "**Meet-ups** — hosts can change time, place and seats; I'm here and Running late show by each name; reminders reach your phone",
-        "**Airport pass** — after you say hello, new messages there notify you; the evening before, it shows tomorrow's flight",
-        "**Find friends** — tick people in your iPhone contacts or pick from people you may know; also a new logo and a lighter page"
+        "**Group trips** — a page for whoever runs one: make the group, share one link or a poster, meet at the airport",
+        "**Meet-ups** — plan one from a trip, invite friends, see who is here or running late, and get reminders on your phone",
+        "**Airport pass** — say hello at an airport to join its chat; people from your groups come first, and new messages notify you",
+        "**Find friends** — people you met, friends of friends, or contacts you pick in the iPhone app"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
