@@ -97,20 +97,6 @@
     }
   },
   "news": {
-    "5e7159e08d7e9049": {
-      "channel": "release vpn 2.0 beta 9",
-      "source_tags": [
-        "v69"
-      ],
-      "generated": "2026-11-28",
-      "bullets": [
-        "2.0 replaces 1.x, keeping your settings",
-        "Auto picks Stealth or Performance by network",
-        "VPN stays on Wi-Fi with a phone plugged in"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
     "091d9facda4fdc4b": {
       "channel": "release ai 7.0",
       "source_tags": [
