@@ -57,7 +57,7 @@ ALT_UNIT="/etc/systemd/system/v23-altport.service"
 NEXTDNS_DROPIN="/etc/systemd/resolved.conf.d/90-concordevpn-nextdns.conf"
 # Vultr's images ship /etc/resolv.conf as a plain file naming Vultr's own DNS
 # (resolved in "foreign" mode), so programs never asked systemd-resolved and
-# the drop-in changed nothing (Miami, 2026-10-20: status "unconfigured").
+# the drop-in changed nothing (Miami, 2026-10-20).
 # NextDNS points it at resolved's stub, keeping the original to put back.
 RESOLV_CONF="/etc/resolv.conf"
 RESOLV_STUB="/run/systemd/resolve/stub-resolv.conf"
@@ -743,12 +743,19 @@ do_tune_net() {
 # ----------------------------------------------------- nextdns (server side)
 # Hysteria, sing-box and Xray have no resolver of their own configured, so
 # every name a client asks for is looked up by systemd-resolved: pointed at
-# NextDNS over DNS-over-TLS, the profile's blocking applies to every device
-# on the VPN - a phone whose VPN app sends names to the server included,
-# which its own DNS setting never sees. The answers come from where the
-# traffic exits, which is also what CDNs should see.
+# NextDNS, the profile's blocking applies to every device on the VPN.
 check_nextdns_id() {
   [[ "$1" =~ ^[a-z0-9]{4,16}$ ]] || die "a NextDNS ID is letters and digits, like abc123 (got '$1')"
+}
+
+# NextDNS's addresses, nearest first, far ones dropped: from Sao Paulo its
+# first is answered in Melbourne, 311 ms away (2026-12-29).
+nextdns_near() {
+  local a t
+  for a in 45.90.28.0 '[2a07:a8c0::]' 45.90.30.0 '[2a07:a8c1::]'; do
+    t="$(curl -so /dev/null -m 3 -w '%{time_appconnect}' --connect-to "::$a:443" https://dns.nextdns.io/)" || t=9
+    echo "$t $a"
+  done | sort -n | tr -d '[]' | awk 'NR==1 {m=$1+.1} NR<3 || $1<m {print $2}'
 }
 
 nextdns_on() {    # $1: the profile ID
@@ -767,17 +774,14 @@ nextdns_on() {    # $1: the profile ID
   cat > "$NEXTDNS_DROPIN" <<RES
 # ConcordeVPN: this server's lookups go through NextDNS (concordevpn-server.sh nextdns)
 [Resolve]
-DNS=45.90.28.0#$1.dns.nextdns.io
-DNS=2a07:a8c0::#$1.dns.nextdns.io
-DNS=45.90.30.0#$1.dns.nextdns.io
-DNS=2a07:a8c1::#$1.dns.nextdns.io
+$(nextdns_near | sed "s/.*/DNS=&#$1.dns.nextdns.io/")
 DNSOverTLS=yes
 Domains=~.
 RES
   chmod 0644 "$NEXTDNS_DROPIN"
   systemctl daemon-reload 2>/dev/null || true
   systemctl restart systemd-resolved
-  # programs must ask resolved: a resolv.conf naming other servers bypasses it
+  # a resolv.conf naming other servers bypasses resolved
   local swapped=0
   if ! grep -q '^nameserver 127\.0\.0\.53' "$RESOLV_CONF" 2>/dev/null; then
     if [[ ! -e "$RESOLV_STUB" ]]; then
@@ -792,8 +796,7 @@ RES
   fi
   resolvectl flush-caches 2>/dev/null || true
   # proved, not assumed: NextDNS's own test page says whether the lookup
-  # reached the profile. A network that blocks DNS-over-TLS (853) would
-  # leave the server unable to look anything up - so then it goes back.
+  # reached the profile. Where DNS-over-TLS is blocked it goes back.
   local st="" i
   for i in 1 2 3 4 5; do
     sleep 2
