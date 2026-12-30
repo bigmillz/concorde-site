@@ -2,6 +2,108 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "2d1a63b",
+   "version": "0.6.13388",
+   "date": "2026-12-30",
+   "summary": "The airport codes on the pass stand clear of their outlines"
+  },
+  {
+   "commit": "e19e6c8",
+   "version": "0.6.13387",
+   "date": "2026-12-30",
+   "summary": "Before it opens, the airport pass says when the airport's chat is available"
+  },
+  {
+   "commit": "af3defa",
+   "version": "0.6.13381",
+   "date": "2026-12-30",
+   "summary": "By day the blue reaches the top of the screen in Safari"
+  },
+  {
+   "commit": "d09ce50",
+   "version": "0.6.13380",
+   "date": "2026-12-30",
+   "summary": "The airport pass fits small phones in the new look, and a field with an error has its red edge"
+  },
+  {
+   "commit": "97fa5a3",
+   "version": "0.6.13370",
+   "date": "2026-12-29",
+   "summary": "The last purple and teal circles are gone from setup"
+  },
+  {
+   "commit": "7f0a1ad",
+   "version": "0.6.13361",
+   "date": "2026-12-29",
+   "summary": "Small links answer to a thumb again, and a sign-in error is red"
+  },
+  {
+   "commit": "4594097",
+   "version": "0.6.13334",
+   "date": "2026-12-29",
+   "summary": "Behind the scenes: the checks follow the new look, and those of the old opening are gone"
+  },
+  {
+   "commit": "88268a2",
+   "version": "0.6.13311",
+   "date": "2026-12-29",
+   "summary": "In the iPhone app the photo reaches up behind the clock, and the stripes stay sharp there"
+  },
+  {
+   "commit": "79a4294",
+   "version": "0.6.13309",
+   "date": "2026-12-29",
+   "summary": "By day the photo on Home is bright, and shaded blue only where words stand on it"
+  },
+  {
+   "commit": "d65b1a8",
+   "version": "0.6.13308",
+   "date": "2026-12-29",
+   "summary": "Behind the scenes: the stripes are drawn once, and a check holds the new look in place"
+  },
+  {
+   "commit": "79480e1",
+   "version": "0.6.13306",
+   "date": "2026-12-29",
+   "summary": "The new look: the first-open tour, the airport pass and the small panels match, and the name keeps the headline's edge in every window"
+  },
+  {
+   "commit": "fd29598",
+   "version": "0.6.13293",
+   "date": "2026-12-29",
+   "summary": "A new look by day and by night: the photo fills Home, flat cards, and the four stripes stand still"
+  },
+  {
+   "commit": "76cb21c",
+   "version": "0.6.13251",
+   "date": "2026-12-29",
+   "summary": "A chat closes with a back arrow at the top left"
+  },
+  {
+   "commit": "c21ddef",
+   "version": "0.6.13246",
+   "date": "2026-12-29",
+   "summary": "Behind the scenes: five small faults in the new notification offer, found in review, each with a check"
+  },
+  {
+   "commit": "9a0d5c0",
+   "version": "0.6.13233",
+   "date": "2026-12-29",
+   "summary": "Behind the scenes: the invite check expects the notifications note"
+  },
+  {
+   "commit": "3f7d810",
+   "version": "0.6.13229",
+   "date": "2026-12-29",
+   "summary": "Notifications are offered when you plan or join a meet-up, and Invite people says which friends have them off"
+  },
+  {
+   "commit": "420ae94",
+   "version": "0.6.13207",
+   "date": "2026-12-29",
+   "summary": "In the iPhone app, tapping a notification opens it instead of closing the app"
+  },
+  {
    "commit": "ebe04e6",
    "version": "0.6.13203",
    "date": "2026-12-29",
