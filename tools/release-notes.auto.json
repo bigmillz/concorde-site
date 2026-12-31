@@ -208,8 +208,22 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "bbe36e8b97902e41": {
-      "channel": "go-news ConcordeGo, 30 days to version 0.6.13388, deployed 30 Dec 2026",
+    "a148560b9c3544d5": {
+      "channel": "release vpn 2.0 beta",
+      "source_tags": [
+        "v74"
+      ],
+      "generated": "2026-12-31",
+      "bullets": [
+        "A new native Mac app",
+        "AnyTLS protocol support",
+        "Line status shown in the menu bar"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "f19cf092849ee9cf": {
+      "channel": "go-news ConcordeGo, 30 days to version 0.6.13405, deployed 31 Dec 2026",
       "source_tags": [
         "060a9c3",
         "08852d7",
@@ -312,6 +326,7 @@
         "b0a582c",
         "b2ce451",
         "b7264cd",
+        "b7ac2cc",
         "b9848a9",
         "b9cc479",
         "bc50cdf",
@@ -322,7 +337,6 @@
         "c21ddef",
         "c2d44f9",
         "c675904",
-        "caa49bf",
         "d09ce50",
         "d14bae8",
         "d21f6aa",
@@ -362,59 +376,42 @@
         "fd29598",
         "fd908f9"
       ],
-      "generated": "2026-12-30",
-      "bullets": [
-        "2026-12-29: A redesigned look by day and night",
-        "2026-12-27: A page for organizing group trips",
-        "2026-12-25: Find friends and people you may know"
-      ],
-      "fold": false,
-      "model": "claude-opus-5-5"
-    },
-    "a148560b9c3544d5": {
-      "channel": "release vpn 2.0 beta",
-      "source_tags": [
-        "v74"
-      ],
       "generated": "2026-12-31",
       "bullets": [
-        "A new native Mac app",
-        "AnyTLS protocol support",
-        "Line status shown in the menu bar"
+        "2026-12-29: A new look by day and night",
+        "2026-12-27: Group trips with a shared link and poster",
+        "2026-12-25: Find friends and people you may know"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
     }
   },
   "bigmillz/concordevpn2-releases": {
-    "b9971f916c9d0759": {
-      "channel": "nightly 2.0 nightly 9938312",
+    "2e7664557163b021": {
+      "channel": "nightly 2.0.1 nightly 12fece8",
       "source_tags": [
         "nightly"
       ],
       "generated": "2026-12-31",
       "bullets": [
-        "**Hysteria** — a session idle for two minutes is closed, so the next use starts at full speed",
-        "**NextDNS** — server lookups now use nearby addresses; Sao Paulo lookups had been answered in Melbourne",
-        "**Dead line switch** — waits as long as the line usually takes, so a distant server is not mistaken for a dead one",
-        "**Ultra Performance** — a line that stops answering is dropped in about five seconds"
+        "**Hysteria fix** — an idle app connection no longer holds unused connections open, which could slow the next download"
       ],
-      "fold": true,
+      "fold": false,
       "model": "claude-opus-5-5"
     }
   },
   "concordego": {
-    "046ff39a4c8e361d": {
-      "channel": "live version 0.6.13388, deployed 30 Dec 2026",
+    "ad551fd1e825744f": {
+      "channel": "live version 0.6.13405, deployed 31 Dec 2026",
       "source_tags": [
-        "2d1a63b"
+        "b7ac2cc"
       ],
-      "generated": "2026-12-30",
+      "generated": "2026-12-31",
       "bullets": [
-        "**Group trips** — a page for organizers: make a group of up to 100, share one link or a printable poster, meet at the airport",
-        "**Meet-ups** — plan one from a trip, invite friends, and see who is here or running late; reminders reach your phone",
-        "**Find friends** — people you may know, share your link, and in the iPhone app pick from contacts you choose",
-        "**New look** — by day and by night, with a photo across Home, a tour on first open, and Settings on one page"
+        "**Group trips** — a page for organizers: make a group of up to 100, share one link or a printable poster",
+        "**Meet-ups** — plan one from a trip or group, invite friends, and see who is here or running late; reminders reach your phone",
+        "**Airport chat** — say hello at an airport to get its new messages; Find friends suggests people you met there",
+        "**New look** by day and by night, with a photo across Home, a tour on first open, and Settings on one page"
       ],
       "fold": true,
       "model": "claude-opus-5-5"

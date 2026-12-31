@@ -2,6 +2,12 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "b7ac2cc",
+   "version": "0.6.13405",
+   "date": "2026-12-31",
+   "summary": "Plan it keeps trying on a slow connection, and never plans a meet-up twice"
+  },
+  {
    "commit": "2d1a63b",
    "version": "0.6.13388",
    "date": "2026-12-30",
