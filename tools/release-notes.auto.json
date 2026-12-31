@@ -61,38 +61,40 @@
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "c7714eeb7df2a123": {
-      "channel": "prerelease 2.0 RC 1",
+    "41a1e24e6ae38d0f": {
+      "channel": "prerelease 2.0 beta 1",
       "source_tags": [
         "v69",
         "v70",
         "v71",
         "v72",
-        "v73"
+        "v73",
+        "v74"
       ],
-      "generated": "2026-12-27",
+      "generated": "2026-12-31",
       "bullets": [
-        "**ConcordeVPN 2.0** — the native app replaces 1.x in place, keeping your settings, servers and engine",
-        "**AnyTLS** — a new protocol beside Trojan, Hysteria and Reality; Auto uses it where fastest, if your server has it on",
-        "**Add a server** — build one at DigitalOcean or Vultr from Settings with ping and price, or use the one-line installer",
-        "**Menu bar** — the mark shows line speed by color, pausing is a timer, and Quick test takes seconds instead of minutes"
+        "**ConcordeVPN 2.0** — a new native Mac app that replaces 1.x and keeps your settings and servers",
+        "**AnyTLS** — a new protocol beside Trojan, Hysteria and Reality; Auto uses it where fastest, if your server allows",
+        "**Add a server** — build one at DigitalOcean or Vultr from Settings, with ping and price, or use the installer",
+        "**Faster** — Hysteria starts at full speed after sitting unused, and Quick test takes seconds instead of minutes"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
     },
-    "b9971f916c9d0759": {
+    "12039560d779f60a": {
       "channel": "nightly 2.0 nightly 9938312",
       "source_tags": [
         "nightly"
       ],
-      "generated": "2026-12-29",
+      "generated": "2026-12-31",
       "bullets": [
-        "**Hysteria** — a session left unused for two minutes is closed, so the next use starts at full speed",
-        "**Ultra Performance** — a line that stops answering is dropped in about five seconds",
-        "**Dead line switch** — waits as long as the line usually takes, so a far server is no longer mistaken for a dead one",
-        "**NextDNS** — server lookups now use nearby addresses instead of being answered on another continent"
+        "**ConcordeVPN 2.0** — a new native Mac app that replaces 1.x and keeps your settings",
+        "**AnyTLS** — joins Trojan, Hysteria and Reality; Auto uses it where it's fastest, if your server has it switched on",
+        "**Speed** — Hysteria starts at full speed after a rest; Ultra Performance picks lines by speed measured on your network",
+        "**Status and testing** — menu bar mark and ring show a slowing line; Quick test takes seconds and fills in as it goes",
+        "**Pause and protection** — pause on a timer from the menu bar; kill switch holds through a reinstall; leak test checks IPv6"
       ],
-      "fold": true,
+      "fold": false,
       "model": "claude-opus-5-5"
     }
   },
@@ -365,6 +367,20 @@
         "2026-12-29: A redesigned look by day and night",
         "2026-12-27: A page for organizing group trips",
         "2026-12-25: Find friends and people you may know"
+      ],
+      "fold": false,
+      "model": "claude-opus-5-5"
+    },
+    "a148560b9c3544d5": {
+      "channel": "release vpn 2.0 beta",
+      "source_tags": [
+        "v74"
+      ],
+      "generated": "2026-12-31",
+      "bullets": [
+        "A new native Mac app",
+        "AnyTLS protocol support",
+        "Line status shown in the menu bar"
       ],
       "fold": false,
       "model": "claude-opus-5-5"
