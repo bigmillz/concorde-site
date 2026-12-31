@@ -222,15 +222,14 @@
       "fold": false,
       "model": "claude-opus-5-5"
     },
-    "7a56c1d04424e7fa": {
-      "channel": "go-news ConcordeGo, 30 days to version 0.6.13462, deployed 31 Dec 2026",
+    "96fad25e059e8d34": {
+      "channel": "go-news ConcordeGo, 30 days to version 0.6.13497, deployed 31 Dec 2026",
       "source_tags": [
-        "060a9c3",
+        "005447b",
         "08852d7",
         "09ec644",
         "0b3557a",
         "0be1e5c",
-        "0c6c2fa",
         "0e0c9b8",
         "12c39f9",
         "131b27f",
@@ -268,8 +267,8 @@
         "4ef2046",
         "4f30453",
         "4f6abf5",
+        "521abc1",
         "54cb555",
-        "56e5b35",
         "5707077",
         "5abe80c",
         "5cb6f6b",
@@ -283,6 +282,7 @@
         "634c424",
         "6594b92",
         "68ae839",
+        "6a1d4ae",
         "6c0d872",
         "72eea98",
         "7396726",
@@ -299,6 +299,7 @@
         "7dee8cd",
         "7f0a1ad",
         "7f267e6",
+        "8355063",
         "845040c",
         "86535c1",
         "88268a2",
@@ -316,7 +317,6 @@
         "a34b6b1",
         "a39ec5e",
         "a62e66d",
-        "a728428",
         "aca538a",
         "aeeac8c",
         "aeff2ca",
@@ -379,7 +379,7 @@
       "generated": "2026-12-31",
       "bullets": [
         "2026-12-29: A new look by day and night",
-        "2026-12-27: Group trips with shared links and posters",
+        "2026-12-27: Group trips with a shared link and poster",
         "2026-12-25: Find friends and people you may know"
       ],
       "fold": false,
@@ -401,17 +401,17 @@
     }
   },
   "concordego": {
-    "a3bbe5de0e982540": {
-      "channel": "live version 0.6.13462, deployed 31 Dec 2026",
+    "095879270148634c": {
+      "channel": "live version 0.6.13497, deployed 31 Dec 2026",
       "source_tags": [
-        "634c424"
+        "8355063"
       ],
       "generated": "2026-12-31",
       "bullets": [
-        "**Group trips** — make a group, share one link or a printable poster, and meet at the airport; groups hold up to 100",
-        "**Meet-ups** — plan one from a trip, invite friends, see who is here or running late, and get reminders on your phone",
-        "**New look** by day and night — a photo fills Home, flat cards, a first-open tour, and Settings on one page",
-        "**Find friends** — friends of friends, people you met, or contacts in the iPhone app; block anyone from a chat"
+        "**New look** — a photo fills Home by day and by night, with flat cards; the first-open tour and airport pass match",
+        "**Groups for trips** — make a group, share one link or a printable poster, and meet at the airport; up to 100 people",
+        "**Meet-ups** — invite friends once planned; hosts can change time, place and seats; \"I'm here\" and \"Running late\" shown",
+        "**Find friends** — suggestions from friends of friends and people you met at an airport or a meet-up"
       ],
       "fold": true,
       "model": "claude-opus-5-5"

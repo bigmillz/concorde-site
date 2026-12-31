@@ -2,6 +2,30 @@
  "_": "ConcordeGo's changes as go.flyconcordefly.com/changes listed them, newest first. Written by tools/sync-releases.py in the Sync releases Action; the Release notes summarize the last 30 days of it.",
  "changes": [
   {
+   "commit": "8355063",
+   "version": "0.6.13497",
+   "date": "2026-12-31",
+   "summary": "Behind the scenes: the Play listing's text says what strangers see, as the App Store's does"
+  },
+  {
+   "commit": "521abc1",
+   "version": "0.6.13496",
+   "date": "2026-12-31",
+   "summary": "Behind the scenes: Google Play's pictures are taken from the Android app in the present design"
+  },
+  {
+   "commit": "005447b",
+   "version": "0.6.13470",
+   "date": "2026-12-31",
+   "summary": "Behind the scenes: the App Store pictures leave room for the clock, as the iPhone app does"
+  },
+  {
+   "commit": "6a1d4ae",
+   "version": "0.6.13466",
+   "date": "2026-12-31",
+   "summary": "Behind the scenes: the App Store pictures are made from the present design"
+  },
+  {
    "commit": "634c424",
    "version": "0.6.13462",
    "date": "2026-12-31",
