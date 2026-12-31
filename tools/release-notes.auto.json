@@ -387,24 +387,17 @@
     }
   },
   "bigmillz/concordevpn2-releases": {
-    "908935e9d70052f4": {
-      "channel": "prerelease 2.0 beta 8",
+    "b9971f916c9d0759": {
+      "channel": "nightly 2.0 nightly 9938312",
       "source_tags": [
-        "v60",
-        "v61",
-        "v62",
-        "v63",
-        "v64",
-        "v65",
-        "v66",
-        "v67"
+        "nightly"
       ],
-      "generated": "2026-11-28",
+      "generated": "2026-12-31",
       "bullets": [
-        "**Rebuilt as a native app** — starts in under a second, uses a fraction of the memory; quit 1.x first",
-        "**Smarter Auto** — picks Performance when it's nearly as fast and answers quicker; Stealth holds on public Wi-Fi",
-        "**Stays on Wi-Fi with a phone plugged in** — a charging iPhone's hotspot is only used if Wi-Fi stops working",
-        "**Lighter and safer** — about 40% less CPU with the window open; engine update with a TLS security fix"
+        "**Hysteria** — a session idle for two minutes is closed, so the next use starts at full speed",
+        "**NextDNS** — server lookups now use nearby addresses; Sao Paulo lookups had been answered in Melbourne",
+        "**Dead line switch** — waits as long as the line usually takes, so a distant server is not mistaken for a dead one",
+        "**Ultra Performance** — a line that stops answering is dropped in about five seconds"
       ],
       "fold": true,
       "model": "claude-opus-5-5"
