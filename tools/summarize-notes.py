@@ -64,7 +64,7 @@ AUTO_DOC = ("Channel summaries, generated. Keyed by repo (\"concordego\" for Con
 PRODUCT = {
     "bigmillz/concordeai": "ConcordeAI, a desktop AI assistant for Mac and Windows that runs models on the "
                            "user's own computer, with cloud models as an option",
-    "bigmillz/concordevpn-releases": "ConcordeVPN, a Mac VPN app that runs through the user's own server",
+    "bigmillz/concordevpn2-releases": "ConcordeVPN, a Mac VPN app that runs through the user's own server",
     # no domain in here: a bullet that repeats one is rejected (tidy), and the
     # rejection is recorded for a week
     "concordego": "ConcordeGo, a flight-search website, in beta, that grades every flight "

@@ -1,6 +1,16 @@
 {
   "_": "Visitor-facing bullets, keyed by repo then tag, for one release; where a tag has none, its GitHub body is used. These are SOURCE notes: a channel gathers every release it stands for (a prerelease: its line since the last stable; a stable: everything since the previous stable) and the page shows a summary of them, from release-notes.auto.json (Claude, or edited by hand) or else a keyword ranking. \"lines\" -> repo -> version is the manual override: a hand-written summary of a WHOLE line that replaces all of that. Keep bullets to what a user would notice. See tools/README.md.",
-  "lines": {},
+  "lines": {
+    "bigmillz/concordevpn2-releases": {
+      "2.0": [
+        "**A new Mac app** — rebuilt from scratch as a native app; it replaces 1.x and keeps your settings",
+        "**AnyTLS** — a fourth protocol beside Trojan, Hysteria and Reality, for servers that have it switched on",
+        "**Quick test** — takes seconds instead of minutes, and fills in its results as it goes",
+        "**Line at a glance** — the menu bar turns yellow, orange or red as the line slows, and shimmers when the VPN beats it",
+        "**Create a server** — on DigitalOcean or Vultr, from Settings"
+      ]
+    }
+  },
   "bigmillz/concordeai": {
     "v273": [
       "**Image generation** — ask for a picture and you get one; FLUX.1 schnell runs on your Mac, or a cloud model fills in",

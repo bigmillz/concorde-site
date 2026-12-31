@@ -51,7 +51,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 // than the API (60 requests/hour per IP unauthenticated, and Cloudflare's
 // egress IPs are shared) or the Atom feed (which orders by the tagged
 // commit's date, so the mirror's nightly never surfaces in it).
-const NIGHTLIES = { ai: "bigmillz/concordeai", vpn: "bigmillz/concordevpn-releases" };
+const NIGHTLIES = { ai: "bigmillz/concordeai", vpn: "bigmillz/concordevpn2-releases" };
 const NIGHTLY_TTL = 300;
 
 // ConcordeGo says what is deployed at a public endpoint (no sign-in, no cost):

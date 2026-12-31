@@ -75,13 +75,14 @@ PRODUCTS = [
         ("Win zip", r"-Windows\.zip$"),
         ("Win msi", r"\.msi$"),
     ]),
-    ("vpn", "bigmillz/concordevpn-releases", [
+    ("vpn", "bigmillz/concordevpn2-releases", [
         ("macOS",   r"\.dmg$"),
     ]),
 ]
 # Products with no stable yet: the block is their newest prerelease alone.
-# (Empty since 2026-11-28: ConcordeVPN 2.0 is published to the VPN's own
-# mirror as its Prerelease and Nightly, so the VPN card carries it.)
+# (Empty. The VPN card reads the 2.0 app's own mirror since 2.0 went Stable
+# on 2026-12-30: on the 1.x mirror 2.0 stays a prerelease on purpose, so that
+# 1.x copies on Stable are not moved onto an app their Mac may not run.)
 PRERELEASE_ONLY = set()
 
 ARROW = ('<svg class="arw" width="11" height="11" viewBox="0 0 12 12" fill="none" '
@@ -968,6 +969,9 @@ def channel_html(name, rel, buttons, repo, tag="", notes_rels=None):
     if repo == "bigmillz/concordeai" and name == "Prerelease":
         lines.append('              <p class="chan-note">On Windows, the first open shows a warning: '
                      'More info &rsaquo; Run anyway.</p>')
+    if repo == "bigmillz/concordevpn2-releases" and name == "Stable":
+        lines.append('              <p class="chan-note">Needs an Apple silicon Mac with macOS 26 or later. On an older Mac, '
+                     '<a href="https://github.com/bigmillz/concordevpn-releases/releases/tag/v68">get 1.5.7</a>.</p>')
     # The line key is only meaningful for a channel that STANDS FOR a line
     # (stable, prerelease). A nightly is one build and speaks for itself —
     # without this it would inherit the line summary of whatever version it

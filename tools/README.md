@@ -48,7 +48,7 @@ rebasing a generated change, and each refuses to reset over a checkout
 with unpushed work in it.
 
 The VPN repo is private, so its buttons point at the public mirror
-`bigmillz/concordevpn-releases`; a release that is not mirrored never reaches
+`bigmillz/concordevpn2-releases`; a release that is not mirrored never reaches
 the page.
 
 ## Release notes

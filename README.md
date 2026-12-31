@@ -12,7 +12,7 @@ are made the same way from the commits behind the build
 go.flyconcordefly.com is running. See [tools/README.md](tools/README.md#release-notes), including the
 one-time `ANTHROPIC_API_KEY` secret.
 ConcordeVPN downloads come from the public
-[concordevpn-releases](https://github.com/bigmillz/concordevpn-releases)
+[concordevpn2-releases](https://github.com/bigmillz/concordevpn2-releases)
 mirror — new VPN builds must be mirrored there.
 
 ## The contact form
